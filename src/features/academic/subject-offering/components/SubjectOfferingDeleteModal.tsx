@@ -14,9 +14,21 @@ interface SubjectOfferingDeleteModalProps {
   onSoftDelete: (params: SoftDeleteParamsT) => Promise<SoftDeleteResponseT>;
 }
 
-export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProps> = ({ isOpen, entity, onClose, onSoftDelete }) => {
-  const { phase, message, affectedRecords, deactivatedRecords, errorMsg, confirm } =
-    useSoftDeleteFlow({ isOpen, id: entity?.id ?? null, softDelete: onSoftDelete });
+export const SubjectOfferingDeleteModal: React.FC<
+  SubjectOfferingDeleteModalProps
+> = ({ isOpen, entity, onClose, onSoftDelete }) => {
+  const {
+    phase,
+    message,
+    affectedRecords,
+    deactivatedRecords,
+    errorMsg,
+    confirm,
+  } = useSoftDeleteFlow({
+    isOpen,
+    id: entity?.id ?? null,
+    softDelete: onSoftDelete,
+  });
 
   if (!isOpen || !entity) return null;
 
@@ -28,7 +40,12 @@ export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProp
       <div className="relative w-full max-w-sm animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h3 className="text-lg font-semibold text-text">Desactivar Oferta</h3>
-          <button type="button" onClick={onClose} disabled={isBusy} className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-muted hover:text-text">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={isBusy}
+            className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-muted hover:text-text"
+          >
             <X className="size-5" />
           </button>
         </div>
@@ -36,7 +53,9 @@ export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProp
           {phase === "probing" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <Loader2 className="size-8 animate-spin text-primary" />
-              <p className="text-sm text-text-secondary">Verificando registros relacionados...</p>
+              <p className="text-sm text-text-secondary">
+                Verificando registros relacionados...
+              </p>
             </div>
           )}
           {phase === "confirm" && (
@@ -45,12 +64,20 @@ export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProp
                 <AlertTriangle className="size-6" />
               </span>
               <div>
-                <p className="text-sm font-medium text-text">{message ?? "¿Está seguro de desactivar?"}</p>
-                <p className="mt-2 text-sm text-text-secondary">{entity.subject_academic_config_name}</p>
-                <p className="text-xs text-text-secondary">{entity.school_year_name} &middot; {entity.section_name}</p>
+                <p className="text-sm font-medium text-text">
+                  {message ?? "¿Está seguro de desactivar?"}
+                </p>
+                <p className="mt-2 text-sm text-text-secondary">
+                  {entity.subject_academic_config_name}
+                </p>
+                <p className="text-xs text-text-secondary">
+                  {entity.school_year_name} &middot; {entity.section_name}
+                </p>
                 {affectedRecords !== null && affectedRecords > 0 && (
                   <p className="mt-3 text-sm text-warning bg-warning-bg rounded-lg px-3 py-2">
-                    Se desactivarán {affectedRecords} registro{affectedRecords === 1 ? "" : "s"} relacionado{affectedRecords === 1 ? "" : "s"}.
+                    Se desactivarán {affectedRecords} registro
+                    {affectedRecords === 1 ? "" : "s"} relacionado
+                    {affectedRecords === 1 ? "" : "s"}.
                   </p>
                 )}
               </div>
@@ -68,9 +95,15 @@ export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProp
                 <CheckCircle2 className="size-6" />
               </span>
               <div>
-                <p className="text-sm font-medium text-text">Desactivado exitosamente</p>
+                <p className="text-sm font-medium text-text">
+                  Desactivado exitosamente
+                </p>
                 {deactivatedRecords !== null && deactivatedRecords > 0 && (
-                  <p className="mt-1 text-sm text-text-secondary">{deactivatedRecords} registro{deactivatedRecords === 1 ? "" : "s"} desactivado{deactivatedRecords === 1 ? "" : "s"}.</p>
+                  <p className="mt-1 text-sm text-text-secondary">
+                    {deactivatedRecords} registro
+                    {deactivatedRecords === 1 ? "" : "s"} desactivado
+                    {deactivatedRecords === 1 ? "" : "s"}.
+                  </p>
                 )}
               </div>
             </div>
@@ -81,7 +114,9 @@ export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProp
                 <X className="size-6" />
               </span>
               <div>
-                <p className="text-sm font-medium text-danger">{errorMsg ?? "Error al desactivar"}</p>
+                <p className="text-sm font-medium text-danger">
+                  {errorMsg ?? "Error al desactivar"}
+                </p>
               </div>
             </div>
           )}
@@ -89,17 +124,48 @@ export const SubjectOfferingDeleteModal: React.FC<SubjectOfferingDeleteModalProp
         <div className="flex items-center justify-end gap-3 border-t border-border px-5 py-4">
           {phase === "confirm" && (
             <>
-              <button type="button" onClick={onClose} disabled={isBusy} className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60">Cancelar</button>
-              <button type="button" onClick={confirm} disabled={isBusy} className="inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition-colors hover:bg-danger disabled:cursor-not-allowed disabled:opacity-60">
-                {isBusy ? <><Loader2 className="size-4 animate-spin" /> Desactivando...</> : "Confirmar"}
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={isBusy}
+                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={confirm}
+                disabled={isBusy}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition-colors hover:bg-danger disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isBusy ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" /> Desactivando...
+                  </>
+                ) : (
+                  "Confirmar"
+                )}
               </button>
             </>
           )}
           {(phase === "done" || phase === "error") && (
-            <button type="button" onClick={onClose} className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition-colors hover:bg-primary-hover">Cerrar</button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition-colors hover:bg-primary-hover"
+            >
+              Cerrar
+            </button>
           )}
           {phase === "probing" && (
-            <button type="button" onClick={onClose} disabled={isBusy} className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60">Cancelar</button>
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={isBusy}
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Cancelar
+            </button>
           )}
         </div>
       </div>

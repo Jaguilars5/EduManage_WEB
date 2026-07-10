@@ -37,7 +37,9 @@ export const useTeacherSubjectSectionController = () => {
         dispatch(loadSuccess({ items: result.items, count: result.count }));
       } catch (err) {
         dispatch(
-          loadError(err instanceof Error ? err.message : "Error al cargar asignaciones"),
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar asignaciones",
+          ),
         );
       }
     },
@@ -45,7 +47,9 @@ export const useTeacherSubjectSectionController = () => {
   );
 
   const createTeacherSubjectSection = useCallback(
-    async (data: TeacherSubjectSectionCreateParamsT): Promise<TeacherSubjectSectionT> => {
+    async (
+      data: TeacherSubjectSectionCreateParamsT,
+    ): Promise<TeacherSubjectSectionT> => {
       try {
         const created = await teacherSubjectSectionService.create(data);
         dispatch(entityCreated(created));
@@ -60,7 +64,9 @@ export const useTeacherSubjectSectionController = () => {
   );
 
   const updateTeacherSubjectSection = useCallback(
-    async (params: TeacherSubjectSectionUpdateParamsT): Promise<TeacherSubjectSectionT> => {
+    async (
+      params: TeacherSubjectSectionUpdateParamsT,
+    ): Promise<TeacherSubjectSectionT> => {
       try {
         const updated = await teacherSubjectSectionService.update(params);
         dispatch(entityUpdated(updated));
@@ -75,7 +81,9 @@ export const useTeacherSubjectSectionController = () => {
   );
 
   const deleteTeacherSubjectSection = useCallback(
-    async (params: TeacherSubjectSectionDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: TeacherSubjectSectionDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await teacherSubjectSectionService.softDelete(params);
         if (response.is_active === false) {

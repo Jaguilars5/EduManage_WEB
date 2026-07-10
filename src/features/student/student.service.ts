@@ -77,7 +77,9 @@ class StudentService {
     try {
       const { data } = await apiClient.get<
         ResponseApi<{ results: StudentNoteRaw[] }>
-      >(`${GRADING_API.BASE}student-notes/?enrollment=${enrollmentId}&page_size=100`);
+      >(
+        `${GRADING_API.BASE}student-notes/?enrollment=${enrollmentId}&page_size=100`,
+      );
       return data.data.results ?? [];
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

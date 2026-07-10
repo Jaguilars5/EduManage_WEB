@@ -9,7 +9,10 @@ const BADGE_VARIANTS: { variant: BadgeVariant; className: string }[] = [
   { variant: "danger", className: "bg-danger-bg text-danger" },
   { variant: "info", className: "bg-info-bg text-info" },
   { variant: "neutral", className: "bg-slate-100 text-slate-700" },
-  { variant: "outline", className: "bg-transparent text-slate-600 border border-border" },
+  {
+    variant: "outline",
+    className: "bg-transparent text-slate-600 border border-border",
+  },
 ];
 
 const BADGE_SIZES = [
@@ -29,7 +32,10 @@ export const BadgeShowcase = memo(function BadgeShowcase() {
           </h3>
           <div className="flex flex-wrap items-center gap-3">
             {BADGE_VARIANTS.map(({ variant, className }) => (
-              <span key={variant} className={`inline-flex items-center rounded-full font-semibold ${className} px-2.5 py-0.5 text-xs`}>
+              <span
+                key={variant}
+                className={`inline-flex items-center rounded-full font-semibold ${className} px-2.5 py-0.5 text-xs`}
+              >
                 {variant}
               </span>
             ))}
@@ -41,7 +47,10 @@ export const BadgeShowcase = memo(function BadgeShowcase() {
           </h3>
           <div className="flex flex-wrap items-center gap-3">
             {BADGE_SIZES.map(({ label, className }) => (
-              <span key={label} className={`inline-flex items-center rounded-full font-semibold bg-primary-soft text-primary ${className}`}>
+              <span
+                key={label}
+                className={`inline-flex items-center rounded-full font-semibold bg-primary-soft text-primary ${className}`}
+              >
                 {label}
               </span>
             ))}

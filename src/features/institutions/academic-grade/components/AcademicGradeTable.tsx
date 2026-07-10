@@ -58,9 +58,12 @@ export const AcademicGradeTable: React.FC<AcademicGradeTableProps> = ({
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const buildParams = useCallback(
-    (overrides?: Partial<AcademicGradeListParamsT>): AcademicGradeListParamsT => {
+    (
+      overrides?: Partial<AcademicGradeListParamsT>,
+    ): AcademicGradeListParamsT => {
       const filters: AcademicGradeListParamsT["filters"] = {};
-      const sublevel = overrides?.filters?.academic_sublevel ?? academicSubLevel;
+      const sublevel =
+        overrides?.filters?.academic_sublevel ?? academicSubLevel;
       const active = overrides?.filters?.is_active ?? isActiveFilter;
       if (sublevel) filters.academic_sublevel = sublevel;
       if (active !== undefined) filters.is_active = active;
@@ -166,10 +169,7 @@ export const AcademicGradeTable: React.FC<AcademicGradeTableProps> = ({
           label=""
           placeholder="Subnivel"
           value={academicSubLevel ?? ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...academicSubLevelOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...academicSubLevelOptions]}
           onChange={(option) =>
             handleAcademicSubLevelChange(option.value as number)
           }

@@ -1,7 +1,11 @@
 import type { PeriodGradeSummaryRaw } from "./student.types";
 
 export const averageBadge = (avg: number): string =>
-  avg >= 7 ? "bg-grade-high-bg text-grade-high" : avg >= 5 ? "bg-grade-medium-bg text-grade-medium" : "bg-grade-low-bg text-grade-low";
+  avg >= 7
+    ? "bg-grade-high-bg text-grade-high"
+    : avg >= 5
+      ? "bg-grade-medium-bg text-grade-medium"
+      : "bg-grade-low-bg text-grade-low";
 
 export const scoreBadge = (score: number | null): string =>
   score !== null
@@ -48,16 +52,24 @@ export function mapGradeActivities(summaries: PeriodGradeSummaryRaw[]): {
 } {
   const subjects = summaries.map((s) => ({
     name: s.subject_offering_name,
-    average: s.final_avg_truncated != null ? Number(s.final_avg_truncated) : null,
+    average:
+      s.final_avg_truncated != null ? Number(s.final_avg_truncated) : null,
     qualitativeScale: s.qualitative_scale_name,
     isFailing: s.is_failing,
   }));
-  const validAverages = subjects.filter(
-    (s) => s.average !== null && !Number.isNaN(s.average),
-  ).map((s) => s.average as number);
+  const validAverages = subjects
+    .filter((s) => s.average !== null && !Number.isNaN(s.average))
+    .map((s) => s.average as number);
   const overallAverage =
     validAverages.length > 0
-      ? Math.round((validAverages.reduce((a, b) => a + b, 0) / validAverages.length) * 10) / 10
+      ? Math.round(
+          (validAverages.reduce((a, b) => a + b, 0) / validAverages.length) *
+            10,
+        ) / 10
       : null;
-  return { subjects, overallAverage, recoveryCount: subjects.filter((s) => s.isFailing).length };
+  return {
+    subjects,
+    overallAverage,
+    recoveryCount: subjects.filter((s) => s.isFailing).length,
+  };
 }

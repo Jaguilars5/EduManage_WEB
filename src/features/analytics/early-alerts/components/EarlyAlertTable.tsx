@@ -100,7 +100,9 @@ export const EarlyAlertTable = ({
           overrides?.search !== undefined
             ? overrides.search
             : search || undefined,
-        ordering: overrides?.ordering ?? (ordering ? (ordering as EarlyAlertOrderingT) : undefined),
+        ordering:
+          overrides?.ordering ??
+          (ordering ? (ordering as EarlyAlertOrderingT) : undefined),
         filters: overrides?.filters ?? buildFilters(),
       });
     },
@@ -130,7 +132,12 @@ export const EarlyAlertTable = ({
       const newOrdering = opt.value as string;
       setOrdering(newOrdering);
       setPage(1);
-      fetchData({ page: 1, ordering: newOrdering ? (newOrdering as EarlyAlertOrderingT) : undefined });
+      fetchData({
+        page: 1,
+        ordering: newOrdering
+          ? (newOrdering as EarlyAlertOrderingT)
+          : undefined,
+      });
     },
     [fetchData],
   );
@@ -163,7 +170,11 @@ export const EarlyAlertTable = ({
       key: "alert_type",
       label: "Tipo",
       className: tableColumnsClassname,
-      render: (p) => <span>{alertTypeLabels[p.alert_type ?? ""] ?? p.alert_type ?? "—"}</span>,
+      render: (p) => (
+        <span>
+          {alertTypeLabels[p.alert_type ?? ""] ?? p.alert_type ?? "—"}
+        </span>
+      ),
     },
     {
       key: "urgency_level",

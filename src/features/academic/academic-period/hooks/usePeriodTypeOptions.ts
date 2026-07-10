@@ -11,14 +11,12 @@ interface Option {
 const buildOptions = (items: PeriodTypeT[]): Option[] =>
   items.map((item) => ({ label: item.name, value: String(item.id) }));
 
-const usePeriodTypeFetch = <T,>(transform: (items: PeriodTypeT[]) => T) => {
+const usePeriodTypeFetch = <T>(transform: (items: PeriodTypeT[]) => T) => {
   const [data, dispatch] = useReducer(
     (
       _state: { data: T; loading: boolean },
       action:
-        | { type: "loading" }
-        | { type: "success"; data: T }
-        | { type: "error" },
+        { type: "loading" } | { type: "success"; data: T } | { type: "error" },
     ) => {
       switch (action.type) {
         case "loading":
@@ -63,7 +61,8 @@ export const usePeriodTypeOptions = () => {
 };
 
 export const usePeriodTypeList = () => {
-  const { data: periodTypes, loading: loadingPeriodTypes } =
-    usePeriodTypeFetch((items) => items);
+  const { data: periodTypes, loading: loadingPeriodTypes } = usePeriodTypeFetch(
+    (items) => items,
+  );
   return { periodTypes, loadingPeriodTypes };
 };

@@ -59,7 +59,9 @@ export function ProfileForm() {
           value={formik.values.last_names}
           onBlur={formik.handleBlur}
           onChange={formik.handleChange}
-          error={formik.touched.last_names ? formik.errors.last_names : undefined}
+          error={
+            formik.touched.last_names ? formik.errors.last_names : undefined
+          }
           className={inputClassname}
           disabled={formik.isSubmitting}
         />
@@ -83,7 +85,7 @@ export function ProfileForm() {
       >
         {formik.isSubmitting ? (
           <>
-            <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+            <span className="size-4 animate-spin rounded-full border-2 border-primary-fg/30 border-t-primary-fg" />
             Guardando...
           </>
         ) : (

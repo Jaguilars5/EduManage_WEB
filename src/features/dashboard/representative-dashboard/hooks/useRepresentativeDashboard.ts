@@ -4,8 +4,16 @@ import { academicPeriodService } from "@features/academic/academic-period";
 import { useRepresentados } from "@features/representative/useRepresentados";
 import { studentApiService } from "@features/student/student.service";
 
-import type { AttendanceRecord, BehaviorEvaluationRaw, PeriodGradeSummaryRaw } from "@features/student/student.types";
-import type { RepresentadoDashboardT, RepresentativeDashboardDataT } from "../representative-dashboard.types";
+import type { AcademicPeriodT } from "@features/academic/academic-period";
+import type {
+  AttendanceRecord,
+  BehaviorEvaluationRaw,
+  PeriodGradeSummaryRaw,
+} from "@features/student/student.types";
+import type {
+  RepresentadoDashboardT,
+  RepresentativeDashboardDataT,
+} from "../representative-dashboard.types";
 
 interface State {
   data: RepresentativeDashboardDataT | null;
@@ -49,21 +57,29 @@ function computeAttendance(attendance: AttendanceRecord[]) {
 function computeGrades(summaries: PeriodGradeSummaryRaw[]) {
   const subjects = summaries.map((s) => ({
     name: s.subject_offering_name,
-    average: s.final_avg_truncated != null ? Number(s.final_avg_truncated) : null,
+    average:
+      s.final_avg_truncated != null ? Number(s.final_avg_truncated) : null,
     isFailing: s.is_failing,
   }));
-  const validAverages = subjects.filter(
-    (s) => s.average !== null && !Number.isNaN(s.average),
-  ).map((s) => s.average as number);
+  const validAverages = subjects
+    .filter((s) => s.average !== null && !Number.isNaN(s.average))
+    .map((s) => s.average as number);
   const overallAverage =
     validAverages.length > 0
-      ? Math.round((validAverages.reduce((a, b) => a + b, 0) / validAverages.length) * 10) / 10
+      ? Math.round(
+          (validAverages.reduce((a, b) => a + b, 0) / validAverages.length) *
+            10,
+        ) / 10
       : null;
   return { subjects, overallAverage };
 }
 
 export const useRepresentativeDashboard = () => {
-  const { representados, loading: loadingReps, error: errorReps } = useRepresentados();
+  const {
+    representados,
+    loading: loadingReps,
+    error: errorReps,
+  } = useRepresentados();
   const [state, dispatch] = useReducer(reducer, {
     data: null,
     loading: true,
@@ -94,7 +110,11 @@ export const useRepresentativeDashboard = () => {
           pageSize: 100,
         });
         const now = new Date();
-        const activePeriod = periods.find((p: any) => p.is_active && new Date(p.start_date) <= now) ?? periods[0];
+        const activePeriod =
+          periods.find(
+            (p: AcademicPeriodT) =>
+              p.is_active && new Date(p.start_date) <= now,
+          ) ?? periods[0];
         const periodId = activePeriod?.id;
 
         const dashboards = await Promise.all(
@@ -103,23 +123,24 @@ export const useRepresentativeDashboard = () => {
               const enrollment = await studentApiService.getActiveEnrollment(
                 rep.studentId,
               );
-              const [attendance, summaries, conductResults] = await Promise.all([
-                studentApiService.getAttendances(enrollment.id),
-                periodId
-                  ? studentApiService.getPeriodGradeSummaries(
-                      enrollment.id,
-                      periodId,
-                    )
-                  : Promise.resolve([] as PeriodGradeSummaryRaw[]),
-                studentApiService.getBehaviorEvaluations(enrollment.id),
-              ]);
+              const [attendance, summaries, conductResults] = await Promise.all(
+                [
+                  studentApiService.getAttendances(enrollment.id),
+                  periodId
+                    ? studentApiService.getPeriodGradeSummaries(
+                        enrollment.id,
+                        periodId,
+                      )
+                    : Promise.resolve([] as PeriodGradeSummaryRaw[]),
+                  studentApiService.getBehaviorEvaluations(enrollment.id),
+                ],
+              );
 
               const att = computeAttendance(attendance);
               const { subjects, overallAverage } = computeGrades(summaries);
 
               const conductEval = conductResults[0] as
-                | BehaviorEvaluationRaw
-                | undefined;
+                BehaviorEvaluationRaw | undefined;
               const conduct = conductEval
                 ? `${conductEval.final_scale ?? conductEval.calculated_scale} - ${conductEval.final_scale_name ?? conductEval.calculated_scale_name}`
                 : null;
@@ -147,7 +168,13 @@ export const useRepresentativeDashboard = () => {
                 studentName: rep.name,
                 sectionName: rep.sectionName,
                 attendanceRate: null,
-                attendanceSummary: { present: 0, absent: 0, late: 0, justified: 0, total: 0 },
+                attendanceSummary: {
+                  present: 0,
+                  absent: 0,
+                  late: 0,
+                  justified: 0,
+                  total: 0,
+                },
                 overallAverage: null,
                 subjects: [],
                 conduct: null,
@@ -160,7 +187,10 @@ export const useRepresentativeDashboard = () => {
         if (!cancelled)
           dispatch({
             type: "success",
-            data: { representados: dashboards, totalRepresentados: dashboards.length },
+            data: {
+              representados: dashboards,
+              totalRepresentados: dashboards.length,
+            },
           });
       } catch {
         if (!cancelled)

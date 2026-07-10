@@ -41,7 +41,9 @@ export interface ActivityTypeDeleteParamsT {
 }
 
 export interface ActivityTypeServiceT {
-  list(params?: ActivityTypeListParamsT): Promise<PaginatedResult<ActivityTypeT>>;
+  list(
+    params?: ActivityTypeListParamsT,
+  ): Promise<PaginatedResult<ActivityTypeT>>;
   get(params: ActivityTypeGetParamsT): Promise<ActivityTypeT>;
   create(params: ActivityTypeCreateParamsT): Promise<ActivityTypeT>;
   update(params: ActivityTypeUpdateParamsT): Promise<ActivityTypeT>;

@@ -32,7 +32,7 @@ export const DesignSystemSidebar = memo(function DesignSystemSidebar({
           return (
             <li key={section.id}>
               <button
-        onClick={() => onSectionChange(section.id)}
+                onClick={() => onSectionChange(section.id)}
                 className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
                   isActive
                     ? "bg-primary-soft text-primary font-medium"

@@ -54,9 +54,7 @@ export const PeriodGradeSummaryViewModal: React.FC<Props> = ({
       periodGradeSummaryService
         .get({ id: periodGradeSummaryId })
         .then((data) => dispatch({ type: "success", data }))
-        .catch((err: Error) =>
-          dispatch({ type: "error", error: err.message }),
-        );
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, periodGradeSummaryId]);
 

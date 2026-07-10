@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { ACTIVITY_TYPES_ENDPOINTS } from "./activity-types.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   ActivityTypeCreateParamsT,
@@ -15,7 +19,9 @@ import type {
 } from "./activity-types.types";
 
 class ActivityTypeService implements ActivityTypeServiceT {
-  async list(params?: ActivityTypeListParamsT): Promise<PaginatedResult<ActivityTypeT>> {
+  async list(
+    params?: ActivityTypeListParamsT,
+  ): Promise<PaginatedResult<ActivityTypeT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -76,9 +82,10 @@ class ActivityTypeService implements ActivityTypeServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(ACTIVITY_TYPES_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        ACTIVITY_TYPES_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

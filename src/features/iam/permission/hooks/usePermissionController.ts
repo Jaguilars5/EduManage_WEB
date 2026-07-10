@@ -31,7 +31,11 @@ export const usePermissionController = () => {
         );
         dispatch(loadSuccess(items));
       } catch (err) {
-        dispatch(loadError(err instanceof Error ? err.message : "Error al cargar permisos"));
+        dispatch(
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar permisos",
+          ),
+        );
       }
     },
     [dispatch],

@@ -2,7 +2,10 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { TEACHERS_ENDPOINTS } from "./teachers.constants";
 
-import type { PaginatedData, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   TeacherCreateDataT,
@@ -17,9 +20,15 @@ import type {
 class TeacherService implements TeacherServiceT {
   async list(params?: TeacherListParamsT): Promise<TeacherT[]> {
     try {
-      const searchQuery = params?.search ? `&search=${encodeURIComponent(params.search)}` : "";
-      const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<TeacherT> | TeacherT[]>>(
+      const searchQuery = params?.search
+        ? `&search=${encodeURIComponent(params.search)}`
+        : "";
+      const orderingQuery = params?.ordering
+        ? `&ordering=${encodeURIComponent(params.ordering)}`
+        : "";
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<TeacherT> | TeacherT[]>
+      >(
         `${TEACHERS_ENDPOINTS.LIST}?page_size=100${searchQuery}${orderingQuery}`,
       );
       if (Array.isArray(data.data)) {
@@ -54,7 +63,8 @@ class TeacherService implements TeacherServiceT {
       };
       if (data.birth_date) body.birth_date = data.birth_date;
       if (data.phone) body.phone = data.phone;
-      if (data.document_type !== undefined) body.document_type = data.document_type;
+      if (data.document_type !== undefined)
+        body.document_type = data.document_type;
       if (data.parish !== undefined) body.parish = data.parish;
       const { data: response } = await apiClient.post<ResponseApi<TeacherT>>(
         TEACHERS_ENDPOINTS.CREATE,

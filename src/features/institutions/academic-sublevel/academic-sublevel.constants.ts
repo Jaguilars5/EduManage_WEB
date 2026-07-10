@@ -1,4 +1,5 @@
-export const ACADEMIC_SUBLEVEL_BASE_URL = "/api/institutions/academic-sublevel/";
+export const ACADEMIC_SUBLEVEL_BASE_URL =
+  "/api/institutions/academic-sublevel/";
 
 export const ACADEMIC_SUBLEVEL_ENDPOINTS = {
   GET: (id: number) => `${ACADEMIC_SUBLEVEL_BASE_URL}${id}/`,

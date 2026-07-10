@@ -1,6 +1,11 @@
 import type { StatCardProps } from "../dashboard.types";
 
-export function StatCard({ label, value, icon: Icon, valueColor }: StatCardProps) {
+export function StatCard({
+  label,
+  value,
+  icon: Icon,
+  valueColor,
+}: StatCardProps) {
   return (
     <div className="rounded-xl border border-border bg-surface p-4">
       <div className="flex items-start justify-between">

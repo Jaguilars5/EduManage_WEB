@@ -36,7 +36,10 @@ export interface SubjectGetParamsT {
 }
 
 import type { PaginatedResult } from "@shared/types/api.response.types";
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 
 export type SubjectDeleteParamsT = SoftDeleteParamsT;
 

@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { ABSENCE_TYPE_ENDPOINTS } from "./absence-type.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   AbsenceTypeCreateParamsT,
@@ -78,9 +82,10 @@ class AbsenceTypeService implements AbsenceTypeServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(ABSENCE_TYPE_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        ABSENCE_TYPE_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

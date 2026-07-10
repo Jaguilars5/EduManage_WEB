@@ -1,9 +1,28 @@
 import type { RiskLabelT } from "./analytics.types";
 
-export const RISK_LABEL_CONFIG: Record<RiskLabelT, { label: string; color: string; badgeVariant: "destructive" | "warning" | "success" | "default" }> = {
-  rojo: { label: "Riesgo Alto", color: "text-danger bg-danger-bg border-danger/30", badgeVariant: "destructive" },
-  amarillo: { label: "Riesgo Moderado", color: "text-warning bg-warning-bg border-warning/30", badgeVariant: "warning" },
-  verde: { label: "Riesgo Bajo", color: "text-success bg-success-bg border-success/30", badgeVariant: "success" },
+export const RISK_LABEL_CONFIG: Record<
+  RiskLabelT,
+  {
+    label: string;
+    color: string;
+    badgeVariant: "destructive" | "warning" | "success" | "default";
+  }
+> = {
+  rojo: {
+    label: "Riesgo Alto",
+    color: "text-danger bg-danger-bg border-danger/30",
+    badgeVariant: "destructive",
+  },
+  amarillo: {
+    label: "Riesgo Moderado",
+    color: "text-warning bg-warning-bg border-warning/30",
+    badgeVariant: "warning",
+  },
+  verde: {
+    label: "Riesgo Bajo",
+    color: "text-success bg-success-bg border-success/30",
+    badgeVariant: "success",
+  },
 };
 
 export const RISK_BAR_COLORS: Record<RiskLabelT, string> = {

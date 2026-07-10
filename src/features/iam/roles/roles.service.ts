@@ -2,7 +2,10 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { ROLE_ENDPOINTS } from "./roles.constants";
 
-import type { PaginatedData, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type {
   RoleAssignPermissionsDataT,
   RoleCreateDataT,
@@ -18,11 +21,17 @@ class RoleService implements RoleServiceT {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
-      const searchQuery = params?.search ? `&search=${encodeURIComponent(params.search)}` : "";
-      const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
+      const searchQuery = params?.search
+        ? `&search=${encodeURIComponent(params.search)}`
+        : "";
+      const orderingQuery = params?.ordering
+        ? `&ordering=${encodeURIComponent(params.ordering)}`
+        : "";
       const filters = params?.filters ?? {};
       const filterQuery = Object.entries(filters)
-        .filter(([, value]) => value !== undefined && value !== null && value !== 0)
+        .filter(
+          ([, value]) => value !== undefined && value !== null && value !== 0,
+        )
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)
         .join("");
       const { data } = await apiClient.get<ResponseApi<PaginatedData<RoleT>>>(
@@ -69,7 +78,10 @@ class RoleService implements RoleServiceT {
     }
   }
 
-  async assignPermissions(id: number, payload: RoleAssignPermissionsDataT): Promise<void> {
+  async assignPermissions(
+    id: number,
+    payload: RoleAssignPermissionsDataT,
+  ): Promise<void> {
     try {
       await apiClient.post(ROLE_ENDPOINTS.ASSIGN_PERMISSIONS(id), payload);
     } catch (error) {

@@ -2,10 +2,7 @@ import { Eye, Pencil } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
@@ -13,8 +10,7 @@ import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
 import {
-  useAcademicPeriodOptions,
-  useEnrollmentOptions,
+    useAcademicPeriodOptions, useEnrollmentOptions
 } from "../../conduct-incident/hooks/useConductIncidentOptions";
 
 import type { TableColumnProps } from "@shared/components/Table";

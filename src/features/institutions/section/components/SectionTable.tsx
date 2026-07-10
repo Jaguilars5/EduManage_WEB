@@ -99,7 +99,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData();
+    fetchData({ page: 1, pageSize });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearch = useCallback(
@@ -112,13 +112,14 @@ export const SectionTable: React.FC<SectionTableProps> = ({
       debounceRef.current = setTimeout(() => {
         fetchData({
           page: 1,
+          pageSize,
           search: value || undefined,
           ordering,
           filters: buildFilters(),
         });
       }, 400);
     },
-    [fetchData, ordering, buildFilters],
+    [fetchData, pageSize, ordering, buildFilters],
   );
 
   const handleOrdering = useCallback(
@@ -127,12 +128,13 @@ export const SectionTable: React.FC<SectionTableProps> = ({
       setPage(1);
       fetchData({
         page: 1,
+        pageSize,
         ordering: value,
         search: search || undefined,
         filters: buildFilters(),
       });
     },
-    [fetchData, search, buildFilters],
+    [fetchData, pageSize, search, buildFilters],
   );
 
   const handleSchoolYearChange = useCallback(
@@ -141,12 +143,13 @@ export const SectionTable: React.FC<SectionTableProps> = ({
       setPage(1);
       fetchData({
         page: 1,
+        pageSize,
         ordering,
         search: search || undefined,
         filters: buildFilters({ school_year: value ?? 0 }),
       });
     },
-    [fetchData, ordering, search, buildFilters],
+    [fetchData, pageSize, ordering, search, buildFilters],
   );
 
   const handleAcademicGradeChange = useCallback(
@@ -155,12 +158,13 @@ export const SectionTable: React.FC<SectionTableProps> = ({
       setPage(1);
       fetchData({
         page: 1,
+        pageSize,
         ordering,
         search: search || undefined,
         filters: buildFilters({ academic_grade: value ?? 0 }),
       });
     },
-    [fetchData, ordering, search, buildFilters],
+    [fetchData, pageSize, ordering, search, buildFilters],
   );
 
   const handleIsActiveChange = useCallback(
@@ -169,12 +173,14 @@ export const SectionTable: React.FC<SectionTableProps> = ({
       setIsActiveFilter(parsed);
       setPage(1);
       fetchData({
+        page: 1,
+        pageSize,
         ordering,
         search: search || undefined,
         filters: buildFilters({ is_active: parsed }),
       });
     },
-    [fetchData, ordering, search, buildFilters],
+    [fetchData, pageSize, ordering, search, buildFilters],
   );
 
   const hasNextPage = sections.length >= pageSize;
@@ -323,6 +329,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
           setPage(np);
           fetchData({
             page: np,
+            pageSize,
             ordering,
             search: search || undefined,
             filters: buildFilters(),

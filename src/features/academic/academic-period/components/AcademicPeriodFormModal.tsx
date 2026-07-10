@@ -1,23 +1,12 @@
-﻿import { useFormik } from "formik";
+import { useFormik } from "formik";
 import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
-import {
-  checkboxClassname,
-  inputClassname,
-  selectClassname,
-} from "@app/styles/styles";
+import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
 import { ErrorsInForm } from "@shared/components/ErrorsInForm";
-import {
-  CustomCheckbox,
-  CustomInput,
-  CustomSelect,
-} from "@shared/components/Form";
+import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
-import {
-  academicPeriodSchema,
-  buildAbbreviation,
-} from "../academic-period.utils";
+import { academicPeriodSchema, buildAbbreviation } from "../academic-period.utils";
 import { usePeriodTypeList } from "../hooks/usePeriodTypeOptions";
 import { AcademicPeriodCard } from "./AcademicPeriodCard";
 
@@ -310,7 +299,7 @@ export const AcademicPeriodFormModal: React.FC<
               {isEdit
                 ? "Modifique los datos del periodo"
                 : step === 1
-                  ? "Seleccione el ano escolar y el tipo de periodo"
+                  ? "Seleccione el año escolar y el tipo de periodo"
                   : "Complete las fechas de cada periodo generado"}
             </p>
           </div>

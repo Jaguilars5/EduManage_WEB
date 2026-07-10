@@ -12,10 +12,7 @@ import { CONDUCT_INCIDENT_PERMISSIONS } from "./conduct-incident.constants";
 import { useConductIncidentController } from "./hooks/useConductIncidentController";
 import { useConductIncidentForm } from "./hooks/useConductIncidentForm";
 import {
-  useAcademicPeriodOptions,
-  useEnrollmentOptions,
-  useIncidentTypeOptions,
-  useSeverityOptions,
+    useAcademicPeriodOptions, useEnrollmentOptions, useIncidentTypeOptions, useSeverityOptions
 } from "./hooks/useConductIncidentOptions";
 
 import type { ConductIncidentT } from "./conduct-incident.types";

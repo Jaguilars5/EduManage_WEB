@@ -13,7 +13,8 @@ export interface UserT {
   created_at: string;
 }
 
-export type UserOrderingT = "username" | "-username" | "created_at" | "-created_at";
+export type UserOrderingT =
+  "username" | "-username" | "created_at" | "-created_at";
 
 export interface UserListParamsT {
   page?: number;

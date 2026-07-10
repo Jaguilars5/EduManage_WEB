@@ -5,17 +5,9 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { representativeService } from "../representative.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectRepresentatives,
-  selectRepresentativesError,
-  selectRepresentativesStatus,
-  selectRepresentativesTotalCount,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectRepresentatives, selectRepresentativesError, selectRepresentativesStatus,
+    selectRepresentativesTotalCount
 } from "../representative.slice";
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";

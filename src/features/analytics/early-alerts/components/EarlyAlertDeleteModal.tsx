@@ -15,10 +15,23 @@ interface EarlyAlertDeleteModalProps {
 }
 
 export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
-  isOpen, entity, onClose, onSoftDelete,
+  isOpen,
+  entity,
+  onClose,
+  onSoftDelete,
 }) => {
-  const { phase, message, affectedRecords, deactivatedRecords, errorMsg, confirm } =
-    useSoftDeleteFlow({ isOpen, id: entity?.id ?? null, softDelete: onSoftDelete });
+  const {
+    phase,
+    message,
+    affectedRecords,
+    deactivatedRecords,
+    errorMsg,
+    confirm,
+  } = useSoftDeleteFlow({
+    isOpen,
+    id: entity?.id ?? null,
+    softDelete: onSoftDelete,
+  });
 
   if (!isOpen || !entity) return null;
 
@@ -30,8 +43,12 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
       <div className="relative w-full max-w-sm animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h3 className="text-lg font-semibold text-text">Desactivar Alerta</h3>
-          <button type="button" onClick={onClose} disabled={isBusy}
-            className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={isBusy}
+            className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary"
+          >
             <X className="size-5" />
           </button>
         </div>
@@ -40,7 +57,9 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
           {phase === "probing" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <Loader2 className="size-8 animate-spin text-primary" />
-              <p className="text-sm text-text-secondary">Verificando registros relacionados...</p>
+              <p className="text-sm text-text-secondary">
+                Verificando registros relacionados...
+              </p>
             </div>
           )}
 
@@ -53,11 +72,17 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
                 <p className="text-sm font-medium text-text">
                   {message ?? "¿Está seguro de desactivar esta alerta?"}
                 </p>
-                <p className="mt-2 text-sm text-text-secondary">{entity.enrollment_name}</p>
-                <p className="text-xs text-text-muted">{entity.alert_type ?? "—"}</p>
+                <p className="mt-2 text-sm text-text-secondary">
+                  {entity.enrollment_name}
+                </p>
+                <p className="text-xs text-text-muted">
+                  {entity.alert_type ?? "—"}
+                </p>
                 {affectedRecords !== null && affectedRecords > 0 && (
                   <p className="mt-3 text-sm text-warning bg-warning-bg rounded-lg px-3 py-2">
-                    Se desactivarán {affectedRecords} registro{affectedRecords === 1 ? "" : "s"} relacionado{affectedRecords === 1 ? "" : "s"}.
+                    Se desactivarán {affectedRecords} registro
+                    {affectedRecords === 1 ? "" : "s"} relacionado
+                    {affectedRecords === 1 ? "" : "s"}.
                   </p>
                 )}
               </div>
@@ -67,7 +92,9 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
           {phase === "deactivating" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <Loader2 className="size-8 animate-spin text-danger" />
-              <p className="text-sm text-text-secondary">Desactivando alerta...</p>
+              <p className="text-sm text-text-secondary">
+                Desactivando alerta...
+              </p>
             </div>
           )}
 
@@ -77,10 +104,14 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
                 <CheckCircle2 className="size-6" />
               </span>
               <div>
-                <p className="text-sm font-medium text-text">Alerta desactivada exitosamente</p>
+                <p className="text-sm font-medium text-text">
+                  Alerta desactivada exitosamente
+                </p>
                 {deactivatedRecords !== null && deactivatedRecords > 0 && (
                   <p className="mt-1 text-sm text-text-secondary">
-                    {deactivatedRecords} registro{deactivatedRecords === 1 ? "" : "s"} desactivado{deactivatedRecords === 1 ? "" : "s"}.
+                    {deactivatedRecords} registro
+                    {deactivatedRecords === 1 ? "" : "s"} desactivado
+                    {deactivatedRecords === 1 ? "" : "s"}.
                   </p>
                 )}
               </div>
@@ -93,7 +124,9 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
                 <X className="size-6" />
               </span>
               <div>
-                <p className="text-sm font-medium text-danger">{errorMsg ?? "Error al desactivar la alerta"}</p>
+                <p className="text-sm font-medium text-danger">
+                  {errorMsg ?? "Error al desactivar la alerta"}
+                </p>
               </div>
             </div>
           )}
@@ -102,21 +135,49 @@ export const EarlyAlertDeleteModal: React.FC<EarlyAlertDeleteModalProps> = ({
         <div className="flex items-center justify-end gap-3 border-t border-border px-5 py-4">
           {phase === "confirm" && (
             <>
-              <button type="button" onClick={onClose} disabled={isBusy}
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60">Cancelar</button>
-              <button type="button" onClick={confirm} disabled={isBusy}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-danger disabled:cursor-not-allowed disabled:opacity-60">
-                {isBusy ? <><Loader2 className="size-4 animate-spin" />Desactivando...</> : "Confirmar"}
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={isBusy}
+                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={confirm}
+                disabled={isBusy}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-danger disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isBusy ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    Desactivando...
+                  </>
+                ) : (
+                  "Confirmar"
+                )}
               </button>
             </>
           )}
           {(phase === "done" || phase === "error") && (
-            <button type="button" onClick={onClose}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover">Cerrar</button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover"
+            >
+              Cerrar
+            </button>
           )}
           {phase === "probing" && (
-            <button type="button" onClick={onClose} disabled={isBusy}
-              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60">Cancelar</button>
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={isBusy}
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Cancelar
+            </button>
           )}
         </div>
       </div>

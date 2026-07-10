@@ -24,7 +24,9 @@ export default function EarlyAlertPage() {
   const [isViewOpen, setIsViewOpen] = useState(false);
   const [deleting, setDeleting] = useState<EarlyAlertT | null>(null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [markingAttended, setMarkingAttended] = useState<EarlyAlertT | null>(null);
+  const [markingAttended, setMarkingAttended] = useState<EarlyAlertT | null>(
+    null,
+  );
   const [isMarkAttendedOpen, setIsMarkAttendedOpen] = useState(false);
 
   const openViewModal = useCallback((entity: EarlyAlertT) => {
@@ -55,9 +57,7 @@ export default function EarlyAlertPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold text-text">
-          Alertas Tempranas
-        </h1>
+        <h1 className="text-2xl font-extrabold text-text">Alertas Tempranas</h1>
         <p className="mt-1 text-sm text-text-secondary">
           Gestiona las alertas tempranas del sistema
         </p>

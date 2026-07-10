@@ -7,7 +7,8 @@ export interface PermissionT {
   updated_at: string;
 }
 
-export type PermissionOrderingT = "code" | "-code" | "module" | "-module" | "created_at" | "-created_at";
+export type PermissionOrderingT =
+  "code" | "-code" | "module" | "-module" | "created_at" | "-created_at";
 
 export interface PermissionListParamsT {
   page?: number;
@@ -17,7 +18,10 @@ export interface PermissionListParamsT {
   filters?: Record<string, string | number | boolean>;
 }
 
-export type PermissionCreateDataT = Omit<PermissionT, "id" | "created_at" | "updated_at">;
+export type PermissionCreateDataT = Omit<
+  PermissionT,
+  "id" | "created_at" | "updated_at"
+>;
 export type PermissionCreateParamsT = PermissionCreateDataT;
 export type PermissionUpdateDataT = Partial<PermissionCreateDataT>;
 

@@ -3,7 +3,10 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 import { MODEL_EVALUATOR_ENDPOINTS } from "./model-evaluator.constants";
 
 import type { ResponseApi } from "@shared/types/api.response.types";
-import type { SimulateParamsT, SimulateResponseT } from "./model-evaluator.types";
+import type {
+  SimulateParamsT,
+  SimulateResponseT,
+} from "./model-evaluator.types";
 
 class ModelEvaluatorService {
   async simulate(params: SimulateParamsT): Promise<SimulateResponseT> {

@@ -112,9 +112,7 @@ export const CustomInput = forwardRef<HTMLInputElement, CustomInputProps>(
               aria-invalid={error ? "true" : "false"}
               className={`${className.input} ${
                 success ? "!border-success !ring-1 !ring-success" : ""
-              } ${
-                type === "password" ? "pr-10" : ""
-              }`}
+              } ${type === "password" ? "pr-10" : ""}`}
               disabled={disabled}
               id={inputId}
               max={max}

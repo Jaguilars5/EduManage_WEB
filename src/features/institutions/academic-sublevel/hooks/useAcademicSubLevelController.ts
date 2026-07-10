@@ -40,7 +40,9 @@ export const useAcademicSubLevelController = () => {
   );
 
   const create = useCallback(
-    async (params: AcademicSubLevelCreateParamsT): Promise<AcademicSubLevelT> => {
+    async (
+      params: AcademicSubLevelCreateParamsT,
+    ): Promise<AcademicSubLevelT> => {
       try {
         const newItem = await academicSubLevelService.create(params);
         dispatch(entityCreated(newItem));
@@ -55,7 +57,9 @@ export const useAcademicSubLevelController = () => {
   );
 
   const update = useCallback(
-    async (params: AcademicSubLevelUpdateParamsT): Promise<AcademicSubLevelT> => {
+    async (
+      params: AcademicSubLevelUpdateParamsT,
+    ): Promise<AcademicSubLevelT> => {
       try {
         const updatedItem = await academicSubLevelService.update(params);
         dispatch(entityUpdated(updatedItem));
@@ -70,7 +74,9 @@ export const useAcademicSubLevelController = () => {
   );
 
   const disable = useCallback(
-    async (params: AcademicSubLevelDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: AcademicSubLevelDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await academicSubLevelService.softDelete(params);
         // Only dispatch entityDeleted when actually deactivated

@@ -2,14 +2,16 @@ import { AlertTriangle, ArrowLeft, BarChart3, Info, RotateCcw } from "lucide-rea
 import { useCallback, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { Badge } from "@shared/components/Badge";
 import { PROTECTED_ROUTES } from "@app/routes";
+import { Badge } from "@shared/components/Badge";
 
-import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import {
     deriveRiskLabelFromScore, formatDate, formatRiskScore, getModelVersionLabel, RISK_BAR_COLORS,
     RISK_LABEL_CONFIG
 } from "../analytics.utils";
+import { useRiskScoreController } from "./hooks/useRiskScoreController";
+
+import type { StudentFeatureSnapshotT } from "../analytics.types";
 
 const FEATURE_LABELS: Record<string, string> = {
   attendance_rate: "Tasa de asistencia",
@@ -29,16 +31,20 @@ const FEATURE_LABELS: Record<string, string> = {
   has_special_needs: "Necesidades especiales",
 };
 
-function getSnapshotValue(snapshot: any, feature: string): string {
+function getSnapshotValue(
+  snapshot: StudentFeatureSnapshotT | null,
+  feature: string,
+): string {
   if (!snapshot) return "—";
+  const record = snapshot as unknown as Record<string, unknown>;
   if (feature === "has_special_needs" || feature === "is_repeat") {
-    return snapshot[feature] ? "Si" : "No";
+    return record[feature] ? "Si" : "No";
   }
-  if (feature === "family_notified_ratio" && snapshot[feature] != null) {
-    return `${(snapshot[feature] * 100).toFixed(0)}%`;
+  if (feature === "family_notified_ratio" && record[feature] != null) {
+    return `${(Number(record[feature]) * 100).toFixed(0)}%`;
   }
-  if (snapshot[feature] != null) {
-    const val = snapshot[feature];
+  if (record[feature] != null) {
+    const val = record[feature];
     if (typeof val === "number") return val.toFixed(2);
     return String(val);
   }
@@ -85,7 +91,7 @@ export default function RiskScoreDetailPage() {
   const handleGoToAcademicRisk = useCallback(() => {
     if (!selectedScore) return;
     navigate(
-      `${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${selectedScore.enrollment}&academic_period_id=${selectedScore.academic_period}`
+      `${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${selectedScore.enrollment}&academic_period_id=${selectedScore.academic_period}`,
     );
   }, [navigate, selectedScore]);
 
@@ -160,7 +166,7 @@ export default function RiskScoreDetailPage() {
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text hover:bg-muted transition-colors shadow-sm"
         >
           <BarChart3 className="size-4" />
-          An\u00e1lisis por materia
+          Analisis por materia
         </button>
       </div>
 
@@ -321,7 +327,7 @@ export default function RiskScoreDetailPage() {
                 label="Brecha edad-grado"
                 value={
                   selectedSnapshot.age_grade_gap != null
-                    ? `${selectedSnapshot.age_grade_gap} anos`
+                    ? `${selectedSnapshot.age_grade_gap} años`
                     : "—"
                 }
               />
@@ -349,68 +355,72 @@ export default function RiskScoreDetailPage() {
         </div>
       )}
 
-      {selectedScore.feature_importances && selectedScore.feature_importances.length > 0 && (
-        <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-text-secondary">
-            Por que este resultado? — Contribucion de cada variable
-          </h3>
-          <p className="mt-1 text-xs text-text-secondary">
-            Las variables con mayor peso en la decision del modelo ML. El
-            porcentaje indica cuanta influencia tuvo cada variable en el puntaje
-            final.
-          </p>
-          <div className="mt-4 overflow-hidden rounded-lg border border-border">
-            <table className="min-w-full divide-y divide-border">
-              <thead className="bg-muted">
-                <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                    Variable
-                  </th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                    Valor del estudiante
-                  </th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                    Peso en el modelo
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {selectedScore.feature_importances.map((fi, idx) => {
-                  const studentVal = getSnapshotValue(selectedSnapshot, fi.feature);
-                  return (
-                    <tr
-                      key={idx}
-                      className="transition-colors hover:bg-muted"
-                    >
-                      <td className="whitespace-nowrap px-4 py-3 text-sm text-text">
-                        {FEATURE_LABELS[fi.feature] ?? fi.feature}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right text-sm font-medium text-text">
-                        {studentVal}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right text-sm text-text-secondary">
-                        <div className="flex items-center justify-end gap-2">
-                          <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
-                            <div
-                              className="h-full rounded-full bg-urgency-high"
-                              style={{
-                                width: `${fi.importance * 100}%`,
-                              }}
-                            />
+      {selectedScore.feature_importances &&
+        selectedScore.feature_importances.length > 0 && (
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-text-secondary">
+              Por que este resultado? — Contribucion de cada variable
+            </h3>
+            <p className="mt-1 text-xs text-text-secondary">
+              Las variables con mayor peso en la decision del modelo ML. El
+              porcentaje indica cuanta influencia tuvo cada variable en el
+              puntaje final.
+            </p>
+            <div className="mt-4 overflow-hidden rounded-lg border border-border">
+              <table className="min-w-full divide-y divide-border">
+                <thead className="bg-muted">
+                  <tr>
+                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                      Variable
+                    </th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                      Valor del estudiante
+                    </th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                      Peso en el modelo
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {selectedScore.feature_importances.map((fi, idx) => {
+                    const studentVal = getSnapshotValue(
+                      selectedSnapshot,
+                      fi.feature,
+                    );
+                    return (
+                      <tr
+                        key={idx}
+                        className="transition-colors hover:bg-muted"
+                      >
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-text">
+                          {FEATURE_LABELS[fi.feature] ?? fi.feature}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right text-sm font-medium text-text">
+                          {studentVal}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right text-sm text-text-secondary">
+                          <div className="flex items-center justify-end gap-2">
+                            <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
+                              <div
+                                className="h-full rounded-full bg-urgency-high"
+                                style={{
+                                  width: `${fi.importance * 100}%`,
+                                }}
+                              />
+                            </div>
+                            <span className="text-xs font-medium">
+                              {(fi.importance * 100).toFixed(1)}%
+                            </span>
                           </div>
-                          <span className="text-xs font-medium">
-                            {(fi.importance * 100).toFixed(1)}%
-                          </span>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {selectedScore.risk_factors.length > 0 && (
         <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
@@ -431,10 +441,7 @@ export default function RiskScoreDetailPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {selectedScore.risk_factors.map((rf) => (
-                  <tr
-                    key={rf.id}
-                    className="transition-colors hover:bg-muted"
-                  >
+                  <tr key={rf.id} className="transition-colors hover:bg-muted">
                     <td className="whitespace-nowrap px-4 py-3 text-sm text-text">
                       {rf.risk_factor_name}
                     </td>

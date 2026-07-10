@@ -22,9 +22,12 @@ export interface GradeChangeHistoryT {
 }
 
 export type GradeChangeHistoryOrderingT =
-  | "modified_at" | "-modified_at"
-  | "previous_score" | "-previous_score"
-  | "new_score" | "-new_score";
+  | "modified_at"
+  | "-modified_at"
+  | "previous_score"
+  | "-previous_score"
+  | "new_score"
+  | "-new_score";
 
 export interface GradeChangeHistoryListParamsT {
   page?: number;
@@ -38,6 +41,8 @@ export interface GradeChangeHistoryGetParamsT {
 }
 
 export interface GradeHistoryServiceT {
-  list(params?: GradeChangeHistoryListParamsT): Promise<PaginatedResult<GradeChangeHistoryT>>;
+  list(
+    params?: GradeChangeHistoryListParamsT,
+  ): Promise<PaginatedResult<GradeChangeHistoryT>>;
   get(params: GradeChangeHistoryGetParamsT): Promise<GradeChangeHistoryT>;
 }

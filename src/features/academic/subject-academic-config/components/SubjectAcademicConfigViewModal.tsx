@@ -139,9 +139,7 @@ export const SubjectAcademicConfigViewModal: React.FC<
                   >
                     <span
                       className={`size-1.5 rounded-full ${
-                        state.data.is_required
-                          ? "bg-success"
-                          : "bg-text-muted"
+                        state.data.is_required ? "bg-success" : "bg-text-muted"
                       }`}
                     />
                     {state.data.is_required ? "Si" : "No"}

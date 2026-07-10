@@ -36,7 +36,10 @@ export default function PermissionPage() {
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
   const userPermissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(userPermissions, PERMISSION_PERMISSIONS.CREATE);
+  const canCreate = hasPermission(
+    userPermissions,
+    PERMISSION_PERMISSIONS.CREATE,
+  );
   const canEdit = hasPermission(userPermissions, PERMISSION_PERMISSIONS.UPDATE);
 
   const openViewModal = useCallback((entity: PermissionT) => {
@@ -94,7 +97,6 @@ export default function PermissionPage() {
         entityId={viewingId}
         onClose={closeViewModal}
       />
-
     </div>
   );
 }

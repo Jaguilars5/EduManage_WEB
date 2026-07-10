@@ -111,7 +111,7 @@ export default function TeacherSchedulePage() {
             </div>
           ) : (
             <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-sm">
-              <table className="min-w-full divide-y divide-slate-200">
+              <table className="min-w-full divide-y divide-border">
                 <thead>
                   <tr className="bg-surface-secondary">
                     {["Hora", ...DAYS].map((d) => (
@@ -124,9 +124,9 @@ export default function TeacherSchedulePage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border-soft">
                   {timeSlots.map((slot) => (
-                    <tr key={slot} className="hover:bg-slate-50/50">
+                    <tr key={slot} className="hover:bg-muted/50">
                       <td className="whitespace-nowrap px-3 py-2 align-top text-xs font-medium text-text-muted">
                         {formatTime(slot)}
                       </td>
@@ -146,7 +146,7 @@ export default function TeacherSchedulePage() {
                                 <p className="font-semibold text-primary">
                                   {e.subjectOfferingName}
                                 </p>
-                                <p className="mt-0.5 text-slate-600">
+                                <p className="mt-0.5 text-text-secondary">
                                   {e.sectionName}
                                 </p>
                                 <p className="mt-0.5 text-text-muted">

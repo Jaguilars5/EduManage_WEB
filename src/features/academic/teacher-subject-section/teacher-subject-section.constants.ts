@@ -1,4 +1,5 @@
-export const TEACHER_SUBJECT_SECTION_BASE_URL = "/api/academic/teacher-subject-sections/";
+export const TEACHER_SUBJECT_SECTION_BASE_URL =
+  "/api/academic/teacher-subject-sections/";
 
 export const TEACHER_SUBJECT_SECTION_ENDPOINTS = {
   LIST: TEACHER_SUBJECT_SECTION_BASE_URL,

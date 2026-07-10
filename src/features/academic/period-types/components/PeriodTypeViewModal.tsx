@@ -146,9 +146,7 @@ export const PeriodTypeViewModal: React.FC<PeriodTypeViewModalProps> = ({
                   >
                     <span
                       className={`size-1.5 rounded-full ${
-                        state.data.is_active
-                          ? "bg-success"
-                          : "bg-text-muted"
+                        state.data.is_active ? "bg-success" : "bg-text-muted"
                       }`}
                     />
                     {state.data.is_active ? "Activo" : "Inactivo"}

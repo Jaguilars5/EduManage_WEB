@@ -46,7 +46,11 @@ function reducer(state: State, action: Action): State {
     case "activitiesLoading":
       return { ...state, loadingActivities: true };
     case "activitiesSuccess":
-      return { ...state, loadingActivities: false, activityOptions: action.activities };
+      return {
+        ...state,
+        loadingActivities: false,
+        activityOptions: action.activities,
+      };
     case "activitiesError":
       return { ...state, loadingActivities: false, activityOptions: [] };
   }
@@ -105,12 +109,19 @@ export const useStudentNoteFilterOptions = (courseId: number | 0) => {
     let cancelled = false;
     dispatch({ type: "activitiesLoading" });
     evaluativeActivityService
-      .list({ page: 1, pageSize: 100, filters: { teacher_subject_section: courseId } })
+      .list({
+        page: 1,
+        pageSize: 100,
+        filters: { teacher_subject_section: courseId },
+      })
       .then((items) => {
         if (cancelled) return;
         dispatch({
           type: "activitiesSuccess",
-          activities: items.map((a) => ({ label: a.title, value: String(a.id) })),
+          activities: items.map((a) => ({
+            label: a.title,
+            value: String(a.id),
+          })),
         });
       })
       .catch(() => {

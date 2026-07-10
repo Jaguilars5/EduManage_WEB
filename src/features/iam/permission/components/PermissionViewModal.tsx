@@ -52,9 +52,7 @@ export const PermissionViewModal: React.FC<Props> = ({
       permissionService
         .get({ id: entityId })
         .then((data) => dispatch({ type: "success", data }))
-        .catch((err: Error) =>
-          dispatch({ type: "error", error: err.message }),
-        );
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, entityId]);
 
@@ -98,7 +96,7 @@ export const PermissionViewModal: React.FC<Props> = ({
           )}
 
           {state.error && (
-            <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+            <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
               <X className="size-4 shrink-0" />
               {state.error}
             </div>

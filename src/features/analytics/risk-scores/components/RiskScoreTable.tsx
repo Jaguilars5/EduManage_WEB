@@ -62,8 +62,8 @@ export const RiskScoreTable = ({
             : search || undefined,
         risk_label:
           overrides?.risk_label !== undefined
-            ? (overrides.risk_label || undefined) as RiskLabelT | undefined
-            : (riskLabelFilter || undefined) as RiskLabelT | undefined,
+            ? ((overrides.risk_label || undefined) as RiskLabelT | undefined)
+            : ((riskLabelFilter || undefined) as RiskLabelT | undefined),
         academic_period: academicPeriodId,
       });
     },
@@ -118,17 +118,17 @@ export const RiskScoreTable = ({
       render: (s) => {
         const label = deriveRiskLabelFromScore(s.risk_score);
         return (
-        <div className="flex items-center gap-2">
-          <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
-            <div
-              className={`h-full rounded-full transition-all ${RISK_BAR_COLORS[label]}`}
-              style={{ width: `${Math.min(s.risk_score, 100)}%` }}
-            />
+          <div className="flex items-center gap-2">
+            <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
+              <div
+                className={`h-full rounded-full transition-all ${RISK_BAR_COLORS[label]}`}
+                style={{ width: `${Math.min(s.risk_score, 100)}%` }}
+              />
+            </div>
+            <span className="text-xs font-medium text-text-secondary">
+              {formatRiskScore(s.risk_score)}
+            </span>
           </div>
-          <span className="text-xs font-medium text-text-secondary">
-            {formatRiskScore(s.risk_score)}
-          </span>
-        </div>
         );
       },
     },
@@ -194,7 +194,9 @@ export const RiskScoreTable = ({
           disabled={isCalculating}
           className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <RotateCcw className={`size-4 ${isCalculating ? "animate-spin" : ""}`} />
+          <RotateCcw
+            className={`size-4 ${isCalculating ? "animate-spin" : ""}`}
+          />
           {isCalculating ? "Calculando..." : "Recalcular"}
         </button>
       </div>

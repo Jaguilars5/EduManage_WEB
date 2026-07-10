@@ -39,7 +39,10 @@ export interface PeriodTypeGetParamsT {
   id: number;
 }
 
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 import type { PaginatedResult } from "@shared/types/api.response.types";
 
 export type PeriodTypeDeleteParamsT = SoftDeleteParamsT;

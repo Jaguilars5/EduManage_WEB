@@ -81,7 +81,10 @@ export const PermissionTable: React.FC<Props> = ({
       loadData({
         page: overrides?.page ?? page,
         pageSize: overrides?.pageSize ?? pageSize,
-        search: overrides?.search !== undefined ? overrides.search : search || undefined,
+        search:
+          overrides?.search !== undefined
+            ? overrides.search
+            : search || undefined,
         ordering: overrides?.ordering ?? ordering,
         filters: overrides?.filters ?? buildFilters(),
       });
@@ -117,13 +120,10 @@ export const PermissionTable: React.FC<Props> = ({
     [fetchData],
   );
 
-  const handleModuleChange = useCallback(
-    (option: SelectOptionT) => {
-      setModuleFilter(option.value as string);
-      setPage(1);
-    },
-    [],
-  );
+  const handleModuleChange = useCallback((option: SelectOptionT) => {
+    setModuleFilter(option.value as string);
+    setPage(1);
+  }, []);
 
   useEffect(() => {
     fetchData({ page: 1 });

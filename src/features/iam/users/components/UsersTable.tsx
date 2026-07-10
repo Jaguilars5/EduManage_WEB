@@ -75,7 +75,10 @@ export const UsersTable: React.FC<Props> = ({
       loadData({
         page: overrides?.page ?? page,
         pageSize: overrides?.pageSize ?? pageSize,
-        search: overrides?.search !== undefined ? overrides.search : search || undefined,
+        search:
+          overrides?.search !== undefined
+            ? overrides.search
+            : search || undefined,
         ordering: overrides?.ordering ?? ordering,
         filters: overrides?.filters ?? buildFilters(),
       });
@@ -111,21 +114,15 @@ export const UsersTable: React.FC<Props> = ({
     [fetchData],
   );
 
-  const handleRoleChange = useCallback(
-    (option: SelectOptionT) => {
-      setRoleFilter(Number(option.value) || 0);
-      setPage(1);
-    },
-    [],
-  );
+  const handleRoleChange = useCallback((option: SelectOptionT) => {
+    setRoleFilter(Number(option.value) || 0);
+    setPage(1);
+  }, []);
 
-  const handleIsActiveChange = useCallback(
-    (option: SelectOptionT) => {
-      setIsActiveFilter(option.value as string);
-      setPage(1);
-    },
-    [],
-  );
+  const handleIsActiveChange = useCallback((option: SelectOptionT) => {
+    setIsActiveFilter(option.value as string);
+    setPage(1);
+  }, []);
 
   useEffect(() => {
     fetchData({ page: 1 });
@@ -139,7 +136,11 @@ export const UsersTable: React.FC<Props> = ({
       key: "names",
       label: "Nombres",
       className: tableColumnsClassname,
-      render: (entity) => <span>{entity.names} {entity.last_names}</span>,
+      render: (entity) => (
+        <span>
+          {entity.names} {entity.last_names}
+        </span>
+      ),
     },
     { key: "email", label: "Email", className: tableColumnsClassname },
     {
@@ -220,19 +221,39 @@ export const UsersTable: React.FC<Props> = ({
         loadingMessage="Cargando usuarios..."
         rowActions={(entity) => (
           <div className="flex items-center justify-end gap-1">
-            <button type="button" onClick={() => onView(entity)} className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary" title="Ver detalle">
+            <button
+              type="button"
+              onClick={() => onView(entity)}
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
+              title="Ver detalle"
+            >
               <Eye className="size-4" />
             </button>
             {canEdit && (
-              <button type="button" onClick={() => onEdit(entity)} className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary" title="Editar">
+              <button
+                type="button"
+                onClick={() => onEdit(entity)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
+                title="Editar"
+              >
                 <Pencil className="size-4" />
               </button>
             )}
-            <button type="button" onClick={() => onChangePassword(entity)} className="inline-flex items-center justify-center rounded-md p-2 text-amber-400 transition-colors hover:bg-amber-50 hover:text-amber-600" title="Cambiar contraseña">
+            <button
+              type="button"
+              onClick={() => onChangePassword(entity)}
+              className="inline-flex items-center justify-center rounded-md p-2 text-warning/50 transition-colors hover:bg-warning-bg hover:text-warning"
+              title="Cambiar contraseña"
+            >
               <KeyRound className="size-4" />
             </button>
             {canDelete && (
-              <button type="button" onClick={() => onDelete(entity)} className="inline-flex items-center justify-center rounded-md p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600" title="Eliminar">
+              <button
+                type="button"
+                onClick={() => onDelete(entity)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 transition-colors hover:bg-danger-bg hover:text-danger"
+                title="Eliminar"
+              >
                 <Trash2 className="size-4" />
               </button>
             )}
@@ -246,8 +267,15 @@ export const UsersTable: React.FC<Props> = ({
         totalItems={data.length}
         isLoading={isLoading}
         hasNextPage={hasNextPage}
-        onPageChange={(newPage) => { setPage(newPage); fetchData({ page: newPage }); }}
-        onPageSizeChange={(newSize) => { setPageSize(newSize); setPage(1); fetchData({ page: 1, pageSize: newSize }); }}
+        onPageChange={(newPage) => {
+          setPage(newPage);
+          fetchData({ page: newPage });
+        }}
+        onPageSizeChange={(newSize) => {
+          setPageSize(newSize);
+          setPage(1);
+          fetchData({ page: 1, pageSize: newSize });
+        }}
       />
     </div>
   );

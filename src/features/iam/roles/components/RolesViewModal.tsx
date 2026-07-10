@@ -52,9 +52,7 @@ export const RolesViewModal: React.FC<Props> = ({
       roleService
         .get({ id: entityId })
         .then((data) => dispatch({ type: "success", data }))
-        .catch((err: Error) =>
-          dispatch({ type: "error", error: err.message }),
-        );
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, entityId]);
 
@@ -66,9 +64,7 @@ export const RolesViewModal: React.FC<Props> = ({
       <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-text">
-              Detalle de Rol
-            </h3>
+            <h3 className="text-lg font-semibold text-text">Detalle de Rol</h3>
             <p className="mt-0.5 text-sm text-text-secondary">
               Información del rol
             </p>
@@ -98,7 +94,7 @@ export const RolesViewModal: React.FC<Props> = ({
           )}
 
           {state.error && (
-            <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+            <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
               <X className="size-4 shrink-0" />
               {state.error}
             </div>
@@ -127,7 +123,7 @@ export const RolesViewModal: React.FC<Props> = ({
                   <span
                     className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium ${
                       state.data.is_active
-                        ? "bg-emerald-50 text-emerald-700"
+                        ? "bg-success-bg text-success"
                         : "bg-muted text-text-secondary"
                     }`}
                   >
@@ -141,23 +137,24 @@ export const RolesViewModal: React.FC<Props> = ({
                 </div>
               </div>
 
-              {state.data.role_permissions && state.data.role_permissions.length > 0 && (
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                    Permisos Asignados
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {state.data.role_permissions.map((rp) => (
-                      <span
-                        key={rp.id}
-                        className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700"
-                      >
-                        {rp.permission.code}
-                      </span>
-                    ))}
+              {state.data.role_permissions &&
+                state.data.role_permissions.length > 0 && (
+                  <div>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                      Permisos Asignados
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {state.data.role_permissions.map((rp) => (
+                        <span
+                          key={rp.id}
+                          className="inline-flex items-center gap-1 rounded-md bg-info-bg px-2 py-1 text-xs font-medium text-info"
+                        >
+                          {rp.permission.code}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
             </div>
           )}
         </div>

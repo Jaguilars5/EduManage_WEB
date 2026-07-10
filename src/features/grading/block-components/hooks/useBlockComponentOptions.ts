@@ -63,9 +63,7 @@ export const useBlockComponentOptions = (
     return findAcademicPeriodByDate(academicPeriodOptions, referenceDate);
   }, [academicPeriodOptions, referenceDate]);
 
-  const academicPeriodId = resolvedPeriod
-    ? Number(resolvedPeriod.value)
-    : null;
+  const academicPeriodId = resolvedPeriod ? Number(resolvedPeriod.value) : null;
 
   useEffect(() => {
     if (
@@ -85,7 +83,8 @@ export const useBlockComponentOptions = (
     if (!academicPeriodId) {
       dispatch({
         type: "error",
-        error: "No hay un período académico vigente para la fecha seleccionada.",
+        error:
+          "No hay un período académico vigente para la fecha seleccionada.",
       });
       return;
     }
@@ -136,11 +135,20 @@ export const useBlockComponentOptions = (
 export const useBlockComponentFilterCatalogs = () => {
   const { academicPeriodOptions } = useAcademicPeriodOptions();
 
-  const { options: evaluationBlockOptions, loading: loadingBlocks } = useCatalogOptions(
-    () => evaluationBlockService.list({ page: 1, pageSize: 100 }).then((r) => r.items),
-    [],
-    (b) => ({ label: b.name, value: String(b.id) }),
-  );
+  const { options: evaluationBlockOptions, loading: loadingBlocks } =
+    useCatalogOptions(
+      () =>
+        evaluationBlockService
+          .list({ page: 1, pageSize: 100 })
+          .then((r) => r.items),
+      [],
+      (b) => ({ label: b.name, value: String(b.id) }),
+    );
 
-  return { evaluationBlockOptions, academicPeriodOptions, statusOptions: STATUS_OPTIONS, loadingBlocks };
+  return {
+    evaluationBlockOptions,
+    academicPeriodOptions,
+    statusOptions: STATUS_OPTIONS,
+    loadingBlocks,
+  };
 };

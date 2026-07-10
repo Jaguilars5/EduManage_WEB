@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { TEACHER_SUBJECT_SECTION_ENDPOINTS } from "./teacher-subject-section.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
 import type {
@@ -46,7 +50,9 @@ class TeacherSubjectSectionService implements TeacherSubjectSectionServiceT {
     }
   }
 
-  async get(params: TeacherSubjectSectionGetParamsT): Promise<TeacherSubjectSectionT> {
+  async get(
+    params: TeacherSubjectSectionGetParamsT,
+  ): Promise<TeacherSubjectSectionT> {
     try {
       const { data } = await apiClient.get<ResponseApi<TeacherSubjectSectionT>>(
         TEACHER_SUBJECT_SECTION_ENDPOINTS.GET(params.id),
@@ -57,31 +63,35 @@ class TeacherSubjectSectionService implements TeacherSubjectSectionServiceT {
     }
   }
 
-  async create(payload: TeacherSubjectSectionCreateDataT): Promise<TeacherSubjectSectionT> {
+  async create(
+    payload: TeacherSubjectSectionCreateDataT,
+  ): Promise<TeacherSubjectSectionT> {
     try {
-      const { data } = await apiClient.post<ResponseApi<TeacherSubjectSectionT>>(
-        TEACHER_SUBJECT_SECTION_ENDPOINTS.CREATE,
-        payload,
-      );
+      const { data } = await apiClient.post<
+        ResponseApi<TeacherSubjectSectionT>
+      >(TEACHER_SUBJECT_SECTION_ENDPOINTS.CREATE, payload);
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }
 
-  async update(params: TeacherSubjectSectionUpdateParamsT): Promise<TeacherSubjectSectionT> {
+  async update(
+    params: TeacherSubjectSectionUpdateParamsT,
+  ): Promise<TeacherSubjectSectionT> {
     try {
-      const { data } = await apiClient.patch<ResponseApi<TeacherSubjectSectionT>>(
-        TEACHER_SUBJECT_SECTION_ENDPOINTS.UPDATE(params.id),
-        params.data,
-      );
+      const { data } = await apiClient.patch<
+        ResponseApi<TeacherSubjectSectionT>
+      >(TEACHER_SUBJECT_SECTION_ENDPOINTS.UPDATE(params.id), params.data);
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }
 
-  async softDelete(params: TeacherSubjectSectionDeleteParamsT): Promise<SoftDeleteResponseT> {
+  async softDelete(
+    params: TeacherSubjectSectionDeleteParamsT,
+  ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
       const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(

@@ -1,6 +1,7 @@
 import {
     academicPeriodsReducer, classScheduleReducer, periodTypeReducer, subjectAcademicConfigReducer,
-    subjectOfferingReducer, subjectsReducer, teacherReducer as teachersReducer, teacherSubjectSectionsReducer
+    subjectOfferingReducer, subjectsReducer, teacherReducer as teachersReducer,
+    teacherSubjectSectionsReducer
 } from "@features/academic";
 import {
     analyticsReducer, earlyAlertReducer, riskScoreReducer, scoringConfigReducer

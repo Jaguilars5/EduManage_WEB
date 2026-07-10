@@ -48,15 +48,28 @@ export default function PeriodGradeSummariesPage() {
     promotionStatusOptions,
   } = usePeriodGradeSummaryOptions();
 
-  const [viewingItem, setViewingItem] = useState<PeriodGradeSummaryT | null>(null);
+  const [viewingItem, setViewingItem] = useState<PeriodGradeSummaryT | null>(
+    null,
+  );
   const [isViewOpen, setIsViewOpen] = useState(false);
-  const [deletingItem, setDeletingItem] = useState<PeriodGradeSummaryT | null>(null);
+  const [deletingItem, setDeletingItem] = useState<PeriodGradeSummaryT | null>(
+    null,
+  );
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const permissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(permissions, PERIOD_GRADE_SUMMARIES_PERMISSIONS.CREATE);
-  const canEdit = hasPermission(permissions, PERIOD_GRADE_SUMMARIES_PERMISSIONS.UPDATE);
-  const canDelete = hasPermission(permissions, PERIOD_GRADE_SUMMARIES_PERMISSIONS.DELETE);
+  const canCreate = hasPermission(
+    permissions,
+    PERIOD_GRADE_SUMMARIES_PERMISSIONS.CREATE,
+  );
+  const canEdit = hasPermission(
+    permissions,
+    PERIOD_GRADE_SUMMARIES_PERMISSIONS.UPDATE,
+  );
+  const canDelete = hasPermission(
+    permissions,
+    PERIOD_GRADE_SUMMARIES_PERMISSIONS.DELETE,
+  );
 
   const openViewModal = useCallback((entity: PeriodGradeSummaryT) => {
     setViewingItem(entity);

@@ -32,7 +32,7 @@ export const AcademicPeriodCard: React.FC<AcademicPeriodCardProps> = ({
 
   useEffect(() => {
     onChange(formik.values);
-  }, [formik.values]);
+  }, [formik.values]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="rounded-lg border border-border bg-muted p-4">

@@ -1,24 +1,42 @@
 import { AlertCircle, CheckCircle2, Info, X, XCircle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
-export type ToastVariantT = "success" | "error" | "info" | "warning";
+import { _addToastFn, _getNextId } from "./toastUtils";
 
+import type { ToastVariantT } from "./toastUtils";
 interface ToastItemProps {
   message: string;
   variant: ToastVariantT;
   onDismiss: () => void;
 }
 
-const VARIANT_STYLES: Record<ToastVariantT, { container: string; icon: typeof Info }> = {
-  success: { container: "border-success/30 bg-success-bg text-success", icon: CheckCircle2 },
-  error: { container: "border-danger/30 bg-danger-bg text-danger", icon: XCircle },
+const VARIANT_STYLES: Record<
+  ToastVariantT,
+  { container: string; icon: typeof Info }
+> = {
+  success: {
+    container: "border-success/30 bg-success-bg text-success",
+    icon: CheckCircle2,
+  },
+  error: {
+    container: "border-danger/30 bg-danger-bg text-danger",
+    icon: XCircle,
+  },
   info: { container: "border-info/30 bg-info-bg text-info", icon: Info },
-  warning: { container: "border-warning/30 bg-warning-bg text-warning", icon: AlertCircle },
+  warning: {
+    container: "border-warning/30 bg-warning-bg text-warning",
+    icon: AlertCircle,
+  },
 };
 
 function ToastItem({ message, variant, onDismiss }: ToastItemProps) {
   const styles = VARIANT_STYLES[variant];
   const Icon = styles.icon;
+
+  useEffect(() => {
+    const timer = setTimeout(onDismiss, 3000);
+    return () => clearTimeout(timer);
+  }, [onDismiss]);
 
   return (
     <div
@@ -37,24 +55,19 @@ function ToastItem({ message, variant, onDismiss }: ToastItemProps) {
   );
 }
 
-let toastIdCounter = 0;
-let addToastFn: ((message: string, variant: ToastVariantT) => void) | null = null;
-
-export function toast(message: string, variant: ToastVariantT = "info") {
-  addToastFn?.(message, variant);
-}
-
 export function ToastContainer() {
-  const [items, setItems] = useState<{ id: number; message: string; variant: ToastVariantT }[]>([]);
+  const [items, setItems] = useState<
+    { id: number; message: string; variant: ToastVariantT }[]
+  >([]);
 
   const add = useCallback((message: string, variant: ToastVariantT) => {
-    const id = ++toastIdCounter;
+    const id = _getNextId();
     setItems((prev) => [...prev, { id, message, variant }]);
   }, []);
 
   useEffect(() => {
-    addToastFn = add;
-    return () => { addToastFn = null; };
+    _addToastFn(add);
+    return () => _addToastFn(null);
   }, [add]);
 
   const dismiss = useCallback((id: number) => {

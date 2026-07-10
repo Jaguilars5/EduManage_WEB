@@ -2,16 +2,20 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { NOTIFICATION_ENDPOINTS } from "./notification.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 
 import type { NotificationT, UnreadCountResponseT } from "./notification.types";
 
 class NotificationService {
   async list(): Promise<PaginatedResult<NotificationT>> {
     try {
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<NotificationT>>>(
-        NOTIFICATION_ENDPOINTS.LIST,
-      );
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<NotificationT>>
+      >(NOTIFICATION_ENDPOINTS.LIST);
       return { items: data.data.results, count: data.data.count };
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

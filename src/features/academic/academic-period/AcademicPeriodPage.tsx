@@ -95,14 +95,14 @@ export default function AcademicPeriodsPage() {
             Periodos Academicos
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Gestiona los periodos de evaluacion del ano lectivo
+            Gestiona los periodos de evaluacion del año lectivo
           </p>
         </div>
         {canCreate && (
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Plus className="size-4" />
             Nuevo Periodo

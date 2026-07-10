@@ -75,27 +75,34 @@ export const usePeriodGradeSummaryOptions = () => {
       academicPeriodService.list({ page: 1, pageSize: 100 }),
       qualitativeScaleService.list({ page: 1, pageSize: 100 }),
     ])
-      .then(([{ items: enrollments }, { items: subjectOfferings }, { items: academicPeriods }, { items: qualitativeScales }]) => {
-        if (cancelled) return;
-        dispatch({
-          type: "success",
-          enrollments: enrollments.map((item) => ({
-            label: item.student_name,
-            value: String(item.id),
-          })),
-          subjectOfferings: subjectOfferings.map((item) => ({
-            label: item.section_name,
-            value: String(item.id),
-          })),
-          academicPeriods: academicPeriods.map((item) => ({
-            label: item.name,
-            value: String(item.id),
-          })),
-          qualitativeScales: qualitativeScales
-            .filter((item) => item.is_active)
-            .map((item) => ({ label: item.name, value: String(item.id) })),
-        });
-      })
+      .then(
+        ([
+          { items: enrollments },
+          { items: subjectOfferings },
+          { items: academicPeriods },
+          { items: qualitativeScales },
+        ]) => {
+          if (cancelled) return;
+          dispatch({
+            type: "success",
+            enrollments: enrollments.map((item) => ({
+              label: item.student_name,
+              value: String(item.id),
+            })),
+            subjectOfferings: subjectOfferings.map((item) => ({
+              label: item.section_name,
+              value: String(item.id),
+            })),
+            academicPeriods: academicPeriods.map((item) => ({
+              label: item.name,
+              value: String(item.id),
+            })),
+            qualitativeScales: qualitativeScales
+              .filter((item) => item.is_active)
+              .map((item) => ({ label: item.name, value: String(item.id) })),
+          });
+        },
+      )
       .catch(() => {
         if (!cancelled) dispatch({ type: "error" });
       });

@@ -3,10 +3,7 @@ import { Eye, Pencil } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { DAY_OF_WEEK_OPTIONS } from "@features/academic/class-schedule/class-schedule.constants";
 import { CustomSelect, SearchInput } from "@shared/components/Form";

@@ -10,7 +10,10 @@ export const useAcademicPeriodOptions = () => {
     AcademicPeriodT,
     AcademicPeriodRangeOption
   >(
-    () => academicPeriodService.list({ page: 1, pageSize: 100 }).then((r) => r.items),
+    () =>
+      academicPeriodService
+        .list({ page: 1, pageSize: 100 })
+        .then((r) => r.items),
     [],
     (period): AcademicPeriodRangeOption => ({
       label: period.name,

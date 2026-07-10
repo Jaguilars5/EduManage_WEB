@@ -60,7 +60,9 @@ export const PeriodGradeSummaryDeleteModal: React.FC<Props> = ({
           {phase === "probing" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
               <Loader2 className="size-8 animate-spin text-text-muted" />
-              <p className="text-sm text-text-secondary">Verificando registros relacionados...</p>
+              <p className="text-sm text-text-secondary">
+                Verificando registros relacionados...
+              </p>
             </div>
           )}
 
@@ -96,18 +98,30 @@ export const PeriodGradeSummaryDeleteModal: React.FC<Props> = ({
             </>
           )}
 
-          {(phase === "deactivating") && (
+          {phase === "deactivating" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
               <Loader2 className="size-8 animate-spin text-danger/50" />
-              <p className="text-sm text-text-secondary">Desactivando resumen...</p>
+              <p className="text-sm text-text-secondary">
+                Desactivando resumen...
+              </p>
             </div>
           )}
 
           {phase === "done" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <span className="flex size-12 items-center justify-center rounded-full bg-success-bg text-success">
-                <svg className="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                <svg
+                  className="size-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
                 </svg>
               </span>
               <div>
@@ -128,7 +142,9 @@ export const PeriodGradeSummaryDeleteModal: React.FC<Props> = ({
               <span className="flex size-12 items-center justify-center rounded-full bg-danger-bg text-danger">
                 <AlertTriangle className="size-6" />
               </span>
-              <p className="text-sm text-danger">{errorMsg ?? "Error al desactivar el resumen"}</p>
+              <p className="text-sm text-danger">
+                {errorMsg ?? "Error al desactivar el resumen"}
+              </p>
             </div>
           )}
         </div>

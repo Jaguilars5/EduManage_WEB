@@ -8,7 +8,10 @@ export const FormShowcase = memo(function FormShowcase() {
         <form onSubmit={(e) => e.preventDefault()} noValidate>
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-text mb-1.5" htmlFor="form-name">
+              <label
+                className="block text-sm font-medium text-text mb-1.5"
+                htmlFor="form-name"
+              >
                 Nombre completo
               </label>
               <input
@@ -19,7 +22,10 @@ export const FormShowcase = memo(function FormShowcase() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-text mb-1.5" htmlFor="form-email">
+              <label
+                className="block text-sm font-medium text-text mb-1.5"
+                htmlFor="form-email"
+              >
                 Correo electronico
               </label>
               <input
@@ -30,7 +36,10 @@ export const FormShowcase = memo(function FormShowcase() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-text mb-1.5" htmlFor="form-role">
+              <label
+                className="block text-sm font-medium text-text mb-1.5"
+                htmlFor="form-role"
+              >
                 Rol
               </label>
               <select
@@ -44,7 +53,10 @@ export const FormShowcase = memo(function FormShowcase() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-text mb-1.5" htmlFor="form-bio">
+              <label
+                className="block text-sm font-medium text-text mb-1.5"
+                htmlFor="form-bio"
+              >
                 Biografia
               </label>
               <textarea
@@ -60,7 +72,10 @@ export const FormShowcase = memo(function FormShowcase() {
                 type="checkbox"
                 className="size-4 rounded border-slate-300 text-primary focus:ring-primary"
               />
-              <label htmlFor="form-terms" className="text-sm text-text cursor-pointer">
+              <label
+                htmlFor="form-terms"
+                className="text-sm text-text cursor-pointer"
+              >
                 Acepto los terminos y condiciones
               </label>
             </div>

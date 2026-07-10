@@ -70,7 +70,9 @@ export const useAcademicGradeController = () => {
   );
 
   const disable = useCallback(
-    async (params: AcademicGradeDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: AcademicGradeDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await academicGradeService.softDelete(params);
         // Only dispatch entityDeleted when actually deactivated

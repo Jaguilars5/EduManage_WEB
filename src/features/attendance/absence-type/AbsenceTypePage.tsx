@@ -20,8 +20,15 @@ export default function AbsenceTypesPage() {
   const canEdit = hasPermission(permissions, ABSENCE_TYPE_PERMISSIONS.UPDATE);
   const canDelete = hasPermission(permissions, ABSENCE_TYPE_PERMISSIONS.DELETE);
 
-  const { items, totalCount, isLoading, loadItems, createItem, updateItem, deleteItem } =
-    useAbsenceTypeController();
+  const {
+    items,
+    totalCount,
+    isLoading,
+    loadItems,
+    createItem,
+    updateItem,
+    deleteItem,
+  } = useAbsenceTypeController();
 
   const {
     isOpen,
@@ -63,7 +70,9 @@ export default function AbsenceTypesPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-text">Tipos de Ausencia</h1>
+          <h1 className="text-2xl font-extrabold text-text">
+            Tipos de Ausencia
+          </h1>
           <p className="mt-1 text-sm text-text-secondary">
             Gestiona los tipos de ausencia
           </p>

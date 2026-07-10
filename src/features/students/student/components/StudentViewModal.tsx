@@ -1,13 +1,5 @@
 import {
-  BookOpen,
-  Building2,
-  Calendar,
-  FileText,
-  Mail,
-  MapPin,
-  Phone,
-  User,
-  X,
+    BookOpen, Building2, Calendar, FileText, Mail, MapPin, Phone, User, X
 } from "lucide-react";
 import { useEffect, useReducer } from "react";
 
@@ -122,7 +114,7 @@ export const StudentViewModal: React.FC<StudentViewModalProps> = ({
           )}
 
           {state.error && (
-            <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+            <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
               <X className="size-4 shrink-0" />
               {state.error}
             </div>
@@ -152,11 +144,7 @@ export const StudentViewModal: React.FC<StudentViewModalProps> = ({
                 <DetailRow
                   icon={<Calendar className="size-4" />}
                   label="Fecha de Nacimiento"
-                  value={
-                    state.data.birth_date
-                      ? state.data.birth_date
-                      : "—"
-                  }
+                  value={state.data.birth_date ? state.data.birth_date : "—"}
                 />
                 <DetailRow
                   icon={<Mail className="size-4" />}
@@ -222,7 +210,7 @@ export const StudentViewModal: React.FC<StudentViewModalProps> = ({
                       Estado
                     </p>
                     <span
-                      className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${state.data.is_active ? "bg-emerald-50 text-emerald-700" : "bg-muted text-text-secondary"}`}
+                      className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${state.data.is_active ? "bg-success-bg text-success" : "bg-muted text-text-secondary"}`}
                     >
                       <span
                         className={`size-1.5 rounded-full ${state.data.is_active ? "bg-success" : "bg-text-muted"}`}

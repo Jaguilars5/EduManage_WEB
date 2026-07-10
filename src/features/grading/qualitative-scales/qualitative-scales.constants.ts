@@ -5,7 +5,8 @@ export const QUALITATIVE_SCALES_ENDPOINTS = {
   CREATE: QUALITATIVE_SCALES_BASE_URL,
   GET: (id: number) => `${QUALITATIVE_SCALES_BASE_URL}${id}/`,
   UPDATE: (id: number) => `${QUALITATIVE_SCALES_BASE_URL}${id}/`,
-  SOFT_DELETE: (id: number) => `${QUALITATIVE_SCALES_BASE_URL}${id}/soft-delete/`,
+  SOFT_DELETE: (id: number) =>
+    `${QUALITATIVE_SCALES_BASE_URL}${id}/soft-delete/`,
 } as const;
 
 export const QUALITATIVE_SCALES_PERMISSIONS = {

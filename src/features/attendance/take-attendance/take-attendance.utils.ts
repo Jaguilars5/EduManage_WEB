@@ -99,10 +99,7 @@ const formatTimeRange = (startTime: string, endTime: string): string =>
   `${startTime.slice(0, 5)} - ${endTime.slice(0, 5)}`;
 
 export type ScheduleWindowLockReasonT =
-  | "before_class"
-  | "after_class"
-  | "past_registered"
-  | null;
+  "before_class" | "after_class" | "past_registered" | null;
 
 export function getScheduleWindowLockReason(
   ctx: { startTime: string; endTime: string; attendanceDate: string } | null,

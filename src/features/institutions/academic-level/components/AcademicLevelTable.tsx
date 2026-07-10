@@ -52,7 +52,9 @@ export const AcademicLevelTable: React.FC<AcademicLevelTableProps> = ({
   const dr = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const buildParams = useCallback(
-    (overrides?: Partial<AcademicLevelListParamsT>): AcademicLevelListParamsT => {
+    (
+      overrides?: Partial<AcademicLevelListParamsT>,
+    ): AcademicLevelListParamsT => {
       const filters: AcademicLevelListParamsT["filters"] = {};
       const active = overrides?.filters?.is_active ?? isActiveFilter;
       if (active !== undefined) filters.is_active = active;

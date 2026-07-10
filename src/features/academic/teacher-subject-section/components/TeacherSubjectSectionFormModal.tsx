@@ -1,4 +1,4 @@
-﻿import { useFormik } from "formik";
+import { useFormik } from "formik";
 import { X } from "lucide-react";
 
 import { checkboxClassname, selectClassname } from "@app/styles/styles";

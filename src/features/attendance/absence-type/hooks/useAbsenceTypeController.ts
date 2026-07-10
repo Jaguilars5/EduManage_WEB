@@ -36,7 +36,9 @@ export const useAbsenceTypeController = () => {
       } catch (err) {
         dispatch(
           loadError(
-            err instanceof Error ? err.message : "Error al cargar tipos de ausencia",
+            err instanceof Error
+              ? err.message
+              : "Error al cargar tipos de ausencia",
           ),
         );
       }
@@ -103,4 +105,6 @@ export const useAbsenceTypeController = () => {
   };
 };
 
-export type AbsenceTypeControllerT = ReturnType<typeof useAbsenceTypeController>;
+export type AbsenceTypeControllerT = ReturnType<
+  typeof useAbsenceTypeController
+>;

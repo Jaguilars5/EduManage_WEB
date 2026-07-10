@@ -1,17 +1,9 @@
-﻿import { useFormik } from "formik";
+import { useFormik } from "formik";
 import { X } from "lucide-react";
 
-import {
-  checkboxClassname,
-  inputClassname,
-  selectClassname,
-} from "@app/styles/styles";
+import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
 import { ErrorsInForm } from "@shared/components/ErrorsInForm";
-import {
-  CustomCheckbox,
-  CustomInput,
-  CustomSelect,
-} from "@shared/components/Form";
+import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
 import { conductIncidentSchema } from "../conduct-incident.utils";
 

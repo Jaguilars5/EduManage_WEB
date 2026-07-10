@@ -5,17 +5,8 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { enrollmentService } from "../enrollments.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectEnrollments,
-  selectEnrollmentsError,
-  selectEnrollmentsStatus,
-  selectEnrollmentsTotalCount,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectEnrollments, selectEnrollmentsError, selectEnrollmentsStatus, selectEnrollmentsTotalCount
 } from "../enrollments.slice";
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
@@ -108,4 +99,6 @@ export const useEnrollmentsController = () => {
   };
 };
 
-export type EnrollmentsControllerT = ReturnType<typeof useEnrollmentsController>;
+export type EnrollmentsControllerT = ReturnType<
+  typeof useEnrollmentsController
+>;

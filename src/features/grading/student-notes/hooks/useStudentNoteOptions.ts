@@ -70,23 +70,29 @@ export const useStudentNoteOptions = () => {
       evaluativeActivityService.list({ page: 1, pageSize: 100 }),
       qualitativeScaleService.list({ page: 1, pageSize: 100 }),
     ])
-      .then(([{ items: enrollments }, evaluativeActivities, { items: qualitativeScales }]) => {
-        if (cancelled) return;
-        dispatch({
-          type: "success",
-          enrollments: enrollments.map((item) => ({
-            label: item.student_name,
-            value: String(item.id),
-          })),
-          evaluativeActivities: evaluativeActivities.map((item) => ({
-            label: item.title,
-            value: String(item.id),
-          })),
-          qualitativeScales: qualitativeScales
-            .filter((item) => item.is_active)
-            .map((item) => ({ label: item.name, value: String(item.id) })),
-        });
-      })
+      .then(
+        ([
+          { items: enrollments },
+          evaluativeActivities,
+          { items: qualitativeScales },
+        ]) => {
+          if (cancelled) return;
+          dispatch({
+            type: "success",
+            enrollments: enrollments.map((item) => ({
+              label: item.student_name,
+              value: String(item.id),
+            })),
+            evaluativeActivities: evaluativeActivities.map((item) => ({
+              label: item.title,
+              value: String(item.id),
+            })),
+            qualitativeScales: qualitativeScales
+              .filter((item) => item.is_active)
+              .map((item) => ({ label: item.name, value: String(item.id) })),
+          });
+        },
+      )
       .catch(() => {
         if (!cancelled) dispatch({ type: "error" });
       });

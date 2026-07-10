@@ -9,7 +9,8 @@ interface HeaderProps {
 }
 
 export function Header({ onMenuClick }: HeaderProps) {
-  const { unreadCount, togglePanel, loadUnreadCount } = useNotificationController();
+  const { unreadCount, togglePanel, loadUnreadCount } =
+    useNotificationController();
   const [shake, setShake] = useState(false);
   const prevCountRef = useRef(unreadCount);
 

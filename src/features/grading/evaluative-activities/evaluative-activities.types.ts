@@ -19,10 +19,7 @@ export interface EvaluativeActivityT {
 }
 
 export type EvaluativeActivityOrderingT =
-  | "title"
-  | "-title"
-  | "due_date"
-  | "-due_date";
+  "title" | "-title" | "due_date" | "-due_date";
 
 export interface EvaluativeActivityListParamsT {
   page?: number;

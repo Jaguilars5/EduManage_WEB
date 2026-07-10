@@ -52,9 +52,9 @@ interface UseTeacherSubjectSectionOptionsParams {
  * - Si rol = TEACHER: filtra por usuario, asignación activa y año lectivo activo.
  * - Si otro rol: respeta el parámetro `isActive` recibido.
  */
-export const useTeacherSubjectSectionOptions = (
-  { isActive }: UseTeacherSubjectSectionOptionsParams = {},
-) => {
+export const useTeacherSubjectSectionOptions = ({
+  isActive,
+}: UseTeacherSubjectSectionOptionsParams = {}) => {
   const [state, dispatch] = useReducer(reducer, {
     options: [],
     loading: true,
@@ -95,9 +95,10 @@ export const useTeacherSubjectSectionOptions = (
         if (cancelled) return;
 
         // Refuerzo en cliente por si el backend ignora algún filtro.
-        const visible = isTeacher && user
-          ? items.filter((i) => i.user === user.id && i.is_active)
-          : items;
+        const visible =
+          isTeacher && user
+            ? items.filter((i) => i.user === user.id && i.is_active)
+            : items;
 
         dispatch({
           type: "success",
@@ -116,5 +117,8 @@ export const useTeacherSubjectSectionOptions = (
     };
   }, [user, isTeacher, effectiveIsActive]);
 
-  return { teacherSubjectSectionOptions: state.options, loading: state.loading };
+  return {
+    teacherSubjectSectionOptions: state.options,
+    loading: state.loading,
+  };
 };

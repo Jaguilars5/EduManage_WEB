@@ -31,7 +31,9 @@ class SubjectService implements SubjectServiceT {
       const orderingQuery = params?.ordering
         ? `&ordering=${encodeURIComponent(params.ordering)}`
         : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<SubjectT>>>(
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<SubjectT>>
+      >(
         `${SUBJECT_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}`,
       );
       return { items: data.data.results, count: data.data.count };

@@ -1,23 +1,23 @@
 import { memo, useCallback, useState } from "react";
 
-import { DesignSystemSidebar } from "./components/DesignSystemSidebar";
-import { ColorTokens } from "./components/ColorTokens";
-import { TypographyTokens } from "./components/TypographyTokens";
-import { SpacingTokens } from "./components/SpacingTokens";
-import { ButtonShowcase } from "./components/ButtonShowcase";
-import { InputShowcase } from "./components/InputShowcase";
-import { SelectShowcase } from "./components/SelectShowcase";
-import { TextareaShowcase } from "./components/TextareaShowcase";
-import { CheckboxRadioSwitchShowcase } from "./components/CheckboxRadioSwitchShowcase";
-import { BadgeShowcase } from "./components/BadgeShowcase";
 import { AlertShowcase } from "./components/AlertShowcase";
-import { TableShowcase } from "./components/TableShowcase";
+import { BadgeShowcase } from "./components/BadgeShowcase";
+import { ButtonShowcase } from "./components/ButtonShowcase";
+import { CardPanelShowcase } from "./components/CardPanelShowcase";
+import { CheckboxRadioSwitchShowcase } from "./components/CheckboxRadioSwitchShowcase";
+import { ColorTokens } from "./components/ColorTokens";
+import { DashboardShowcase } from "./components/DashboardShowcase";
+import { DesignSystemSidebar } from "./components/DesignSystemSidebar";
+import { DropdownShowcase } from "./components/DropdownShowcase";
+import { FormShowcase } from "./components/FormShowcase";
+import { InputShowcase } from "./components/InputShowcase";
 import { ModalShowcase } from "./components/ModalShowcase";
 import { PaginationShowcase } from "./components/PaginationShowcase";
-import { DropdownShowcase } from "./components/DropdownShowcase";
-import { CardPanelShowcase } from "./components/CardPanelShowcase";
-import { DashboardShowcase } from "./components/DashboardShowcase";
-import { FormShowcase } from "./components/FormShowcase";
+import { SelectShowcase } from "./components/SelectShowcase";
+import { SpacingTokens } from "./components/SpacingTokens";
+import { TableShowcase } from "./components/TableShowcase";
+import { TextareaShowcase } from "./components/TextareaShowcase";
+import { TypographyTokens } from "./components/TypographyTokens";
 
 const SECTIONS = [
   { id: "tokens", label: "Tokens" },
@@ -67,7 +67,8 @@ function DesignSystemPageInner() {
     setActiveSection(id);
   }, []);
 
-  const ActiveComponent = SECTION_COMPONENTS[activeSection] ?? SECTION_COMPONENTS.tokens;
+  const ActiveComponent =
+    SECTION_COMPONENTS[activeSection] ?? SECTION_COMPONENTS.tokens;
 
   return (
     <div className="flex h-full overflow-hidden rounded-lg border border-border bg-surface shadow-sm">

@@ -7,6 +7,7 @@ import { useAppSelector } from "@shared/redux/hooks";
 import { studentApiService } from "./student.service";
 import { mapGradeActivities } from "./student.utils";
 
+import type { AcademicPeriodT } from "@features/academic/academic-period";
 import type { AttendanceRecord } from "./student.types";
 interface DashboardData {
   enrollment: { id: number; section_name: string };
@@ -73,17 +74,22 @@ export const useStudentDashboard = () => {
       try {
         const enrollment =
           await studentApiService.getActiveEnrollment(studentId);
-        const [{ items: periods }, attendance, conductResults] = await Promise.all([
-          academicPeriodService.list({ page: 1, pageSize: 100 }),
-          studentApiService.getAttendances(enrollment.id),
-          studentApiService.getBehaviorEvaluations(enrollment.id),
-        ]);
+        const [{ items: periods }, attendance, conductResults] =
+          await Promise.all([
+            academicPeriodService.list({ page: 1, pageSize: 100 }),
+            studentApiService.getAttendances(enrollment.id),
+            studentApiService.getBehaviorEvaluations(enrollment.id),
+          ]);
         let overallAverage: number | null = null;
         let recoveryCount = 0;
         let subjects: DashboardData["subjects"] = [];
         if (periods.length > 0) {
           const now = new Date();
-          const activePeriod = periods.find((p: any) => p.is_active && new Date(p.start_date) <= now) ?? periods[0];
+          const activePeriod =
+            periods.find(
+              (p: AcademicPeriodT) =>
+                p.is_active && new Date(p.start_date) <= now,
+            ) ?? periods[0];
           const summaries = await studentApiService.getPeriodGradeSummaries(
             enrollment.id,
             activePeriod.id,

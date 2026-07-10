@@ -1,6 +1,14 @@
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 
-export type AlertTypeT = "low_attendance" | "failing_grades" | "behavioral" | "dropout_risk" | "socioemotional";
+export type AlertTypeT =
+  | "low_attendance"
+  | "failing_grades"
+  | "behavioral"
+  | "dropout_risk"
+  | "socioemotional";
 export type UrgencyLevelT = "low" | "medium" | "high" | "critical";
 
 export interface EarlyAlertT {
@@ -22,7 +30,13 @@ export interface EarlyAlertT {
   updated_at: string;
 }
 
-export type EarlyAlertOrderingT = "detected_at" | "-detected_at" | "urgency_level" | "-urgency_level" | "created_at" | "-created_at";
+export type EarlyAlertOrderingT =
+  | "detected_at"
+  | "-detected_at"
+  | "urgency_level"
+  | "-urgency_level"
+  | "created_at"
+  | "-created_at";
 
 export interface EarlyAlertFiltersT {
   attended?: boolean;

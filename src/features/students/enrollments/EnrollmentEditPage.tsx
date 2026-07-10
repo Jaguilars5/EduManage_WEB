@@ -2,17 +2,9 @@ import { ArrowLeft, Loader2, Save } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import {
-  checkboxClassname,
-  inputClassname,
-  selectClassname,
-} from "@app/styles/styles";
+import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
 import { sectionService } from "@features/institutions/section";
-import {
-  CustomCheckbox,
-  CustomInput,
-  CustomSelect,
-} from "@shared/components/Form";
+import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
 import { enrollmentService } from "./enrollments.service";
 
@@ -119,7 +111,7 @@ export default function EnrollmentEditPage() {
       </div>
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
           {error}
         </div>
       )}

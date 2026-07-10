@@ -35,19 +35,31 @@ export const ChangePasswordModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/40" onClick={formik.isSubmitting ? undefined : onClose} />
+      <div
+        className="absolute inset-0 bg-black/40"
+        onClick={formik.isSubmitting ? undefined : onClose}
+      />
       <div className="relative w-full max-w-sm animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-amber-50 text-amber-500">
+            <span className="flex size-10 items-center justify-center rounded-full bg-warning-bg text-warning">
               <KeyRound className="size-5" />
             </span>
             <div>
-              <h3 className="text-lg font-semibold text-text">Cambiar Contraseña</h3>
-              <p className="text-sm text-text-secondary">{entity.names} {entity.last_names}</p>
+              <h3 className="text-lg font-semibold text-text">
+                Cambiar Contraseña
+              </h3>
+              <p className="text-sm text-text-secondary">
+                {entity.names} {entity.last_names}
+              </p>
             </div>
           </div>
-          <button type="button" onClick={onClose} disabled={formik.isSubmitting} className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={formik.isSubmitting}
+            className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary disabled:cursor-not-allowed disabled:opacity-50"
+          >
             <X className="size-5" />
           </button>
         </div>
@@ -60,19 +72,37 @@ export const ChangePasswordModal: React.FC<Props> = ({
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
             type="password"
-            error={formik.touched.new_password ? formik.errors.new_password : undefined}
+            error={
+              formik.touched.new_password
+                ? formik.errors.new_password
+                : undefined
+            }
             className={inputClassname}
             disabled={formik.isSubmitting}
           />
 
           <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
-            <button type="button" onClick={onClose} disabled={formik.isSubmitting} className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={formik.isSubmitting}
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+            >
               Cancelar
             </button>
-            <button type="submit" disabled={formik.isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
+            <button
+              type="submit"
+              disabled={formik.isSubmitting}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            >
               {formik.isSubmitting ? (
-                <><span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />Cambiando...</>
-              ) : "Cambiar Contraseña"}
+                <>
+                  <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  Cambiando...
+                </>
+              ) : (
+                "Cambiar Contraseña"
+              )}
             </button>
           </div>
         </form>

@@ -17,9 +17,12 @@ export interface EvaluationBlockT {
 }
 
 export type EvaluationBlockOrderingT =
-  | "name" | "-name"
-  | "weight_percentage" | "-weight_percentage"
-  | "block_type" | "-block_type";
+  | "name"
+  | "-name"
+  | "weight_percentage"
+  | "-weight_percentage"
+  | "block_type"
+  | "-block_type";
 
 export interface EvaluationBlockListParamsT {
   page?: number;
@@ -58,9 +61,13 @@ export interface EvaluationBlockDeleteParamsT {
 }
 
 export interface EvaluationBlockServiceT {
-  list(params?: EvaluationBlockListParamsT): Promise<PaginatedResult<EvaluationBlockT>>;
+  list(
+    params?: EvaluationBlockListParamsT,
+  ): Promise<PaginatedResult<EvaluationBlockT>>;
   get(params: EvaluationBlockGetParamsT): Promise<EvaluationBlockT>;
   create(params: EvaluationBlockCreateParamsT): Promise<EvaluationBlockT>;
   update(params: EvaluationBlockUpdateParamsT): Promise<EvaluationBlockT>;
-  softDelete(params: EvaluationBlockDeleteParamsT): Promise<SoftDeleteResponseT>;
+  softDelete(
+    params: EvaluationBlockDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }

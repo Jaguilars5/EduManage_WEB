@@ -1,10 +1,7 @@
 export type ScoringEngineT = "reglas" | "ML";
 
 export type ScoringPresetT =
-  | "conservador"
-  | "equilibrado"
-  | "estricto"
-  | "personalizado";
+  "conservador" | "equilibrado" | "estricto" | "personalizado";
 
 export interface RiskScoringConfigT {
   id: number;

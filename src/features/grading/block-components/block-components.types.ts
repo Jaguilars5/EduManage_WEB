@@ -14,8 +14,7 @@ export interface BlockComponentT {
 }
 
 export type BlockComponentOrderingT =
-  | "name" | "-name"
-  | "internal_weight" | "-internal_weight";
+  "name" | "-name" | "internal_weight" | "-internal_weight";
 
 export interface BlockComponentListParamsT {
   page?: number;
@@ -51,7 +50,9 @@ export interface BlockComponentDeleteParamsT {
 }
 
 export interface BlockComponentServiceT {
-  list(params?: BlockComponentListParamsT): Promise<PaginatedResult<BlockComponentT>>;
+  list(
+    params?: BlockComponentListParamsT,
+  ): Promise<PaginatedResult<BlockComponentT>>;
   listByTeacherSubjectSection(
     teacherSubjectSectionId: number,
     academicPeriodId: number,

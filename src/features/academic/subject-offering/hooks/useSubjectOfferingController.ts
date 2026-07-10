@@ -73,7 +73,9 @@ export const useSubjectOfferingController = () => {
   );
 
   const deleteSubjectOffering = useCallback(
-    async (params: SubjectOfferingDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: SubjectOfferingDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await subjectOfferingService.softDelete(params);
         if (response.is_active === false) {

@@ -1,9 +1,6 @@
 import { AlertTriangle, Clock } from "lucide-react";
 
-import {
-  getScheduleWindowLockReason,
-  getScheduleWindowMessage,
-} from "../take-attendance.utils";
+import { getScheduleWindowLockReason, getScheduleWindowMessage } from "../take-attendance.utils";
 
 import type {
   RosterEntryT,

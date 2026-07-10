@@ -1,16 +1,8 @@
-import {
-  BookOpen,
-  Calendar,
-  FileText,
-  Mail,
-  Phone,
-  Repeat,
-  X,
-} from "lucide-react";
+import { BookOpen, Calendar, FileText, Mail, Phone, Repeat, X } from "lucide-react";
 import { useEffect, useReducer } from "react";
 
-import { DetailRow } from "@shared/components/DetailRow";
 import { Badge } from "@shared/components/Badge";
+import { DetailRow } from "@shared/components/DetailRow";
 
 import { enrollmentService } from "../enrollments.service";
 import { formatDate, getStatusConfig } from "../enrollments.utils";
@@ -28,7 +20,10 @@ type EnrollmentViewModalAction =
   | { type: "success"; data: EnrollmentT }
   | { type: "error"; error: string };
 
-function reducer(_s: EnrollmentViewModalState, a: EnrollmentViewModalAction): EnrollmentViewModalState {
+function reducer(
+  _s: EnrollmentViewModalState,
+  a: EnrollmentViewModalAction,
+): EnrollmentViewModalState {
   switch (a.type) {
     case "loading":
       return { data: null, loading: true, error: null };
@@ -109,7 +104,7 @@ export const EnrollmentViewModal: React.FC<EnrollmentViewModalProps> = ({
           )}
 
           {state.error && (
-            <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+            <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
               <X className="size-4 shrink-0" />
               {state.error}
             </div>
@@ -173,12 +168,19 @@ export const EnrollmentViewModal: React.FC<EnrollmentViewModalProps> = ({
                     Estado
                   </p>
                   {sc ? (
-                    <Badge variant={sc.badge as "default" | "secondary" | "outline"} className="mt-1">
-                      <span className={`mr-1.5 inline-block size-2 rounded-full ${sc.dot}`} />
+                    <Badge
+                      variant={sc.badge as "default" | "secondary" | "outline"}
+                      className="mt-1"
+                    >
+                      <span
+                        className={`mr-1.5 inline-block size-2 rounded-full ${sc.dot}`}
+                      />
                       {sc.label}
                     </Badge>
                   ) : (
-                    <p className="mt-1 text-sm font-medium text-text">{s.enrollment_status}</p>
+                    <p className="mt-1 text-sm font-medium text-text">
+                      {s.enrollment_status}
+                    </p>
                   )}
                 </div>
               </div>

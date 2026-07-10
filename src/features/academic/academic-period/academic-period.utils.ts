@@ -33,8 +33,8 @@ export const academicPeriodSchema = Yup.object({
   is_regular_period: Yup.boolean(),
   is_active: Yup.boolean(),
   school_year: Yup.number()
-    .min(1, "Debe seleccionar un ano escolar")
-    .required("El ano escolar es obligatorio"),
+    .min(1, "Debe seleccionar un año escolar")
+    .required("El año escolar es obligatorio"),
 });
 
 export const formatAcademicPeriodName = (item: AcademicPeriodT): string =>
@@ -60,16 +60,13 @@ export interface AcademicPeriodRangeOption {
   endDate: string;
 }
 
-export const getTodayLocal = (): string => new Date().toISOString().slice(0, 10);
+export const getTodayLocal = (): string =>
+  new Date().toISOString().slice(0, 10);
 
 export const findAcademicPeriodByDate = (
   periods: AcademicPeriodRangeOption[],
   date: string,
 ): AcademicPeriodRangeOption | undefined =>
   periods.find(
-    (p) =>
-      p.startDate &&
-      p.endDate &&
-      date >= p.startDate &&
-      date <= p.endDate,
+    (p) => p.startDate && p.endDate && date >= p.startDate && date <= p.endDate,
   );

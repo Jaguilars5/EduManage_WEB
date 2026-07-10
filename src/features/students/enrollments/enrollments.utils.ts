@@ -3,19 +3,19 @@ export const ENROLLMENT_STATUS_OPTIONS = [
     label: "Activo",
     value: "ACT",
     badge: "default" as const,
-    dot: "bg-emerald-500",
+    dot: "bg-success",
   },
   {
     label: "Retirado",
     value: "WITHDRAWN",
     badge: "outline" as const,
-    dot: "bg-slate-400",
+    dot: "bg-text-muted",
   },
   {
     label: "Egresado",
     value: "GRADUATED",
     badge: "secondary" as const,
-    dot: "bg-blue-500",
+    dot: "bg-primary",
   },
 ];
 export const getStatusConfig = (status: string) =>

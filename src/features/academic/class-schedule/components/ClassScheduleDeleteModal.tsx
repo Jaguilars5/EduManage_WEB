@@ -157,7 +157,7 @@ export const ClassScheduleDeleteModal: React.FC<
             <button
               type="button"
               onClick={onClose}
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover"
             >
               Cerrar
             </button>
@@ -167,13 +167,13 @@ export const ClassScheduleDeleteModal: React.FC<
               type="button"
               onClick={onClose}
               disabled={isBusy}
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                Cancelar
-              </button>
-            )}
-          </div>
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Cancelar
+            </button>
+          )}
         </div>
       </div>
+    </div>
   );
 };

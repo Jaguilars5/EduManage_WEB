@@ -1,4 +1,4 @@
-﻿import { useFormik } from "formik";
+import { useFormik } from "formik";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -39,7 +39,7 @@ const getFieldLabel = (field: string): string =>
     email: "Email",
     password: "Contrasena",
     role_id: "Rol",
-  }[field] || field);
+  })[field] || field;
 
 const createInitialValues: UserCreateFormValues = {
   document_number: "",
@@ -128,8 +128,12 @@ export const UsersFormModal: React.FC<Props> = ({
           </button>
         </div>
 
-        {(submitErrors.general.length > 0 || Object.keys(submitErrors.validation).length > 0) && (
-          <ErrorsInForm submitErrors={submitErrors} getFieldLabel={getFieldLabel} />
+        {(submitErrors.general.length > 0 ||
+          Object.keys(submitErrors.validation).length > 0) && (
+          <ErrorsInForm
+            submitErrors={submitErrors}
+            getFieldLabel={getFieldLabel}
+          />
         )}
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
@@ -142,7 +146,11 @@ export const UsersFormModal: React.FC<Props> = ({
                 onBlur={formik.handleBlur}
                 onChange={formik.handleChange}
                 type="text"
-                error={(formik.touched as Record<string, boolean>).document_number ? (formik.errors as Record<string, string>).document_number : undefined}
+                error={
+                  (formik.touched as Record<string, boolean>).document_number
+                    ? (formik.errors as Record<string, string>).document_number
+                    : undefined
+                }
                 className={inputClassname}
                 disabled={isSubmitting}
               />
@@ -154,7 +162,11 @@ export const UsersFormModal: React.FC<Props> = ({
                   onBlur={formik.handleBlur}
                   onChange={formik.handleChange}
                   type="text"
-                  error={(formik.touched as Record<string, boolean>).names ? (formik.errors as Record<string, string>).names : undefined}
+                  error={
+                    (formik.touched as Record<string, boolean>).names
+                      ? (formik.errors as Record<string, string>).names
+                      : undefined
+                  }
                   className={inputClassname}
                   disabled={isSubmitting}
                 />
@@ -165,7 +177,11 @@ export const UsersFormModal: React.FC<Props> = ({
                   onBlur={formik.handleBlur}
                   onChange={formik.handleChange}
                   type="text"
-                  error={(formik.touched as Record<string, boolean>).last_names ? (formik.errors as Record<string, string>).last_names : undefined}
+                  error={
+                    (formik.touched as Record<string, boolean>).last_names
+                      ? (formik.errors as Record<string, string>).last_names
+                      : undefined
+                  }
                   className={inputClassname}
                   disabled={isSubmitting}
                 />
@@ -177,7 +193,11 @@ export const UsersFormModal: React.FC<Props> = ({
                 onBlur={formik.handleBlur}
                 onChange={formik.handleChange}
                 type="password"
-                error={(formik.touched as Record<string, boolean>).password ? (formik.errors as Record<string, string>).password : undefined}
+                error={
+                  (formik.touched as Record<string, boolean>).password
+                    ? (formik.errors as Record<string, string>).password
+                    : undefined
+                }
                 className={inputClassname}
                 disabled={isSubmitting}
               />
@@ -222,8 +242,13 @@ export const UsersFormModal: React.FC<Props> = ({
               className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
-                <><span className="mr-2 size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />Guardando...</>
-              ) : "Guardar"}
+                <>
+                  <span className="mr-2 size-4 animate-spin rounded-full border-2 border-primary-fg/30 border-t-primary-fg" />
+                  Guardando...
+                </>
+              ) : (
+                "Guardar"
+              )}
             </button>
           </div>
         </form>

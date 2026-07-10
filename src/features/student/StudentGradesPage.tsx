@@ -1,10 +1,7 @@
 import { Loader2 } from "lucide-react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect } from "@shared/components/Form";
@@ -68,9 +65,7 @@ export default function StudentGradesPage({
       key: "title",
       label: "Actividad",
       className: tableFirstColumnClassname,
-      render: (a) => (
-          <span className="font-medium text-text">{a.title}</span>
-      ),
+      render: (a) => <span className="font-medium text-text">{a.title}</span>,
     },
     {
       key: "subjectName",
@@ -85,7 +80,9 @@ export default function StudentGradesPage({
       label: "Tipo",
       className: tableColumnsClassname,
       render: (a) => (
-        <span className="text-sm text-text-secondary">{a.activityTypeName}</span>
+        <span className="text-sm text-text-secondary">
+          {a.activityTypeName}
+        </span>
       ),
     },
     {
@@ -130,7 +127,7 @@ export default function StudentGradesPage({
       )}
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
           {error}
         </div>
       )}

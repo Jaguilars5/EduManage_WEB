@@ -13,9 +13,7 @@ export const useDocumentTypeOptions = () => {
   const [options, dispatch] = useReducer(
     (
       _s: SelectOptionT[],
-      a:
-        | { type: "success"; options: SelectOptionT[] }
-        | { type: "error" },
+      a: { type: "success"; options: SelectOptionT[] } | { type: "error" },
     ) => {
       switch (a.type) {
         case "success":

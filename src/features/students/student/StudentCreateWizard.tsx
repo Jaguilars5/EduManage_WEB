@@ -1,31 +1,12 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Loader2,
-  Search,
-  UserPlus,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Search, UserPlus, Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import {
-  checkboxClassname,
-  inputClassname,
-  selectClassname,
-} from "@app/styles/styles";
-import {
-  useKinshipOptions,
-  useSpecialNeedsTypeOptions,
-} from "@features/students";
+import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
+import { useKinshipOptions, useSpecialNeedsTypeOptions } from "@features/students";
 import { representativeService } from "@features/students/representative";
 import { Badge } from "@shared/components/Badge";
-import {
-  CustomCheckbox,
-  CustomInput,
-  CustomSelect,
-} from "@shared/components/Form";
+import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
 import { useCityOptions } from "./hooks/useCityOptions";
 import { useDocumentTypeOptions } from "./hooks/useDocumentTypeOptions";
@@ -95,7 +76,8 @@ export default function StudentCreateWizardPage() {
   const { specialNeedsTypeOptions } = useSpecialNeedsTypeOptions();
   const { kinshipOptions } = useKinshipOptions();
   const { cityOptions } = useCityOptions();
-  const { parishOptions: studentParishOptions } = useParishOptions(selectedStudentCity);
+  const { parishOptions: studentParishOptions } =
+    useParishOptions(selectedStudentCity);
   const { parishOptions: repParishOptions } = useParishOptions(selectedRepCity);
   const { documentTypeOptions } = useDocumentTypeOptions();
 
@@ -226,12 +208,10 @@ export default function StudentCreateWizardPage() {
   if (createdStudent) {
     return (
       <div className="mx-auto mt-10 max-w-lg space-y-6 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-success-bg text-success">
           <Check className="size-8" />
         </span>
-        <h1 className="text-2xl font-extrabold text-text">
-          Estudiante Creado
-        </h1>
+        <h1 className="text-2xl font-extrabold text-text">Estudiante Creado</h1>
         <p className="text-sm text-text-secondary">
           Se ha creado el estudiante <strong>{createdStudent.full_name}</strong>
           {createdRepName && (
@@ -284,7 +264,7 @@ export default function StudentCreateWizardPage() {
                 step === s
                   ? "bg-primary text-primary-fg"
                   : step > s
-                    ? "bg-emerald-100 text-emerald-700"
+                    ? "bg-success-bg text-success"
                     : "bg-muted text-text-muted"
               }`}
             >
@@ -301,7 +281,7 @@ export default function StudentCreateWizardPage() {
       </div>
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
           {error}
         </div>
       )}
@@ -337,10 +317,7 @@ export default function StudentCreateWizardPage() {
                 }
                 options={documentTypeOptions}
                 onChange={(o) =>
-                  updateField(
-                    "document_type",
-                    o.value ? Number(o.value) : null,
-                  )
+                  updateField("document_type", o.value ? Number(o.value) : null)
                 }
                 className={selectClassname}
               />
@@ -412,9 +389,7 @@ export default function StudentCreateWizardPage() {
                 name="student_parish"
                 placeholder="Seleccionar parroquia"
                 value={
-                  studentForm.parish != null
-                    ? String(studentForm.parish)
-                    : ""
+                  studentForm.parish != null ? String(studentForm.parish) : ""
                 }
                 options={selectedStudentCity ? studentParishOptions : []}
                 onChange={(o) =>
@@ -468,9 +443,7 @@ export default function StudentCreateWizardPage() {
         <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-semibold text-text">
-                Representante
-              </h2>
+              <h2 className="text-lg font-semibold text-text">Representante</h2>
               <p className="mt-1 text-sm text-text-secondary">
                 Seleccione un representante existente o cree uno nuevo
               </p>
@@ -508,7 +481,7 @@ export default function StudentCreateWizardPage() {
                     value={repSearch}
                     onChange={(e) => setRepSearch(e.target.value)}
                     placeholder="Buscar representante por nombre o DNI..."
-                    className="block w-full rounded-lg border border-border bg-surface py-2.5 pl-10 pr-4 text-sm text-text placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="block w-full rounded-lg border border-border bg-surface py-2.5 pl-10 pr-4 text-sm text-text placeholder-text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
                 {repLoading && (
@@ -572,26 +545,26 @@ export default function StudentCreateWizardPage() {
                     </div>
                   )}
                 {selectedRep && (
-                  <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+                  <div className="flex items-center justify-between rounded-lg border border-success/30 bg-success-bg p-4">
                     <div>
-                      <p className="text-sm font-semibold text-emerald-900">
+                      <p className="text-sm font-semibold text-success">
                         {selectedRep.names} {selectedRep.last_names}
                       </p>
-                      <p className="text-xs text-emerald-600">
+                      <p className="text-xs text-success">
                         Representante seleccionado
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedRep(null)}
-                      className="text-xs text-red-500 hover:underline"
+                      className="text-xs text-danger hover:underline"
                     >
                       Cambiar
                     </button>
                   </div>
                 )}
                 {step2Errors.selectedRep && (
-                  <p className="text-xs text-red-500">
+                  <p className="text-xs text-danger">
                     {step2Errors.selectedRep}
                   </p>
                 )}
@@ -705,11 +678,7 @@ export default function StudentCreateWizardPage() {
                     label="Parroquia"
                     name="rep_parish"
                     placeholder="Seleccionar parroquia"
-                    value={
-                      repForm.parish != null
-                        ? String(repForm.parish)
-                        : ""
-                    }
+                    value={repForm.parish != null ? String(repForm.parish) : ""}
                     options={selectedRepCity ? repParishOptions : []}
                     onChange={(o) =>
                       setRepForm((p) => ({

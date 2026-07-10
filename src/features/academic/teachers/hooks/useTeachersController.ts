@@ -33,7 +33,11 @@ export const useTeachersController = () => {
         );
         dispatch(loadSuccess(items));
       } catch (err) {
-        dispatch(loadError(err instanceof Error ? err.message : "Error al cargar docentes"));
+        dispatch(
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar docentes",
+          ),
+        );
       }
     },
     [dispatch],
@@ -91,7 +95,11 @@ export const useTeachersController = () => {
       try {
         await teacherService.changePassword(id, newPassword);
       } catch (err) {
-        dispatch(mutationError(err instanceof Error ? err.message : "Error al cambiar contraseña"));
+        dispatch(
+          mutationError(
+            err instanceof Error ? err.message : "Error al cambiar contraseña",
+          ),
+        );
         throw err;
       }
     },

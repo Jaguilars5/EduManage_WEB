@@ -179,10 +179,7 @@ export const StudentNotesTable: React.FC<Props> = ({
           label=""
           placeholder={loadingCourses ? "Cargando..." : "Todos los cursos"}
           value={courseFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...courseOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...courseOptions]}
           onChange={handleCourseFilterChange}
           disabled={loadingCourses}
           className={filterSelectClassname}
@@ -198,10 +195,7 @@ export const StudentNotesTable: React.FC<Props> = ({
                 : "Seleccione un curso"
           }
           value={activityFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...activityOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...activityOptions]}
           onChange={handleActivityFilterChange}
           disabled={!courseFilter || loadingActivities}
           className={filterSelectClassname}

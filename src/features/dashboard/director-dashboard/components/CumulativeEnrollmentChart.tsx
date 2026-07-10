@@ -10,7 +10,11 @@ export function CumulativeEnrollmentChart({
   schoolYearName,
 }: CumulativeEnrollmentChartProps) {
   if (data.length === 0) {
-    return <p className="mt-4 text-sm text-text-secondary">Sin datos de evolución para este año lectivo.</p>;
+    return (
+      <p className="mt-4 text-sm text-text-secondary">
+        Sin datos de evolución para este año lectivo.
+      </p>
+    );
   }
 
   const maxCount = Math.max(...data.map((d) => d.cumulative_count));
@@ -28,12 +32,26 @@ export function CumulativeEnrollmentChart({
     [] as { month: string; maxCount: number }[],
   );
 
-  const monthNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const monthNames = [
+    "Ene",
+    "Feb",
+    "Mar",
+    "Abr",
+    "May",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dic",
+  ];
 
   return (
     <div>
       <p className="text-sm text-text-secondary mb-4">
-        Evolución acumulada de matrículas en <span className="font-medium">{schoolYearName}</span>
+        Evolución acumulada de matrículas en{" "}
+        <span className="font-medium">{schoolYearName}</span>
       </p>
       <div className="flex items-end gap-1" style={{ height: 180 }}>
         {monthlyData.map((d) => {

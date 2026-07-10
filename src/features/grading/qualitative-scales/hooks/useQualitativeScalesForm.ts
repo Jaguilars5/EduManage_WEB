@@ -14,12 +14,11 @@ interface UseFormArgs {
   update: QualitativeScalesControllerT["updateQualitativeScale"];
 }
 
-export const useQualitativeScalesForm = ({
-  create,
-  update,
-}: UseFormArgs) => {
+export const useQualitativeScalesForm = ({ create, update }: UseFormArgs) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [editingItem, setEditingItem] = useState<QualitativeScaleT | null>(null);
+  const [editingItem, setEditingItem] = useState<QualitativeScaleT | null>(
+    null,
+  );
   const [submitErrors, setSubmitErrors] = useState<SubmitErrorState>({
     general: [],
     validation: {},
@@ -46,7 +45,10 @@ export const useQualitativeScalesForm = ({
       if (editingItem) {
         const { code, name, description, numeric_equivalence } = values;
         const result = await unwrapMutation(
-          { id: editingItem.id, data: { code, name, description, numeric_equivalence } },
+          {
+            id: editingItem.id,
+            data: { code, name, description, numeric_equivalence },
+          },
           update,
         );
         if (result.ok) {

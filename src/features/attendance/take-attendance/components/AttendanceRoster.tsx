@@ -1,11 +1,8 @@
 import React from "react";
 
 import {
-  inputClassname,
-  selectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    inputClassname, selectClassname, tableClassname, tableColumnsClassname,
+    tableFirstColumnClassname
 } from "@app/styles/styles";
 import { CustomInput, CustomSelect } from "@shared/components/Form";
 import { CustomTable } from "@shared/components/Table";

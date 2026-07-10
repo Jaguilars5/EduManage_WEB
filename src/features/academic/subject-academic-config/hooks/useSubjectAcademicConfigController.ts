@@ -77,7 +77,9 @@ export const useSubjectAcademicConfigController = () => {
   );
 
   const deleteSubjectAcademicConfig = useCallback(
-    async (params: SubjectAcademicConfigDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: SubjectAcademicConfigDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await subjectAcademicConfigService.softDelete(params);
         if (response.is_active === false) {

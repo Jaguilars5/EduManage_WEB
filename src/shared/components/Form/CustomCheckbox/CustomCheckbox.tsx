@@ -55,7 +55,7 @@ export const CustomCheckbox = forwardRef<HTMLInputElement, CustomCheckboxProps>(
       label ? (
         <label className={className.label} htmlFor={checkboxId}>
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-danger">*</span>}
         </label>
       ) : null;
 

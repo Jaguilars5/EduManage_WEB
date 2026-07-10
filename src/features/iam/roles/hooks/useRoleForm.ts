@@ -3,10 +3,7 @@ import { useCallback, useState } from "react";
 import { unwrapMutation } from "@shared/utils/validationErrors";
 
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
-import type {
-  RoleFormValues,
-  RoleT,
-} from "../roles.types";
+import type { RoleFormValues, RoleT } from "../roles.types";
 import type { RoleControllerT } from "./useRoleController";
 
 interface UseFormArgs {
@@ -14,10 +11,7 @@ interface UseFormArgs {
   update: RoleControllerT["updateRole"];
 }
 
-export const useRoleForm = ({
-  create,
-  update,
-}: UseFormArgs) => {
+export const useRoleForm = ({ create, update }: UseFormArgs) => {
   const [isOpen, setIsOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<RoleT | null>(null);
   const [submitErrors, setSubmitErrors] = useState<SubmitErrorState>({

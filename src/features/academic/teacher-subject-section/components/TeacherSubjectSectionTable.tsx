@@ -189,7 +189,7 @@ export const TeacherSubjectSectionTable = ({
 
   useEffect(() => {
     fetchData({ page: 1 });
-  }, [gradeFilter, sectionFilter, subjectFilter, teacherFilter, statusFilter]);
+  }, [gradeFilter, sectionFilter, subjectFilter, teacherFilter, statusFilter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hasNextPage = totalCount > page * pageSize;
 
@@ -244,10 +244,7 @@ export const TeacherSubjectSectionTable = ({
           label=""
           placeholder="Grado"
           value={gradeFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...gradeOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...gradeOptions]}
           onChange={makeFilterHandler("academic_grade")}
           className={filterSelectClassname}
         />
@@ -257,10 +254,7 @@ export const TeacherSubjectSectionTable = ({
           label=""
           placeholder="Paralelo"
           value={sectionFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...sectionOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...sectionOptions]}
           onChange={makeFilterHandler("section")}
           className={filterSelectClassname}
         />
@@ -270,10 +264,7 @@ export const TeacherSubjectSectionTable = ({
           label=""
           placeholder="Materia"
           value={subjectFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...subjectOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...subjectOptions]}
           onChange={makeFilterHandler("subject")}
           className={filterSelectClassname}
         />
@@ -283,10 +274,7 @@ export const TeacherSubjectSectionTable = ({
           label=""
           placeholder="Docente"
           value={teacherFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...teacherOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...teacherOptions]}
           onChange={makeFilterHandler("user")}
           className={filterSelectClassname}
         />

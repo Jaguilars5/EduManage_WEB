@@ -35,7 +35,10 @@ class AcademicPeriodService implements AcademicPeriodServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

@@ -63,7 +63,9 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
   const dr = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const buildParams = useCallback(
-    (overrides?: Partial<AcademicSubLevelListParamsT>): AcademicSubLevelListParamsT => {
+    (
+      overrides?: Partial<AcademicSubLevelListParamsT>,
+    ): AcademicSubLevelListParamsT => {
       const filters: AcademicSubLevelListParamsT["filters"] = {};
       const lvl = overrides?.filters?.academic_level ?? academicLevel;
       const active = overrides?.filters?.is_active ?? isActiveFilter;
@@ -173,10 +175,7 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
           label=""
           placeholder="Nivel"
           value={academicLevel ?? ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...academicLevelOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...academicLevelOptions]}
           onChange={(option) =>
             handleAcademicLevelChange(option.value as number)
           }

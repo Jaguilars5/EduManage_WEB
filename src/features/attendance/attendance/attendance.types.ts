@@ -28,10 +28,7 @@ export interface AttendanceT {
 }
 
 export type AttendanceOrderingT =
-  | "attendance_date"
-  | "-attendance_date"
-  | "created_at"
-  | "-created_at";
+  "attendance_date" | "-attendance_date" | "created_at" | "-created_at";
 
 export interface AttendanceListParamsT {
   page?: number;

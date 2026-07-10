@@ -32,7 +32,11 @@ export const useRoleController = () => {
         );
         dispatch(loadSuccess(items));
       } catch (err) {
-        dispatch(loadError(err instanceof Error ? err.message : "Error al cargar roles"));
+        dispatch(
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar roles",
+          ),
+        );
       }
     },
     [dispatch],
@@ -73,7 +77,11 @@ export const useRoleController = () => {
       try {
         await roleService.assignPermissions(id, payload);
       } catch (err) {
-        dispatch(mutationError(err instanceof Error ? err.message : "Error al asignar permisos"));
+        dispatch(
+          mutationError(
+            err instanceof Error ? err.message : "Error al asignar permisos",
+          ),
+        );
         throw err;
       }
     },

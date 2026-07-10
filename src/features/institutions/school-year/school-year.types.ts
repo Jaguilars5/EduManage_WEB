@@ -16,10 +16,7 @@ export interface SchoolYearFormValuesT {
 }
 
 export type SchoolYearOrderingT =
-  | "start_date"
-  | "-start_date"
-  | "end_date"
-  | "-end_date";
+  "start_date" | "-start_date" | "end_date" | "-end_date";
 
 export interface SchoolYearListParamsT {
   page?: number;

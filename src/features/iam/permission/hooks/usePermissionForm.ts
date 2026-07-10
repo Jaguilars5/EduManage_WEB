@@ -3,10 +3,7 @@ import { useCallback, useState } from "react";
 import { unwrapMutation } from "@shared/utils/validationErrors";
 
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
-import type {
-  PermissionFormValues,
-  PermissionT,
-} from "../permission.types";
+import type { PermissionFormValues, PermissionT } from "../permission.types";
 import type { PermissionControllerT } from "./usePermissionController";
 
 interface UseFormArgs {
@@ -14,10 +11,7 @@ interface UseFormArgs {
   update: PermissionControllerT["updatePermission"];
 }
 
-export const usePermissionForm = ({
-  create,
-  update,
-}: UseFormArgs) => {
+export const usePermissionForm = ({ create, update }: UseFormArgs) => {
   const [isOpen, setIsOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<PermissionT | null>(null);
   const [submitErrors, setSubmitErrors] = useState<SubmitErrorState>({

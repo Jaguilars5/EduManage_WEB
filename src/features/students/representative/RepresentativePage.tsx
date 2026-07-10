@@ -7,6 +7,7 @@ import { RepresentativeTable } from "./components/RepresentativeTable";
 import { RepresentativeViewModal } from "./components/RepresentativeViewModal";
 import { useRepresentativesController } from "./hooks/useRepresentativesController";
 import { useRepresentativesForm } from "./hooks/useRepresentativesForm";
+
 import type { RepresentativeT } from "./representative.types";
 
 export default function RepresentativesPage() {
@@ -55,9 +56,7 @@ export default function RepresentativesPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-text">
-            Representantes
-          </h1>
+          <h1 className="text-2xl font-extrabold text-text">Representantes</h1>
           <p className="mt-1 text-sm text-text-secondary">
             Gestiona los representantes de estudiantes
           </p>

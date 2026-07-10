@@ -1,8 +1,10 @@
 import { Search } from "lucide-react";
 import { forwardRef } from "react";
 
-export interface SearchInputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "className"> {
+export interface SearchInputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "className"
+> {
   className?: string;
 }
 
@@ -21,7 +23,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         />
       </div>
     );
-  }
+  },
 );
 
 SearchInput.displayName = "SearchInput";

@@ -5,17 +5,8 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { studentService } from "../student.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectStudents,
-  selectStudentsError,
-  selectStudentsStatus,
-  selectStudentsTotalCount,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectStudents, selectStudentsError, selectStudentsStatus, selectStudentsTotalCount
 } from "../student.slice";
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";

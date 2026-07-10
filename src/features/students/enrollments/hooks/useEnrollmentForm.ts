@@ -36,10 +36,7 @@ export const useEnrollmentForm = ({ update }: UseEnrollmentFormArgs) => {
     async (values: EnrollmentFormValues) => {
       setSubmitErrors({ general: [], validation: {} });
       if (!editing) return;
-      const r = await unwrapMutation(
-        { id: editing.id, data: values },
-        update,
-      );
+      const r = await unwrapMutation({ id: editing.id, data: values }, update);
       if (r.ok) {
         closeModal();
         return;

@@ -26,7 +26,11 @@ export const useDirectorDashboard = () => {
         const data = await analyticsService.getDirectorDashboard(params);
         dispatch(directorDashboardLoaded(data));
       } catch (err) {
-        dispatch(loadError(err instanceof Error ? err.message : "Error al cargar dashboard"));
+        dispatch(
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar dashboard",
+          ),
+        );
       }
     },
     [dispatch],
@@ -53,7 +57,13 @@ export const useTeacherDashboard = () => {
         const data = await analyticsService.getTeacherDashboard(params);
         dispatch(teacherDashboardLoaded(data));
       } catch (err) {
-        dispatch(loadError(err instanceof Error ? err.message : "Error al cargar dashboard del docente"));
+        dispatch(
+          loadError(
+            err instanceof Error
+              ? err.message
+              : "Error al cargar dashboard del docente",
+          ),
+        );
       }
     },
     [dispatch],

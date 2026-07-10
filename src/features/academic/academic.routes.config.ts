@@ -2,10 +2,10 @@ import { BookOpen } from "lucide-react";
 import { lazy } from "react";
 
 import { ACADEMIC_PERIOD_PERMISSIONS } from "@features/academic/academic-period";
+import { CLASS_SCHEDULE_PERMISSIONS } from "@features/academic/class-schedule";
 import { SUBJECT_PERMISSIONS } from "@features/academic/subject";
 import { SUBJECT_ACADEMIC_CONFIG_PERMISSIONS } from "@features/academic/subject-academic-config";
 import { SUBJECT_OFFERING_PERMISSIONS } from "@features/academic/subject-offering";
-import { CLASS_SCHEDULE_PERMISSIONS } from "@features/academic/class-schedule";
 import { UserRoleEnum } from "@features/auth";
 import { STUDENT_ROUTES } from "@features/student/student.routes";
 import { TEACHER_ROUTES } from "@features/teacher/teacher.routes";
@@ -29,8 +29,7 @@ export const academicRoutes: RoutesConfigItem[] = [
         key: "period-types",
         path: ACADEMIC_ROUTES.PERIOD_TYPES,
         element: lazy(
-          () =>
-            import("@features/academic/period-types/PeriodTypePage"),
+          () => import("@features/academic/period-types/PeriodTypePage"),
         ),
         permission: [PERIOD_TYPE_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
@@ -55,10 +54,7 @@ export const academicRoutes: RoutesConfigItem[] = [
       {
         key: "subjects",
         path: ACADEMIC_ROUTES.SUBJECTS,
-        element: lazy(
-          () =>
-            import("@features/academic/subject/SubjectPage"),
-        ),
+        element: lazy(() => import("@features/academic/subject/SubjectPage")),
         permission: [SUBJECT_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
         title: "Materias",

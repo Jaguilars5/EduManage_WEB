@@ -80,4 +80,6 @@ export const useNotificationController = () => {
   };
 };
 
-export type NotificationControllerT = ReturnType<typeof useNotificationController>;
+export type NotificationControllerT = ReturnType<
+  typeof useNotificationController
+>;

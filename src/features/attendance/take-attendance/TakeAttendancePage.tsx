@@ -1,12 +1,4 @@
-import {
-  Calendar,
-  CheckCircle,
-  Loader2,
-  RefreshCw,
-  Save,
-  Search,
-  Users,
-} from "lucide-react";
+import { Calendar, CheckCircle, Loader2, RefreshCw, Save, Search, Users } from "lucide-react";
 
 import { filterSelectClassname } from "@app/styles/styles";
 import { CustomSelect } from "@shared/components/Form";

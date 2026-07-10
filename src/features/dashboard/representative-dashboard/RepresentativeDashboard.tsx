@@ -32,7 +32,9 @@ export function RepresentativeDashboard({
         />
         <div className="flex items-center justify-center py-20">
           <Loader2 className="size-6 animate-spin text-primary" />
-          <span className="ml-2 text-sm text-text-secondary">Cargando panel...</span>
+          <span className="ml-2 text-sm text-text-secondary">
+            Cargando panel...
+          </span>
         </div>
       </div>
     );
@@ -74,11 +76,11 @@ export function RepresentativeDashboard({
         <div key={rep.studentId} className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <Users className="size-5 text-primary" />
-            <h2 className="text-lg font-bold text-text">
-              {rep.studentName}
-            </h2>
+            <h2 className="text-lg font-bold text-text">{rep.studentName}</h2>
             {rep.sectionName && (
-              <span className="text-sm text-text-secondary">{rep.sectionName}</span>
+              <span className="text-sm text-text-secondary">
+                {rep.sectionName}
+              </span>
             )}
           </div>
 
@@ -163,13 +165,17 @@ export function RepresentativeDashboard({
                       <p className="text-lg font-bold text-attendance-present">
                         {rep.attendanceSummary.present}
                       </p>
-                      <p className="text-xs text-attendance-present">Presentes</p>
+                      <p className="text-xs text-attendance-present">
+                        Presentes
+                      </p>
                     </div>
                     <div className="rounded-lg border border-attendance-absent/30 bg-attendance-absent-bg p-2 text-center">
                       <p className="text-lg font-bold text-attendance-absent">
                         {rep.attendanceSummary.absent}
                       </p>
-                      <p className="text-xs text-attendance-absent">Ausencias</p>
+                      <p className="text-xs text-attendance-absent">
+                        Ausencias
+                      </p>
                     </div>
                     <div className="rounded-lg border border-attendance-late/30 bg-attendance-late-bg p-2 text-center">
                       <p className="text-lg font-bold text-attendance-late">
@@ -181,7 +187,9 @@ export function RepresentativeDashboard({
                       <p className="text-lg font-bold text-attendance-justified">
                         {rep.attendanceSummary.justified}
                       </p>
-                      <p className="text-xs text-attendance-justified">Justificados</p>
+                      <p className="text-xs text-attendance-justified">
+                        Justificados
+                      </p>
                     </div>
                     <div className="col-span-2 rounded-lg border border-border bg-surface-secondary p-2 text-center">
                       <p className="text-lg font-bold text-text-secondary">

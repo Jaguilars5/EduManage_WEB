@@ -5,14 +5,20 @@ import { unwrapMutation } from "@shared/utils/validationErrors";
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
 import type { RepresentativesControllerT } from "./useRepresentativesController";
-import type { RepresentativeFormValues, RepresentativeT } from "../representative.types";
+import type {
+  RepresentativeFormValues,
+  RepresentativeT,
+} from "../representative.types";
 
 interface UseRepresentativesFormArgs {
   create: RepresentativesControllerT["createRepresentative"];
   update: RepresentativesControllerT["updateRepresentative"];
 }
 
-export const useRepresentativesForm = ({ create, update }: UseRepresentativesFormArgs) => {
+export const useRepresentativesForm = ({
+  create,
+  update,
+}: UseRepresentativesFormArgs) => {
   const [isOpen, setIsOpen] = useState(false);
   const [editing, setEditing] = useState<RepresentativeT | null>(null);
   const [submitErrors, setSubmitErrors] = useState<SubmitErrorState>({
@@ -37,9 +43,32 @@ export const useRepresentativesForm = ({ create, update }: UseRepresentativesFor
     async (values: RepresentativeFormValues) => {
       setSubmitErrors({ general: [], validation: {} });
       if (editing) {
-        const { dni, names, last_names, email, phone, address, city, document_type, is_active } = values;
+        const {
+          dni,
+          names,
+          last_names,
+          email,
+          phone,
+          address,
+          city,
+          document_type,
+          is_active,
+        } = values;
         const r = await unwrapMutation(
-          { id: editing.id, data: { dni, names, last_names, email, phone, address, city, document_type, is_active } },
+          {
+            id: editing.id,
+            data: {
+              dni,
+              names,
+              last_names,
+              email,
+              phone,
+              address,
+              city,
+              document_type,
+              is_active,
+            },
+          },
           update,
         );
         if (r.ok) {
@@ -48,9 +77,27 @@ export const useRepresentativesForm = ({ create, update }: UseRepresentativesFor
         }
         setSubmitErrors(r.errors);
       } else {
-        const { dni, names, last_names, email, phone, address, city, document_type } = values;
+        const {
+          dni,
+          names,
+          last_names,
+          email,
+          phone,
+          address,
+          city,
+          document_type,
+        } = values;
         const r = await unwrapMutation(
-          { dni, names, last_names, email, phone, address, city, document_type },
+          {
+            dni,
+            names,
+            last_names,
+            email,
+            phone,
+            address,
+            city,
+            document_type,
+          },
           create,
         );
         if (r.ok) {

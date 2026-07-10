@@ -19,12 +19,13 @@ import type {
   PeriodGradeSummaryT,
 } from "../period-grade-summaries.types";
 
-const OrderingOptions: { label: string; value: PeriodGradeSummaryOrderingT }[] = [
-  { label: "Promedio (asc)", value: "final_avg_truncated" },
-  { label: "Promedio (desc)", value: "-final_avg_truncated" },
-  { label: "Creado (asc)", value: "created_at" },
-  { label: "Creado (desc)", value: "-created_at" },
-];
+const OrderingOptions: { label: string; value: PeriodGradeSummaryOrderingT }[] =
+  [
+    { label: "Promedio (asc)", value: "final_avg_truncated" },
+    { label: "Promedio (desc)", value: "-final_avg_truncated" },
+    { label: "Creado (asc)", value: "created_at" },
+    { label: "Creado (desc)", value: "-created_at" },
+  ];
 
 interface Props {
   periodGradeSummaries: PeriodGradeSummaryT[];
@@ -52,7 +53,9 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [ordering, setOrdering] = useState<PeriodGradeSummaryOrderingT>("-final_avg_truncated");
+  const [ordering, setOrdering] = useState<PeriodGradeSummaryOrderingT>(
+    "-final_avg_truncated",
+  );
   const [hasSearched, setHasSearched] = useState(false);
   const [periodFilter, setPeriodFilter] = useState<number | 0>(0);
 
@@ -76,7 +79,8 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
       loadPeriodGradeSummaries({
         page: options?.page ?? page,
         pageSize: options?.pageSize ?? pageSize,
-        search: options?.search !== undefined ? options.search : search || undefined,
+        search:
+          options?.search !== undefined ? options.search : search || undefined,
         ordering: options?.ordering ?? ordering,
         filters: options?.filters ?? buildFilters(),
       });
@@ -112,13 +116,10 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
     [fetchData],
   );
 
-  const handlePeriodChange = useCallback(
-    (option: SelectOptionT) => {
-      setPeriodFilter(Number(option.value) || 0);
-      setPage(1);
-    },
-    [],
-  );
+  const handlePeriodChange = useCallback((option: SelectOptionT) => {
+    setPeriodFilter(Number(option.value) || 0);
+    setPage(1);
+  }, []);
 
   useEffect(() => {
     fetchData({ page: 1 });
@@ -127,9 +128,21 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
   const hasNextPage = totalCount > page * pageSize;
 
   const columns: TableColumnProps<PeriodGradeSummaryT>[] = [
-    { key: "enrollment_name", label: "Estudiante", className: tableFirstColumnClassname },
-    { key: "subject_offering_name", label: "Oferta", className: tableColumnsClassname },
-    { key: "academic_period_name", label: "Período", className: tableColumnsClassname },
+    {
+      key: "enrollment_name",
+      label: "Estudiante",
+      className: tableFirstColumnClassname,
+    },
+    {
+      key: "subject_offering_name",
+      label: "Oferta",
+      className: tableColumnsClassname,
+    },
+    {
+      key: "academic_period_name",
+      label: "Período",
+      className: tableColumnsClassname,
+    },
     {
       key: "final_avg_truncated",
       label: "Promedio",
@@ -177,10 +190,7 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
           label=""
           placeholder="Todos los períodos"
           value={periodFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...academicPeriodOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...academicPeriodOptions]}
           onChange={handlePeriodChange}
           className={filterSelectClassname}
         />

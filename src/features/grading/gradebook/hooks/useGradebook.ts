@@ -20,10 +20,7 @@ import {
     isPartialSaveResult, rosterHasChanges
 } from "../gradebook.utils";
 
-import type {
-  GradebookStateT,
-  GradeRosterEntryT,
-} from "../gradebook.types";
+import type { GradebookStateT, GradeRosterEntryT } from "../gradebook.types";
 
 interface OptionT {
   label: string;
@@ -288,7 +285,7 @@ export const useGradebook = () => {
           err instanceof Error ? err.message : "Error al cargar estudiantes",
       }));
     }
-  }, [state.teacherSubjectSectionId, state.evaluativeActivityId]);
+  }, [state]);
 
   useEffect(() => {
     if (
@@ -302,8 +299,12 @@ export const useGradebook = () => {
   }, [state.teacherSubjectSectionId, state.evaluativeActivityId, loadRoster]);
 
   const saveGrades = useCallback(async () => {
-    const { evaluativeActivityId, teacherSubjectSectionId, roster, gradingContext } =
-      state;
+    const {
+      evaluativeActivityId,
+      teacherSubjectSectionId,
+      roster,
+      gradingContext,
+    } = state;
     if (!evaluativeActivityId || !teacherSubjectSectionId) return;
 
     if (getGlobalGradingLockReason(gradingContext)) {
@@ -319,7 +320,9 @@ export const useGradebook = () => {
       const scoreChanged =
         entry.numericScore !== entry.originalNumericScore &&
         !(entry.numericScore === null && entry.originalNumericScore === null);
-      return scoreChanged && !canEditStudentScore(entry, gradingContext).allowed;
+      return (
+        scoreChanged && !canEditStudentScore(entry, gradingContext).allowed
+      );
     });
     if (blockedChanges.length > 0) {
       setState((prev) => ({
@@ -401,14 +404,7 @@ export const useGradebook = () => {
         success: false,
       }));
     }
-  }, [
-    state.evaluativeActivityId,
-    state.teacherSubjectSectionId,
-    state.roster,
-    state.maxScore,
-    state.gradingContext,
-    loadRoster,
-  ]);
+  }, [state, loadRoster]);
 
   const extendDueDate = useCallback(
     async (dueDate: string, reason: string) => {
@@ -438,7 +434,7 @@ export const useGradebook = () => {
         setExtendingDueDate(false);
       }
     },
-    [state.gradingContext, loadRoster],
+    [state, loadRoster],
   );
 
   const gradedCount = state.roster.filter(

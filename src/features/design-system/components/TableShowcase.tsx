@@ -3,9 +3,24 @@ import { memo } from "react";
 const TABLE_COLUMNS = ["Nombre", "Email", "Rol", "Estado"];
 
 const TABLE_DATA = [
-  { name: "Juan Perez", email: "juan@ejemplo.com", role: "Docente", status: "Activo" },
-  { name: "Maria Gomez", email: "maria@ejemplo.com", role: "Director", status: "Activo" },
-  { name: "Carlos Lopez", email: "carlos@ejemplo.com", role: "Estudiante", status: "Inactivo" },
+  {
+    name: "Juan Perez",
+    email: "juan@ejemplo.com",
+    role: "Docente",
+    status: "Activo",
+  },
+  {
+    name: "Maria Gomez",
+    email: "maria@ejemplo.com",
+    role: "Director",
+    status: "Activo",
+  },
+  {
+    name: "Carlos Lopez",
+    email: "carlos@ejemplo.com",
+    role: "Estudiante",
+    status: "Inactivo",
+  },
 ];
 
 function TableBase({ children }: { children: React.ReactNode }) {
@@ -42,12 +57,19 @@ export const TableShowcase = memo(function TableShowcase() {
           <TableBase>
             <tbody className="divide-y divide-border">
               {TABLE_DATA.map((row) => (
-                <tr key={row.name} className="transition-colors hover:bg-surface-secondary">
+                <tr
+                  key={row.name}
+                  className="transition-colors hover:bg-surface-secondary"
+                >
                   <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-text">
                     {row.name}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-4 text-sm text-text-secondary">{row.email}</td>
-                  <td className="whitespace-nowrap px-3 py-4 text-sm text-text-secondary">{row.role}</td>
+                  <td className="whitespace-nowrap px-3 py-4 text-sm text-text-secondary">
+                    {row.email}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-4 text-sm text-text-secondary">
+                    {row.role}
+                  </td>
                   <td className="whitespace-nowrap px-3 py-4 text-sm">
                     <span className="inline-flex items-center rounded-full bg-success-bg px-2 py-0.5 text-xs font-semibold text-success">
                       {row.status}

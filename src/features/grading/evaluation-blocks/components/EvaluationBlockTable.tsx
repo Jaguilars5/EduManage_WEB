@@ -73,7 +73,12 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
   ];
 
   const buildFilters = useCallback(() => {
-    const f: { academic_period?: number; subject_offering?: number; block_type?: string; is_active?: boolean } = {};
+    const f: {
+      academic_period?: number;
+      subject_offering?: number;
+      block_type?: string;
+      is_active?: boolean;
+    } = {};
     if (periodFilter) f.academic_period = periodFilter;
     if (offeringFilter) f.subject_offering = offeringFilter;
     if (typeFilter) f.block_type = typeFilter;
@@ -90,7 +95,13 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData({ ordering, search: search || undefined, filters: buildFilters() });
+    fetchData({
+      page: 1,
+      pageSize,
+      ordering,
+      search: search || undefined,
+      filters: buildFilters(),
+    });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearch = useCallback(
@@ -101,91 +112,339 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
       setHasSearched(true);
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
-        fetchData({ page: 1, search: v || undefined, ordering, filters: buildFilters() });
+        fetchData({
+          page: 1,
+          pageSize,
+          search: v || undefined,
+          ordering,
+          filters: buildFilters(),
+        });
       }, 400);
     },
-    [fetchData, ordering, buildFilters],
+    [fetchData, pageSize, ordering, buildFilters],
   );
 
   const handleOrdering = useCallback(
     (value: EvaluationBlockOrderingT) => {
       setOrdering(value);
       setPage(1);
-      fetchData({ page: 1, ordering: value, search: search || undefined, filters: buildFilters() });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering: value,
+        search: search || undefined,
+        filters: buildFilters(),
+      });
     },
-    [fetchData, search, buildFilters],
+    [fetchData, pageSize, search, buildFilters],
   );
 
   const handlePeriodFilter = useCallback(
     (value: number) => {
       setPeriodFilter(value);
       setPage(1);
-      fetchData({ page: 1, ordering, search: search || undefined, filters: { academic_period: value || undefined, subject_offering: offeringFilter || undefined, block_type: typeFilter || undefined, is_active: statusFilter === "active" ? true : statusFilter === "inactive" ? false : undefined } });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          academic_period: value || undefined,
+          subject_offering: offeringFilter || undefined,
+          block_type: typeFilter || undefined,
+          is_active:
+            statusFilter === "active"
+              ? true
+              : statusFilter === "inactive"
+                ? false
+                : undefined,
+        },
+      });
     },
-    [fetchData, ordering, search, offeringFilter, typeFilter, statusFilter],
+    [
+      fetchData,
+      pageSize,
+      ordering,
+      search,
+      offeringFilter,
+      typeFilter,
+      statusFilter,
+    ],
   );
 
   const handleOfferingFilter = useCallback(
     (value: number) => {
       setOfferingFilter(value);
       setPage(1);
-      fetchData({ page: 1, ordering, search: search || undefined, filters: { academic_period: periodFilter || undefined, subject_offering: value || undefined, block_type: typeFilter || undefined, is_active: statusFilter === "active" ? true : statusFilter === "inactive" ? false : undefined } });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          academic_period: periodFilter || undefined,
+          subject_offering: value || undefined,
+          block_type: typeFilter || undefined,
+          is_active:
+            statusFilter === "active"
+              ? true
+              : statusFilter === "inactive"
+                ? false
+                : undefined,
+        },
+      });
     },
-    [fetchData, ordering, search, periodFilter, typeFilter, statusFilter],
+    [
+      fetchData,
+      pageSize,
+      ordering,
+      search,
+      periodFilter,
+      typeFilter,
+      statusFilter,
+    ],
   );
 
   const handleTypeFilter = useCallback(
     (value: string) => {
       setTypeFilter(value);
       setPage(1);
-      fetchData({ page: 1, ordering, search: search || undefined, filters: { academic_period: periodFilter || undefined, subject_offering: offeringFilter || undefined, block_type: value || undefined, is_active: statusFilter === "active" ? true : statusFilter === "inactive" ? false : undefined } });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          academic_period: periodFilter || undefined,
+          subject_offering: offeringFilter || undefined,
+          block_type: value || undefined,
+          is_active:
+            statusFilter === "active"
+              ? true
+              : statusFilter === "inactive"
+                ? false
+                : undefined,
+        },
+      });
     },
-    [fetchData, ordering, search, periodFilter, offeringFilter, statusFilter],
+    [
+      fetchData,
+      pageSize,
+      ordering,
+      search,
+      periodFilter,
+      offeringFilter,
+      statusFilter,
+    ],
   );
 
   const handleStatusFilter = useCallback(
     (value: string) => {
       setStatusFilter(value);
       setPage(1);
-      fetchData({ page: 1, ordering, search: search || undefined, filters: { academic_period: periodFilter || undefined, subject_offering: offeringFilter || undefined, block_type: typeFilter || undefined, is_active: value === "active" ? true : value === "inactive" ? false : undefined } });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          academic_period: periodFilter || undefined,
+          subject_offering: offeringFilter || undefined,
+          block_type: typeFilter || undefined,
+          is_active:
+            value === "active"
+              ? true
+              : value === "inactive"
+                ? false
+                : undefined,
+        },
+      });
     },
-    [fetchData, ordering, search, periodFilter, offeringFilter, typeFilter],
+    [
+      fetchData,
+      pageSize,
+      ordering,
+      search,
+      periodFilter,
+      offeringFilter,
+      typeFilter,
+    ],
   );
 
   const hasNextPage = totalCount > page * pageSize;
 
   const columns: TableColumnProps<EvaluationBlockT>[] = [
-    { key: "name", label: "Nombre", className: tableFirstColumnClassname, render: (s) => <span>{s.name}</span> },
-    { key: "academic_period_name", label: "Período", className: tableColumnsClassname },
-    { key: "subject_offering_name", label: "Oferta", className: tableColumnsClassname },
-    { key: "weight_percentage", label: "%", className: tableColumnsClassname, render: (s) => <span>{s.weight_percentage}%</span> },
-    { key: "is_active", label: "Estado", className: tableColumnsClassname, render: (s) => s.is_active ? <Badge variant="default">Activo</Badge> : <Badge variant="outline">Inactivo</Badge> },
+    {
+      key: "name",
+      label: "Nombre",
+      className: tableFirstColumnClassname,
+      render: (s) => <span>{s.name}</span>,
+    },
+    {
+      key: "academic_period_name",
+      label: "Período",
+      className: tableColumnsClassname,
+    },
+    {
+      key: "subject_offering_name",
+      label: "Oferta",
+      className: tableColumnsClassname,
+    },
+    {
+      key: "weight_percentage",
+      label: "%",
+      className: tableColumnsClassname,
+      render: (s) => <span>{s.weight_percentage}%</span>,
+    },
+    {
+      key: "is_active",
+      label: "Estado",
+      className: tableColumnsClassname,
+      render: (s) =>
+        s.is_active ? (
+          <Badge variant="default">Activo</Badge>
+        ) : (
+          <Badge variant="outline">Inactivo</Badge>
+        ),
+    },
   ];
 
   return (
     <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
       <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
-        <SearchInput name="search" type="text" onChange={handleSearch} value={search} className="relative min-w-50 flex-1" placeholder="Filtrar bloques..." />
-        <CustomSelect name="filter-period" label="" placeholder="Todos los períodos" value={periodFilter || ""} options={[{ label: "Todos", value: "" }, ...academicPeriodOptions]} onChange={(option) => handlePeriodFilter(option.value ? Number(option.value) : 0)} className={filterSelectClassname} />
-        <CustomSelect name="filter-offering" label="" placeholder="Todas las ofertas" value={offeringFilter || ""} options={[{ label: "Todos", value: "" }, ...subjectOfferingOptions]} onChange={(option) => handleOfferingFilter(option.value ? Number(option.value) : 0)} className={filterSelectClassname} />
-        <CustomSelect name="filter-type" label="" placeholder="Todos los tipos" value={typeFilter} options={blockTypeFilterOptions} onChange={(option) => handleTypeFilter(option.value as string)} className={filterSelectClassname} />
-        <CustomSelect name="filter-status" label="" placeholder="Todos" value={statusFilter} options={[{ label: "Todos", value: "" }, ...STATUS_OPTIONS]} onChange={(option) => handleStatusFilter(option.value as string)} className={filterSelectClassname} />
-        <CustomSelect name="ordering" label="" placeholder="Ordenar" value={ordering} options={OrderingOptions} onChange={(option) => handleOrdering(option.value as EvaluationBlockOrderingT)} className={filterSelectClassname} />
+        <SearchInput
+          name="search"
+          type="text"
+          onChange={handleSearch}
+          value={search}
+          className="relative min-w-50 flex-1"
+          placeholder="Filtrar bloques..."
+        />
+        <CustomSelect
+          name="filter-period"
+          label=""
+          placeholder="Todos los períodos"
+          value={periodFilter || ""}
+          options={[{ label: "Todos", value: "" }, ...academicPeriodOptions]}
+          onChange={(option) =>
+            handlePeriodFilter(option.value ? Number(option.value) : 0)
+          }
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-offering"
+          label=""
+          placeholder="Todas las ofertas"
+          value={offeringFilter || ""}
+          options={[{ label: "Todos", value: "" }, ...subjectOfferingOptions]}
+          onChange={(option) =>
+            handleOfferingFilter(option.value ? Number(option.value) : 0)
+          }
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-type"
+          label=""
+          placeholder="Todos los tipos"
+          value={typeFilter}
+          options={blockTypeFilterOptions}
+          onChange={(option) => handleTypeFilter(option.value as string)}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-status"
+          label=""
+          placeholder="Todos"
+          value={statusFilter}
+          options={[{ label: "Todos", value: "" }, ...STATUS_OPTIONS]}
+          onChange={(option) => handleStatusFilter(option.value as string)}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="ordering"
+          label=""
+          placeholder="Ordenar"
+          value={ordering}
+          options={OrderingOptions}
+          onChange={(option) =>
+            handleOrdering(option.value as EvaluationBlockOrderingT)
+          }
+          className={filterSelectClassname}
+        />
       </div>
-      <CustomTable<EvaluationBlockT> data={evaluationBlocks} columns={columns} isLoading={isLoading && evaluationBlocks.length === 0}
-        emptyMessage={hasSearched ? "No se encontraron bloques con los filtros" : "No se encontraron bloques de evaluación"}
-        actionsTitle="Acciones" className={tableClassname} loadingMessage="Cargando..."
+      <CustomTable<EvaluationBlockT>
+        data={evaluationBlocks}
+        columns={columns}
+        isLoading={isLoading && evaluationBlocks.length === 0}
+        emptyMessage={
+          hasSearched
+            ? "No se encontraron bloques con los filtros"
+            : "No se encontraron bloques de evaluación"
+        }
+        actionsTitle="Acciones"
+        className={tableClassname}
+        loadingMessage="Cargando..."
         rowActions={(s) => (
           <div className="flex items-center justify-end gap-1">
-            <button type="button" onClick={() => onView(s)} className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted" title="Ver"><Eye className="size-4" /></button>
-            {canEdit && <button type="button" onClick={() => onEdit(s)} className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted" title="Editar"><Pencil className="size-4" /></button>}
-            {canDelete && <button type="button" onClick={() => onDelete(s)} className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg" title="Desactivar"><Trash2 className="size-4" /></button>}
+            <button
+              type="button"
+              onClick={() => onView(s)}
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
+              title="Ver"
+            >
+              <Eye className="size-4" />
+            </button>
+            {canEdit && (
+              <button
+                type="button"
+                onClick={() => onEdit(s)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
+                title="Editar"
+              >
+                <Pencil className="size-4" />
+              </button>
+            )}
+            {canDelete && (
+              <button
+                type="button"
+                onClick={() => onDelete(s)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg"
+                title="Desactivar"
+              >
+                <Trash2 className="size-4" />
+              </button>
+            )}
           </div>
         )}
       />
-      <Pagination page={page} pageSize={pageSize} totalItems={totalCount} isLoading={isLoading} hasNextPage={hasNextPage}
-        onPageChange={(np) => { setPage(np); fetchData({ page: np, ordering, search: search || undefined, filters: buildFilters() }); }}
-        onPageSizeChange={(ns) => { setPageSize(ns); setPage(1); fetchData({ page: 1, pageSize: ns, ordering, search: search || undefined, filters: buildFilters() }); }} />
+      <Pagination
+        page={page}
+        pageSize={pageSize}
+        totalItems={totalCount}
+        isLoading={isLoading}
+        hasNextPage={hasNextPage}
+        onPageChange={(np) => {
+          setPage(np);
+          fetchData({
+            page: np,
+            pageSize,
+            ordering,
+            search: search || undefined,
+            filters: buildFilters(),
+          });
+        }}
+        onPageSizeChange={(ns) => {
+          setPageSize(ns);
+          setPage(1);
+          fetchData({
+            page: 1,
+            pageSize: ns,
+            ordering,
+            search: search || undefined,
+            filters: buildFilters(),
+          });
+        }}
+      />
     </div>
   );
 };

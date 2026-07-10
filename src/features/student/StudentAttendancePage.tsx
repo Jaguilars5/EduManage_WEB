@@ -23,9 +23,9 @@ interface RecordRow {
 }
 
 const iconMap: Record<string, React.ReactNode> = {
-  Presente: <CheckCircle2 className="size-4 text-green-500" />,
-  Ausente: <XCircle className="size-4 text-red-500" />,
-  Tardanza: <Clock className="size-4 text-amber-500" />,
+  Presente: <CheckCircle2 className="size-4 text-attendance-present" />,
+  Ausente: <XCircle className="size-4 text-attendance-absent" />,
+  Tardanza: <Clock className="size-4 text-attendance-late" />,
 };
 
 interface StudentAttendancePageProps {
@@ -56,12 +56,17 @@ export default function StudentAttendancePage({
     statusName: r.attendance_status_name,
   }));
 
-  const filtered = statusFilter ? rows.filter((r) => r.status === statusFilter) : rows;
+  const filtered = statusFilter
+    ? rows.filter((r) => r.status === statusFilter)
+    : rows;
   const paginatedRows = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   const statusOptions = [
     { label: "Todos", value: "" },
-    ...Array.from(new Set(rows.map((r) => r.status))).map((s) => ({ label: s, value: s })),
+    ...Array.from(new Set(rows.map((r) => r.status))).map((s) => ({
+      label: s,
+      value: s,
+    })),
   ];
 
   const stats = {
@@ -89,7 +94,7 @@ export default function StudentAttendancePage({
       render: (r) => (
         <span
           className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${statusBadge(
-            r.statusName
+            r.statusName,
           )}`}
         >
           {iconMap[r.statusName] ?? null}
@@ -105,31 +110,49 @@ export default function StudentAttendancePage({
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-2xl font-extrabold text-text">Mi Asistencia</h1>
-            <p className="mt-1 text-sm text-text-secondary">Consulta tu registro de asistencia</p>
+            <p className="mt-1 text-sm text-text-secondary">
+              Consulta tu registro de asistencia
+            </p>
           </div>
         </div>
       )}
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">{error}</div>
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
+          {error}
+        </div>
       )}
 
       <div className="grid grid-cols-4 gap-4">
-        <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-center">
-          <p className="text-2xl font-extrabold text-green-600">{stats.present}</p>
-          <p className="text-xs font-medium text-green-700">Presentes</p>
+        <div className="rounded-xl border border-attendance-present/30 bg-attendance-present-bg p-4 text-center">
+          <p className="text-2xl font-extrabold text-attendance-present">
+            {stats.present}
+          </p>
+          <p className="text-xs font-medium text-attendance-present">
+            Presentes
+          </p>
         </div>
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-center">
-          <p className="text-2xl font-extrabold text-red-600">{stats.absent}</p>
-          <p className="text-xs font-medium text-red-700">Ausencias</p>
+        <div className="rounded-xl border border-attendance-absent/30 bg-attendance-absent-bg p-4 text-center">
+          <p className="text-2xl font-extrabold text-attendance-absent">
+            {stats.absent}
+          </p>
+          <p className="text-xs font-medium text-attendance-absent">
+            Ausencias
+          </p>
         </div>
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-center">
-          <p className="text-2xl font-extrabold text-amber-600">{stats.late}</p>
-          <p className="text-xs font-medium text-amber-700">Atrasos</p>
+        <div className="rounded-xl border border-attendance-late/30 bg-attendance-late-bg p-4 text-center">
+          <p className="text-2xl font-extrabold text-attendance-late">
+            {stats.late}
+          </p>
+          <p className="text-xs font-medium text-attendance-late">Atrasos</p>
         </div>
-        <div className="rounded-xl border border-purple-200 bg-purple-50 p-4 text-center">
-          <p className="text-2xl font-extrabold text-purple-600">{stats.justified}</p>
-          <p className="text-xs font-medium text-purple-700">Justificados</p>
+        <div className="rounded-xl border border-attendance-justified/30 bg-attendance-justified-bg p-4 text-center">
+          <p className="text-2xl font-extrabold text-attendance-justified">
+            {stats.justified}
+          </p>
+          <p className="text-xs font-medium text-attendance-justified">
+            Justificados
+          </p>
         </div>
       </div>
 
@@ -140,7 +163,9 @@ export default function StudentAttendancePage({
             name="status"
             placeholder="Filtrar por estado"
             value={statusFilter}
-            onChange={(opt: SelectOptionT) => handleStatusChange(String(opt.value ?? ""))}
+            onChange={(opt: SelectOptionT) =>
+              handleStatusChange(String(opt.value ?? ""))
+            }
             options={statusOptions}
             className={filterSelectClassname}
           />

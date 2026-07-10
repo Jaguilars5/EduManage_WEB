@@ -223,10 +223,7 @@ export const SubjectAcademicConfigTable: React.FC<
           label=""
           placeholder="Materia"
           value={subject ? String(subject) : ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...subjectOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...subjectOptions]}
           onChange={(option) =>
             handleSubjectChange(option.value ? Number(option.value) : undefined)
           }
@@ -238,10 +235,7 @@ export const SubjectAcademicConfigTable: React.FC<
           label=""
           placeholder="Grado"
           value={academicGrade ? String(academicGrade) : ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...academicGradeOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...academicGradeOptions]}
           onChange={(option) =>
             handleAcademicGradeChange(
               option.value ? Number(option.value) : undefined,

@@ -21,7 +21,9 @@ import type {
 } from "./period-types.types";
 
 class PeriodTypeService implements PeriodTypeServiceT {
-  async list(params?: PeriodTypeListParamsT): Promise<PaginatedResult<PeriodTypeT>> {
+  async list(
+    params?: PeriodTypeListParamsT,
+  ): Promise<PaginatedResult<PeriodTypeT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -31,7 +33,9 @@ class PeriodTypeService implements PeriodTypeServiceT {
       const orderingQuery = params?.ordering
         ? `&ordering=${encodeURIComponent(params.ordering)}`
         : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<PeriodTypeT>>>(
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<PeriodTypeT>>
+      >(
         `${PERIOD_TYPE_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}`,
       );
       return { items: data.data.results, count: data.data.count };
@@ -75,7 +79,9 @@ class PeriodTypeService implements PeriodTypeServiceT {
     }
   }
 
-  async softDelete(params: PeriodTypeDeleteParamsT): Promise<SoftDeleteResponseT> {
+  async softDelete(
+    params: PeriodTypeDeleteParamsT,
+  ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
       const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(

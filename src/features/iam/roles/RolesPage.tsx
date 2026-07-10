@@ -24,13 +24,10 @@ export default function RolesPage() {
     assignPermissions,
   } = useRoleController();
 
-  const {
-    isOpen,
-    isEdit,
-    editingItem,
-    openModal,
-    closeModal,
-  } = useRoleForm({ create: createRole, update: updateRole });
+  const { isOpen, isEdit, editingItem, openModal, closeModal } = useRoleForm({
+    create: createRole,
+    update: updateRole,
+  });
 
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);

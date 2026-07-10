@@ -2,10 +2,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { SearchInput } from "@shared/components/Form";
@@ -172,7 +169,7 @@ export const RepresentativeTable = ({
         <select
           value={ordering}
           onChange={handleOrdering}
-          className="block w-auto rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="block w-auto rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         >
           {ORDERING_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
@@ -214,7 +211,7 @@ export const RepresentativeTable = ({
             <button
               type="button"
               onClick={() => onDelete(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
+              className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 transition-colors hover:bg-danger-bg hover:text-danger"
               title="Desactivar"
             >
               <Trash2 className="size-4" />

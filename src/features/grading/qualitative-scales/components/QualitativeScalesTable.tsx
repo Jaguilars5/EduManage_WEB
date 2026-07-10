@@ -76,7 +76,8 @@ export const QualitativeScalesTable: React.FC<Props> = ({
       loadQualitativeScales({
         page: options?.page ?? page,
         pageSize: options?.pageSize ?? pageSize,
-        search: options?.search !== undefined ? options.search : search || undefined,
+        search:
+          options?.search !== undefined ? options.search : search || undefined,
         ordering: options?.ordering ?? ordering,
         filters: options?.filters ?? buildFilters(),
       });
@@ -116,21 +117,26 @@ export const QualitativeScalesTable: React.FC<Props> = ({
     [fetchData],
   );
 
-  const handleStatusFilter = useCallback(
-    (option: SelectOptionT) => {
-      setStatusFilter(option.value as string);
-      setPage(1);
-    },
-    [],
-  );
+  const handleStatusFilter = useCallback((option: SelectOptionT) => {
+    setStatusFilter(option.value as string);
+    setPage(1);
+  }, []);
 
   const hasNextPage = totalCount > page * pageSize;
 
   const columns: TableColumnProps<QualitativeScaleT>[] = [
     { key: "code", label: "Código", className: tableFirstColumnClassname },
     { key: "name", label: "Nombre", className: tableColumnsClassname },
-    { key: "description", label: "Descripción", className: tableColumnsClassname },
-    { key: "numeric_equivalence", label: "Equivalencia", className: tableColumnsClassname },
+    {
+      key: "description",
+      label: "Descripción",
+      className: tableColumnsClassname,
+    },
+    {
+      key: "numeric_equivalence",
+      label: "Equivalencia",
+      className: tableColumnsClassname,
+    },
   ];
 
   return (
@@ -149,10 +155,7 @@ export const QualitativeScalesTable: React.FC<Props> = ({
           label=""
           placeholder="Todos"
           value={statusFilter}
-          options={[
-            { label: "Todos", value: "" },
-            ...STATUS_OPTIONS,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...STATUS_OPTIONS]}
           onChange={handleStatusFilter}
           className={filterSelectClassname}
         />

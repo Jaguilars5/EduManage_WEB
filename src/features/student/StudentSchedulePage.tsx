@@ -70,8 +70,11 @@ export default function StudentSchedulePage({
       try {
         let entries: ScheduleEntryT[];
         if (studentId != null) {
-          const enrollment = await studentApiService.getActiveEnrollment(studentId);
-          entries = await studentApiService.getScheduleBySection(enrollment.section);
+          const enrollment =
+            await studentApiService.getActiveEnrollment(studentId);
+          entries = await studentApiService.getScheduleBySection(
+            enrollment.section,
+          );
         } else {
           entries = await studentApiService.getSchedule();
         }
@@ -116,7 +119,7 @@ export default function StudentSchedulePage({
       )}
 
       {!state.loading && state.error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
           {state.error}
         </div>
       )}

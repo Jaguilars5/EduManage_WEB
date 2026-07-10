@@ -24,10 +24,7 @@ export const GradebookGradingBanner: React.FC<GradebookGradingBannerProps> = ({
   const globalLock = getGlobalGradingLockReason(gradingContext);
   const duePassed = isDueDatePassed(gradingContext);
   const hasLockedRegistered = roster.some(
-    (e) =>
-      e.originalNumericScore !== null &&
-      duePassed &&
-      globalLock === null,
+    (e) => e.originalNumericScore !== null && duePassed && globalLock === null,
   );
 
   const isError = globalLock !== null;
@@ -54,9 +51,7 @@ export const GradebookGradingBanner: React.FC<GradebookGradingBannerProps> = ({
           <CalendarClock className="mt-0.5 size-4 shrink-0" />
         )}
         <div>
-          <p className="font-semibold">
-            {gradingContext.activityTitle}
-          </p>
+          <p className="font-semibold">{gradingContext.activityTitle}</p>
           <p className="mt-0.5">{message}</p>
         </div>
       </div>

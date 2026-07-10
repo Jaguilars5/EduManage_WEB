@@ -385,19 +385,43 @@ export interface AnnualRiskPredictionT {
 
 export interface AnalyticsServiceT {
   getOverview(params: DashboardOverviewParamsT): Promise<DashboardOverviewT>;
-  getRiskDistribution(params: DashboardOverviewParamsT): Promise<RiskDistributionByGradeT>;
+  getRiskDistribution(
+    params: DashboardOverviewParamsT,
+  ): Promise<RiskDistributionByGradeT>;
   getStudentsAtRisk(params: StudentsAtRiskParamsT): Promise<StudentAtRiskT[]>;
   getSectionSummary(params: SectionSummaryParamsT): Promise<SectionSummaryT>;
-  getEnrollmentTrend(params?: EnrollmentTrendParamsT): Promise<EnrollmentTrendPointT[]>;
-  getDirectorDashboard(params: DirectorDashboardParamsT): Promise<DirectorDashboardResponseT>;
-  getTeacherDashboard(params: TeacherDashboardParamsT): Promise<TeacherDashboardResponseT>;
+  getEnrollmentTrend(
+    params?: EnrollmentTrendParamsT,
+  ): Promise<EnrollmentTrendPointT[]>;
+  getDirectorDashboard(
+    params: DirectorDashboardParamsT,
+  ): Promise<DirectorDashboardResponseT>;
+  getTeacherDashboard(
+    params: TeacherDashboardParamsT,
+  ): Promise<TeacherDashboardResponseT>;
   listEarlyAlerts(params?: EarlyAlertListParamsT): Promise<EarlyAlertT[]>;
-  listRiskScores(params?: RiskScoreListParamsT): Promise<{ results: StudentRiskScoreT[]; count: number }>;
+  listRiskScores(
+    params?: RiskScoreListParamsT,
+  ): Promise<{ results: StudentRiskScoreT[]; count: number }>;
   getRiskScore(id: number): Promise<StudentRiskScoreT>;
-  listFeatureSnapshots(params?: FeatureSnapshotListParamsT): Promise<StudentFeatureSnapshotT[]>;
-  recalculatePeriod(params: RecalculatePeriodParamsT): Promise<BatchCalcResultT>;
+  listFeatureSnapshots(
+    params?: FeatureSnapshotListParamsT,
+  ): Promise<StudentFeatureSnapshotT[]>;
+  recalculatePeriod(
+    params: RecalculatePeriodParamsT,
+  ): Promise<BatchCalcResultT>;
   calculateRisk(params: CalculateRiskParamsT): Promise<BatchCalcResultT>;
-  getStudentAnnualReport(enrollmentId: number, schoolYearId?: number): Promise<StudentAnnualReportT>;
-  predictSubjectRisk(enrollmentId: number, subjectCode: string, academicPeriodId: number): Promise<SubjectRiskPredictionT>;
-  predictAnnualRisk(enrollmentId: number, academicPeriodId: number): Promise<AnnualRiskPredictionT>;
+  getStudentAnnualReport(
+    enrollmentId: number,
+    schoolYearId?: number,
+  ): Promise<StudentAnnualReportT>;
+  predictSubjectRisk(
+    enrollmentId: number,
+    subjectCode: string,
+    academicPeriodId: number,
+  ): Promise<SubjectRiskPredictionT>;
+  predictAnnualRisk(
+    enrollmentId: number,
+    academicPeriodId: number,
+  ): Promise<AnnualRiskPredictionT>;
 }

@@ -45,9 +45,18 @@ export default function TeacherSubjectSectionsPage() {
   });
 
   const permissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(permissions, TEACHER_SUBJECT_SECTION_PERMISSIONS.CREATE);
-  const canEdit = hasPermission(permissions, TEACHER_SUBJECT_SECTION_PERMISSIONS.UPDATE);
-  const canDelete = hasPermission(permissions, TEACHER_SUBJECT_SECTION_PERMISSIONS.DELETE);
+  const canCreate = hasPermission(
+    permissions,
+    TEACHER_SUBJECT_SECTION_PERMISSIONS.CREATE,
+  );
+  const canEdit = hasPermission(
+    permissions,
+    TEACHER_SUBJECT_SECTION_PERMISSIONS.UPDATE,
+  );
+  const canDelete = hasPermission(
+    permissions,
+    TEACHER_SUBJECT_SECTION_PERMISSIONS.DELETE,
+  );
 
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);

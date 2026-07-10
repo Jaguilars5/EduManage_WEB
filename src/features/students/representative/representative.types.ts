@@ -15,12 +15,7 @@ export interface RepresentativeT {
   updated_at: string;
 }
 export type RepresentativeOrderingT =
-  | "names"
-  | "-names"
-  | "last_names"
-  | "-last_names"
-  | "dni"
-  | "-dni";
+  "names" | "-names" | "last_names" | "-last_names" | "dni" | "-dni";
 export interface RepresentativeListParamsT {
   page?: number;
   pageSize?: number;

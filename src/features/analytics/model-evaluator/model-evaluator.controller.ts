@@ -4,7 +4,10 @@ import { scoringConfigService } from "../scoring-config/scoring-config.service";
 import { modelEvaluatorService } from "./model-evaluator.service";
 
 import type { RiskScoringConfigT } from "../scoring-config/scoring-config.types";
-import type { SimulateParamsT, SimulateResponseT } from "./model-evaluator.types";
+import type {
+  SimulateParamsT,
+  SimulateResponseT,
+} from "./model-evaluator.types";
 
 export const useModelEvaluatorController = () => {
   const [result, setResult] = useState<SimulateResponseT | null>(null);
@@ -27,8 +30,22 @@ export const useModelEvaluatorController = () => {
   }, []);
 
   useEffect(() => {
-    void loadInstitutionConfig();
-  }, [loadInstitutionConfig]);
+    let cancelled = false;
+    scoringConfigService
+      .get()
+      .then((config) => {
+        if (!cancelled) setInstitutionConfig(config);
+      })
+      .catch(() => {
+        if (!cancelled) setInstitutionConfig(null);
+      })
+      .finally(() => {
+        if (!cancelled) setConfigLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const evaluate = useCallback(async (params: SimulateParamsT) => {
     setIsLoading(true);
@@ -65,4 +82,6 @@ export const useModelEvaluatorController = () => {
   };
 };
 
-export type ModelEvaluatorControllerT = ReturnType<typeof useModelEvaluatorController>;
+export type ModelEvaluatorControllerT = ReturnType<
+  typeof useModelEvaluatorController
+>;

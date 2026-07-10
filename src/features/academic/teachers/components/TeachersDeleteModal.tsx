@@ -9,13 +9,23 @@ interface Props {
   isOpen: boolean;
   entity: TeacherT | null;
   onClose: () => void;
-  onSoftDelete: (params: { id: number; confirm?: boolean }) => Promise<SoftDeleteResponseT>;
+  onSoftDelete: (params: {
+    id: number;
+    confirm?: boolean;
+  }) => Promise<SoftDeleteResponseT>;
 }
 
-export const TeachersDeleteModal = ({ isOpen, entity, onClose, onSoftDelete }: Props) => {
+export const TeachersDeleteModal = ({
+  isOpen,
+  entity,
+  onClose,
+  onSoftDelete,
+}: Props) => {
   const [loading, setLoading] = useState(false);
   const [needsConfirm, setNeedsConfirm] = useState(false);
-  const [confirmInfo, setConfirmInfo] = useState<SoftDeleteResponseT | null>(null);
+  const [confirmInfo, setConfirmInfo] = useState<SoftDeleteResponseT | null>(
+    null,
+  );
 
   if (!isOpen || !entity) return null;
 
@@ -51,18 +61,24 @@ export const TeachersDeleteModal = ({ isOpen, entity, onClose, onSoftDelete }: P
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up rounded-xl bg-white p-6 shadow-xl">
+      <div className="relative w-full max-w-md animate-slide-up rounded-xl bg-surface p-6 shadow-xl">
         {!needsConfirm && (
           <>
-            <h3 className="text-lg font-semibold text-slate-900">Desactivar Docente</h3>
-            <p className="mt-2 text-sm text-slate-600">
-              ¿Está seguro de desactivar al docente <strong>{entity.names} {entity.last_names}</strong>?
+            <h3 className="text-lg font-semibold text-text">
+              Desactivar Docente
+            </h3>
+            <p className="mt-2 text-sm text-text-secondary">
+              ¿Está seguro de desactivar al docente{" "}
+              <strong>
+                {entity.names} {entity.last_names}
+              </strong>
+              ?
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted"
               >
                 Cancelar
               </button>
@@ -70,7 +86,7 @@ export const TeachersDeleteModal = ({ isOpen, entity, onClose, onSoftDelete }: P
                 type="button"
                 onClick={handleFirstDelete}
                 disabled={loading}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60"
+                className="rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg hover:bg-danger disabled:opacity-60"
               >
                 {loading ? "Desactivando..." : "Desactivar"}
               </button>
@@ -80,12 +96,15 @@ export const TeachersDeleteModal = ({ isOpen, entity, onClose, onSoftDelete }: P
 
         {needsConfirm && confirmInfo && (
           <>
-            <h3 className="text-lg font-semibold text-slate-900">Desactivación en Cascada</h3>
-            <p className="mt-2 text-sm text-slate-600">
-              Este docente tiene registros asociados. Se desactivarán también los registros relacionados.
+            <h3 className="text-lg font-semibold text-text">
+              Desactivación en Cascada
+            </h3>
+            <p className="mt-2 text-sm text-text-secondary">
+              Este docente tiene registros asociados. Se desactivarán también
+              los registros relacionados.
             </p>
             {"affected_records" in confirmInfo && (
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-text-muted">
                 {confirmInfo.affected_records} registro(s) serán afectados.
               </p>
             )}
@@ -93,7 +112,7 @@ export const TeachersDeleteModal = ({ isOpen, entity, onClose, onSoftDelete }: P
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted"
               >
                 Cancelar
               </button>
@@ -101,7 +120,7 @@ export const TeachersDeleteModal = ({ isOpen, entity, onClose, onSoftDelete }: P
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={loading}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60"
+                className="rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg hover:bg-danger disabled:opacity-60"
               >
                 {loading ? "Desactivando..." : "Confirmar Desactivación"}
               </button>

@@ -54,9 +54,7 @@ export const QualitativeScaleViewModal: React.FC<Props> = ({
       qualitativeScaleService
         .get({ id: qualitativeScaleId })
         .then((data) => dispatch({ type: "success", data }))
-        .catch((err: Error) =>
-          dispatch({ type: "error", error: err.message }),
-        );
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, qualitativeScaleId]);
 

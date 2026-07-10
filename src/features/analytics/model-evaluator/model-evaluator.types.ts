@@ -1,4 +1,7 @@
-import type { ScoringEngineT, ScoringPresetT } from "../scoring-config/scoring-config.types";
+import type {
+  ScoringEngineT,
+  ScoringPresetT,
+} from "../scoring-config/scoring-config.types";
 
 export interface SimulateConfigOverridesT {
   preset?: ScoringPresetT;
@@ -66,7 +69,10 @@ export interface SimulateMlErrorT {
 
 export type SimulateMlResultT = SimulateMlSuccessT | SimulateMlErrorT;
 
-export interface SimulateProductionResultT extends Omit<SimulateRulesResultT, "motor"> {
+export interface SimulateProductionResultT extends Omit<
+  SimulateRulesResultT,
+  "motor"
+> {
   motor: ScoringEngineT;
 }
 

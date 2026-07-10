@@ -24,9 +24,30 @@ export {
 } from "./subject-academic-config";
 export type { SubjectAcademicConfigControllerT } from "./subject-academic-config/hooks/useSubjectAcademicConfigController";
 
-export type { SubjectT, SubjectFormValues, SubjectOrderingT, SubjectListParamsT, SubjectCreateParamsT, SubjectUpdateDataT, SubjectUpdateParamsT, SubjectGetParamsT, SubjectDeleteParamsT, SubjectServiceT } from "./subject/subject.types";
-export { SUBJECT_BASE_URL, SUBJECT_ENDPOINTS, SUBJECT_PERMISSIONS } from "./subject/subject.constants";
-export { subjectService, subjectsReducer, SubjectsPage, useSubjectController, useSubjectForm } from "./subject";
+export type {
+  SubjectT,
+  SubjectFormValues,
+  SubjectOrderingT,
+  SubjectListParamsT,
+  SubjectCreateParamsT,
+  SubjectUpdateDataT,
+  SubjectUpdateParamsT,
+  SubjectGetParamsT,
+  SubjectDeleteParamsT,
+  SubjectServiceT,
+} from "./subject/subject.types";
+export {
+  SUBJECT_BASE_URL,
+  SUBJECT_ENDPOINTS,
+  SUBJECT_PERMISSIONS,
+} from "./subject/subject.constants";
+export {
+  subjectService,
+  subjectsReducer,
+  SubjectsPage,
+  useSubjectController,
+  useSubjectForm,
+} from "./subject";
 export type { SubjectControllerT } from "./subject/hooks/useSubjectController";
 
 export * from "./academic-period";
@@ -91,9 +112,30 @@ export {
 } from "./subject-offering";
 export type { SubjectOfferingControllerT } from "./subject-offering/hooks/useSubjectOfferingController";
 
-export type { PeriodTypeT, PeriodTypeFormValues, PeriodTypeOrderingT, PeriodTypeListParamsT, PeriodTypeCreateParamsT, PeriodTypeUpdateDataT, PeriodTypeUpdateParamsT, PeriodTypeGetParamsT, PeriodTypeDeleteParamsT, PeriodTypeServiceT } from "./period-types/period-types.types";
-export { PERIOD_TYPE_BASE_URL, PERIOD_TYPE_ENDPOINTS, PERIOD_TYPE_PERMISSIONS } from "./period-types/period-types.constants";
-export { periodTypeService, periodTypeReducer, PeriodTypesPage, usePeriodTypeController, usePeriodTypeForm } from "./period-types";
+export type {
+  PeriodTypeT,
+  PeriodTypeFormValues,
+  PeriodTypeOrderingT,
+  PeriodTypeListParamsT,
+  PeriodTypeCreateParamsT,
+  PeriodTypeUpdateDataT,
+  PeriodTypeUpdateParamsT,
+  PeriodTypeGetParamsT,
+  PeriodTypeDeleteParamsT,
+  PeriodTypeServiceT,
+} from "./period-types/period-types.types";
+export {
+  PERIOD_TYPE_BASE_URL,
+  PERIOD_TYPE_ENDPOINTS,
+  PERIOD_TYPE_PERMISSIONS,
+} from "./period-types/period-types.constants";
+export {
+  periodTypeService,
+  periodTypeReducer,
+  PeriodTypesPage,
+  usePeriodTypeController,
+  usePeriodTypeForm,
+} from "./period-types";
 export type { PeriodTypeControllerT } from "./period-types/hooks/usePeriodTypeController";
 
 export type {

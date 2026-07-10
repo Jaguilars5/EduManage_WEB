@@ -3,11 +3,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAcademicPeriodController } from "@features/academic/academic-period";
-import { toast } from "@shared/components/Toast";
+import { toast } from "@shared/components/toastUtils";
 import { useAppDispatch } from "@shared/redux/hooks";
 
-import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import { RiskScoreTable } from "./components/RiskScoreTable";
+import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import { addCompletedTaskId } from "./risk-scores.slice";
 
 const SOCKET_FALLBACK_TIMEOUT_MS = 30_000;
@@ -15,7 +15,8 @@ const SOCKET_FALLBACK_TIMEOUT_MS = 30_000;
 export default function RiskScoreListPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { academicPeriods, loadAcademicPeriods } = useAcademicPeriodController();
+  const { academicPeriods, loadAcademicPeriods } =
+    useAcademicPeriodController();
   const {
     scores,
     totalCount,
@@ -36,7 +37,11 @@ export default function RiskScoreListPage() {
     if (academicPeriods.length === 0) return null;
     const now = new Date();
     return (
-      academicPeriods.find((p) => p.is_active && new Date(p.start_date) <= now) ?? academicPeriods[0] ?? null
+      academicPeriods.find(
+        (p) => p.is_active && new Date(p.start_date) <= now,
+      ) ??
+      academicPeriods[0] ??
+      null
     );
   }, [academicPeriods]);
 
@@ -119,13 +124,18 @@ export default function RiskScoreListPage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-extrabold text-text">Riesgo Academico</h1>
+          <h1 className="text-2xl font-extrabold text-text">
+            Riesgo Academico
+          </h1>
         </div>
         <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-surface px-6 py-16">
           <BarChart3 className="mb-4 size-12 text-text-muted" />
-          <h3 className="text-lg font-semibold text-text-secondary">Sin periodo activo</h3>
+          <h3 className="text-lg font-semibold text-text-secondary">
+            Sin periodo activo
+          </h3>
           <p className="mt-1 text-sm text-text-secondary">
-            No hay un periodo academico activo. Activa un periodo para ver los puntajes de riesgo.
+            No hay un periodo academico activo. Activa un periodo para ver los
+            puntajes de riesgo.
           </p>
         </div>
       </div>
@@ -163,7 +173,10 @@ export default function RiskScoreListPage() {
       {calcStatus === "running" && (
         <div className="flex items-center gap-2 rounded-lg border border-info/30 bg-info-bg px-4 py-3 text-sm text-info">
           <RefreshCcw className="size-4 animate-spin shrink-0" />
-          <span>Calculo de riesgo en segundo plano. Los resultados se actualizaran automaticamente...</span>
+          <span>
+            Calculo de riesgo en segundo plano. Los resultados se actualizaran
+            automaticamente...
+          </span>
         </div>
       )}
 
@@ -181,13 +194,11 @@ export default function RiskScoreListPage() {
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="w-full max-w-md rounded-xl bg-surface p-6 shadow-xl">
-            <h3 className="text-lg font-bold text-text">
-              Recalcular riesgos
-            </h3>
+            <h3 className="text-lg font-bold text-text">Recalcular riesgos</h3>
             <p className="mt-2 text-sm text-text-secondary">
               Estas seguro de recalcular los puntajes de riesgo para
-              <strong> {activePeriod.name}</strong>?
-              Esta operacion puede tomar unos segundos dependiendo de la cantidad de estudiantes.
+              <strong> {activePeriod.name}</strong>? Esta operacion puede tomar
+              unos segundos dependiendo de la cantidad de estudiantes.
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <button

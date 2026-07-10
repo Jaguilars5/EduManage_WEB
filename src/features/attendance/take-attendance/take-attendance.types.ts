@@ -95,5 +95,4 @@ export interface AttendanceSaveErrorT {
  * asistencias; si algunos fallaron, el backend devuelve `{ created, errors }`.
  */
 export type TakeByScheduleSaveResultT =
-  | AttendanceT[]
-  | { created: AttendanceT[]; errors: AttendanceSaveErrorT[] };
+  AttendanceT[] | { created: AttendanceT[]; errors: AttendanceSaveErrorT[] };

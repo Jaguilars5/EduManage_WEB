@@ -3,7 +3,10 @@ import { useEffect, useReducer } from "react";
 import { studentApiService } from "./student.service";
 import { useStudentData } from "./useStudentData";
 
-import type { BehaviorEvaluationRaw, ConductIncidentRaw } from "./student.types";
+import type {
+  BehaviorEvaluationRaw,
+  ConductIncidentRaw,
+} from "./student.types";
 
 interface State {
   evaluations: BehaviorEvaluationRaw[];
@@ -64,7 +67,11 @@ export const useStudentConduct = (studentId?: number | null) => {
         if (!c) dispatch({ type: "success", evaluations, incidents });
       })
       .catch(() => {
-        if (!c) dispatch({ type: "error", error: "Error al cargar datos de conducta" });
+        if (!c)
+          dispatch({
+            type: "error",
+            error: "Error al cargar datos de conducta",
+          });
       });
 
     return () => {

@@ -2,7 +2,10 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { EARLY_ALERT_ENDPOINTS } from "./early-alerts.constants";
 
-import type { PaginatedData, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
 import type {
@@ -19,8 +22,12 @@ class EarlyAlertService implements EarlyAlertServiceT {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
-      const searchQuery = params?.search ? `&search=${encodeURIComponent(params.search)}` : "";
-      const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
+      const searchQuery = params?.search
+        ? `&search=${encodeURIComponent(params.search)}`
+        : "";
+      const orderingQuery = params?.ordering
+        ? `&ordering=${encodeURIComponent(params.ordering)}`
+        : "";
       const filters = params?.filters ?? {};
       const filterKeys = Object.entries(filters).filter(
         ([, value]) => value !== undefined && value !== null && value !== 0,
@@ -28,9 +35,14 @@ class EarlyAlertService implements EarlyAlertServiceT {
       const filterQuery = filterKeys
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)
         .join("");
-      const attendedLegacy = params?.attended !== undefined ? `&attended=${params.attended}` : "";
-      const urgencyLegacy = params?.urgency_level ? `&urgency_level=${params.urgency_level}` : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<EarlyAlertT>>>(
+      const attendedLegacy =
+        params?.attended !== undefined ? `&attended=${params.attended}` : "";
+      const urgencyLegacy = params?.urgency_level
+        ? `&urgency_level=${params.urgency_level}`
+        : "";
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<EarlyAlertT>>
+      >(
         `${EARLY_ALERT_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}${filterQuery}${attendedLegacy}${urgencyLegacy}`,
       );
       return data.data.results;
@@ -50,7 +62,9 @@ class EarlyAlertService implements EarlyAlertServiceT {
     }
   }
 
-  async softDelete(params: EarlyAlertDeleteParamsT): Promise<SoftDeleteResponseT> {
+  async softDelete(
+    params: EarlyAlertDeleteParamsT,
+  ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
       const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
@@ -63,7 +77,9 @@ class EarlyAlertService implements EarlyAlertServiceT {
     }
   }
 
-  async markAttended(params: EarlyAlertMarkAttendedParamsT): Promise<EarlyAlertT> {
+  async markAttended(
+    params: EarlyAlertMarkAttendedParamsT,
+  ): Promise<EarlyAlertT> {
     try {
       const { data } = await apiClient.post<ResponseApi<EarlyAlertT>>(
         EARLY_ALERT_ENDPOINTS.MARK_ATTENDED(params.id),

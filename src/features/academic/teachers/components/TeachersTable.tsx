@@ -2,10 +2,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { SearchInput } from "@shared/components/Form";
@@ -217,7 +214,7 @@ export const TeachersTable: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onDelete(entity)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 transition-colors hover:bg-danger-bg hover:text-danger"
                 title="Eliminar"
               >
                 <Trash2 className="size-4" />

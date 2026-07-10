@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { EVALUATION_BLOCKS_ENDPOINTS } from "./evaluation-blocks.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   EvaluationBlockCreateParamsT,
@@ -15,7 +19,9 @@ import type {
 } from "./evaluation-blocks.types";
 
 class EvaluationBlockService implements EvaluationBlockServiceT {
-  async list(params?: EvaluationBlockListParamsT): Promise<PaginatedResult<EvaluationBlockT>> {
+  async list(
+    params?: EvaluationBlockListParamsT,
+  ): Promise<PaginatedResult<EvaluationBlockT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -27,8 +33,13 @@ class EvaluationBlockService implements EvaluationBlockServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
-            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
+            .map(
+              ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
+            )
             .join("&")}`
         : "";
       const { data } = await apiClient.get<
@@ -53,7 +64,9 @@ class EvaluationBlockService implements EvaluationBlockServiceT {
     }
   }
 
-  async create(payload: EvaluationBlockCreateParamsT): Promise<EvaluationBlockT> {
+  async create(
+    payload: EvaluationBlockCreateParamsT,
+  ): Promise<EvaluationBlockT> {
     try {
       const { data } = await apiClient.post<ResponseApi<EvaluationBlockT>>(
         EVALUATION_BLOCKS_ENDPOINTS.CREATE,
@@ -65,7 +78,9 @@ class EvaluationBlockService implements EvaluationBlockServiceT {
     }
   }
 
-  async update(params: EvaluationBlockUpdateParamsT): Promise<EvaluationBlockT> {
+  async update(
+    params: EvaluationBlockUpdateParamsT,
+  ): Promise<EvaluationBlockT> {
     try {
       const { data } = await apiClient.patch<ResponseApi<EvaluationBlockT>>(
         EVALUATION_BLOCKS_ENDPOINTS.UPDATE(params.id),
@@ -82,9 +97,10 @@ class EvaluationBlockService implements EvaluationBlockServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(EVALUATION_BLOCKS_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        EVALUATION_BLOCKS_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

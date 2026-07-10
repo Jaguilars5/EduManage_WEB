@@ -1,17 +1,7 @@
 import { useFormik } from "formik";
 import {
-  AlertCircle,
-  AlertTriangle,
-  Beaker,
-  BookOpen,
-  ChevronRight,
-  ExternalLink,
-  FlaskConical,
-  RefreshCw,
-  Scale,
-  Settings2,
-  UserCheck,
-  UserX,
+    AlertCircle, AlertTriangle, Beaker, BookOpen, ChevronRight, ExternalLink, FlaskConical,
+    RefreshCw, Scale, Settings2, UserCheck, UserX
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -19,12 +9,8 @@ import { PROTECTED_ROUTES } from "@app/routes";
 import { inputClassname } from "@app/styles/styles";
 
 import {
-  deriveRiskLabelFromScore,
-  formatRiskScore,
-  getModelVersionLabel,
-  getRulesSimulatorFooter,
-  ML_ENGINE_LABEL,
-  RISK_BAR_COLORS,
+    deriveRiskLabelFromScore, formatRiskScore, getModelVersionLabel, getRulesSimulatorFooter,
+    ML_ENGINE_LABEL, RISK_BAR_COLORS
 } from "../analytics.utils";
 import { useModelEvaluatorController } from "./model-evaluator.controller";
 import { simulateSchema } from "./model-evaluator.utils";
@@ -180,7 +166,9 @@ function InstitutionConfigBanner({
             <p className="text-sm font-semibold text-text">
               Configuración institucional
             </p>
-            {loading && <p className="text-xs text-text-secondary">Cargando...</p>}
+            {loading && (
+              <p className="text-xs text-text-secondary">Cargando...</p>
+            )}
             {!loading && config && (
               <p className="mt-1 text-sm text-text-secondary">
                 Motor activo:{" "}
@@ -202,9 +190,9 @@ function InstitutionConfigBanner({
               motor o umbrales use la página de configuración.
             </p>
             {productionScore != null && productionMotor && (
-              <p className="mt-2 text-sm text-indigo-800">
+              <p className="mt-2 text-sm text-chart-4">
                 En producción se guardaría:{" "}
-                <strong>{formatRiskScore(productionScore)}</strong> (motor{" "}
+                <strong>{formatRiskScore(productionScore)}</strong> (motor
                 {productionMotor === "ML" ? "ML" : "reglas"})
               </p>
             )}
@@ -303,9 +291,7 @@ function RulesResultCard({
                 <span
                   className={`inline-block h-2.5 w-2.5 rounded-full ${riskBarColor(detalle.nivel)}`}
                 />
-                <span className="text-text">
-                  {variableLabel[key] ?? key}
-                </span>
+                <span className="text-text">{variableLabel[key] ?? key}</span>
               </div>
               <span className="text-text-secondary">
                 {LEVEL_LABEL[detalle.nivel] ?? detalle.nivel} (
@@ -369,12 +355,12 @@ function MlResultCard({
   return (
     <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
       <div className="mb-1 flex items-center gap-2">
-        <FlaskConical className="h-5 w-5 text-indigo-600" />
+        <FlaskConical className="h-5 w-5 text-chart-4" />
         <h3 className="font-semibold text-text">Modelo ML</h3>
       </div>
       <p className="mb-4 text-xs text-text-secondary">
-        Random Forest: P(reprobar al menos una materia) × 100. No usa los
-        pesos C/A/G; aprende de datos históricos con umbrales naturales.
+        Random Forest: P(reprobar al menos una materia) × 100. No usa los pesos
+        C/A/G; aprende de datos históricos con umbrales naturales.
       </p>
 
       <div className="mb-4">
@@ -460,7 +446,7 @@ function SliderField({
           step={step ?? 1}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-muted accent-indigo-600"
+          className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-muted accent-primary"
         />
         <span className="min-w-[4rem] text-right text-sm font-semibold text-text">
           {value}
@@ -554,7 +540,7 @@ export default function ModelEvaluatorPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
       <div className="mb-4 flex items-center gap-3">
-        <Beaker className="h-8 w-8 text-indigo-600" />
+        <Beaker className="h-8 w-8 text-chart-4" />
         <div>
           <h1 className="text-2xl font-bold text-text">
             Simulador de Riesgo Académico
@@ -755,7 +741,7 @@ export default function ModelEvaluatorPage() {
 
           {isLoading && (
             <div className="flex h-64 items-center justify-center">
-              <span className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
+              <span className="h-8 w-8 animate-spin rounded-full border-4 border-chart-4/30 border-t-chart-4" />
             </div>
           )}
 

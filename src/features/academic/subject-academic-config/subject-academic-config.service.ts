@@ -21,7 +21,9 @@ import type {
 } from "./subject-academic-config.types";
 
 class SubjectAcademicConfigService implements SubjectAcademicConfigServiceT {
-  async list(params?: SubjectAcademicConfigListParamsT): Promise<PaginatedResult<SubjectAcademicConfigT>> {
+  async list(
+    params?: SubjectAcademicConfigListParamsT,
+  ): Promise<PaginatedResult<SubjectAcademicConfigT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -33,13 +35,18 @@ class SubjectAcademicConfigService implements SubjectAcademicConfigServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )
             .join("&")}`
         : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<SubjectAcademicConfigT>>>(
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<SubjectAcademicConfigT>>
+      >(
         `${SUBJECT_ACADEMIC_CONFIG_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}${filtersQuery}`,
       );
       return { items: data.data.results, count: data.data.count };
@@ -65,10 +72,9 @@ class SubjectAcademicConfigService implements SubjectAcademicConfigServiceT {
     params: SubjectAcademicConfigCreateParamsT,
   ): Promise<SubjectAcademicConfigT> {
     try {
-      const { data } = await apiClient.post<ResponseApi<SubjectAcademicConfigT>>(
-        SUBJECT_ACADEMIC_CONFIG_ENDPOINTS.CREATE,
-        params,
-      );
+      const { data } = await apiClient.post<
+        ResponseApi<SubjectAcademicConfigT>
+      >(SUBJECT_ACADEMIC_CONFIG_ENDPOINTS.CREATE, params);
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

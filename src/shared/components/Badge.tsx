@@ -2,7 +2,14 @@ import type { ReactNode } from "react";
 
 interface BadgeProps {
   children: ReactNode;
-  variant?: "default" | "secondary" | "destructive" | "success" | "warning" | "info" | "outline";
+  variant?:
+    | "default"
+    | "secondary"
+    | "destructive"
+    | "success"
+    | "warning"
+    | "info"
+    | "outline";
   className?: string;
 }
 
@@ -16,7 +23,11 @@ const variants = {
   outline: "border border-border text-text",
 };
 
-export function Badge({ children, variant = "default", className = "" }: BadgeProps) {
+export function Badge({
+  children,
+  variant = "default",
+  className = "",
+}: BadgeProps) {
   return (
     <span
       className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ${variants[variant]} ${className}`}

@@ -5,18 +5,8 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { conductIncidentService } from "../conduct-incident.service";
 import {
-  currentLoaded,
-  entityCreated,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectCurrentConductIncident,
-  selectError,
-  selectItems,
-  selectStatus,
-  selectTotalCount,
+    currentLoaded, entityCreated, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectCurrentConductIncident, selectError, selectItems, selectStatus, selectTotalCount
 } from "../conduct-incident.slice";
 
 import type {

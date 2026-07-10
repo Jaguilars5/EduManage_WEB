@@ -1,13 +1,23 @@
-import { memo, useState, useCallback } from "react";
+import { memo, useCallback, useState } from "react";
 
 function PaginationDemo({ totalPages }: { totalPages: number }) {
   const [currentPage, setCurrentPage] = useState(1);
-  const onPrev = useCallback(() => setCurrentPage((p) => Math.max(1, p - 1)), []);
-  const onNext = useCallback(() => setCurrentPage((p) => Math.min(totalPages, p + 1)), []);
+  const onPrev = useCallback(
+    () => setCurrentPage((p) => Math.max(1, p - 1)),
+    [],
+  );
+  const onNext = useCallback(
+    () => setCurrentPage((p) => Math.min(totalPages, p + 1)),
+    [totalPages],
+  );
 
   const pages: (number | string)[] = [];
   for (let i = 1; i <= totalPages; i++) {
-    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+    if (
+      i === 1 ||
+      i === totalPages ||
+      (i >= currentPage - 1 && i <= currentPage + 1)
+    ) {
       pages.push(i);
     } else if (pages[pages.length - 1] !== "...") {
       pages.push("...");
@@ -15,7 +25,10 @@ function PaginationDemo({ totalPages }: { totalPages: number }) {
   }
 
   return (
-    <nav className="flex items-center justify-center gap-1" aria-label="Paginacion">
+    <nav
+      className="flex items-center justify-center gap-1"
+      aria-label="Paginacion"
+    >
       <button
         onClick={onPrev}
         disabled={currentPage === 1}
@@ -26,7 +39,10 @@ function PaginationDemo({ totalPages }: { totalPages: number }) {
       </button>
       {pages.map((page, idx) =>
         typeof page === "string" ? (
-          <span key={`ellipsis-${idx}`} className="px-2 py-2 text-sm text-slate-400">
+          <span
+            key={`ellipsis-${idx}`}
+            className="px-2 py-2 text-sm text-slate-400"
+          >
             ...
           </span>
         ) : (

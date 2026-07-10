@@ -32,7 +32,8 @@ export interface SubjectAcademicConfigListParamsT {
   ordering?: SubjectAcademicConfigOrderingT;
 }
 
-export type SubjectAcademicConfigCreateParamsT = SubjectAcademicConfigFormValues;
+export type SubjectAcademicConfigCreateParamsT =
+  SubjectAcademicConfigFormValues;
 
 export type SubjectAcademicConfigUpdateDataT =
   Partial<SubjectAcademicConfigFormValues>;
@@ -46,13 +47,18 @@ export interface SubjectAcademicConfigGetParamsT {
   id: number;
 }
 
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 import type { PaginatedResult } from "@shared/types/api.response.types";
 
 export type SubjectAcademicConfigDeleteParamsT = SoftDeleteParamsT;
 
 export interface SubjectAcademicConfigServiceT {
-  list(params?: SubjectAcademicConfigListParamsT): Promise<PaginatedResult<SubjectAcademicConfigT>>;
+  list(
+    params?: SubjectAcademicConfigListParamsT,
+  ): Promise<PaginatedResult<SubjectAcademicConfigT>>;
   get(params: SubjectAcademicConfigGetParamsT): Promise<SubjectAcademicConfigT>;
   create(
     params: SubjectAcademicConfigCreateParamsT,

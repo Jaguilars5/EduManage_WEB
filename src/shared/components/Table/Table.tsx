@@ -68,9 +68,9 @@ export const CustomTable = <T,>({
     });
 
   const resolveClass = (
-    base: string | ((row: T, arg?: any) => string) | undefined,
+    base: string | ((row: T, arg?: TableColumnProps<T>) => string) | undefined,
     row: T,
-    arg?: any,
+    arg?: TableColumnProps<T>,
   ): string => (typeof base === "function" ? base(row, arg) : base || "");
 
   return (
@@ -100,7 +100,10 @@ export const CustomTable = <T,>({
           ) : data.length === 0 && errorMessage ? (
             <tr>
               <td
-                className={className?.error || "px-6 py-12 text-center text-sm text-danger bg-danger-bg"}
+                className={
+                  className?.error ||
+                  "px-6 py-12 text-center text-sm text-danger bg-danger-bg"
+                }
                 colSpan={
                   visibleColumns.length +
                   (getHiddenColumns().length > 0 ? 1 : 0) +
@@ -125,7 +128,7 @@ export const CustomTable = <T,>({
             </tr>
           ) : (
             data.map((row, idx) => {
-              const id = (row as any).id ?? idx;
+              const id = (row as unknown as { id?: string | number }).id ?? idx;
               const hiddenCols = getHiddenColumns();
 
               return (
@@ -134,11 +137,13 @@ export const CustomTable = <T,>({
                     {visibleColumns.map((col) => (
                       <td
                         key={col.key}
-                        className={resolveClass(col.className?.td, row, col)}
+                        className={resolveClass(col.className?.td as string | ((row: T, arg?: TableColumnProps<T>) => string) | undefined, row, col)}
                       >
                         {col.render
                           ? col.render(row, idx)
-                          : (row as any)[col.key]}
+                          : (row as unknown as Record<string, unknown>)[
+                              col.key
+                            ] as React.ReactNode}
                       </td>
                     ))}
                     {hiddenCols.length > 0 && (
@@ -170,7 +175,9 @@ export const CustomTable = <T,>({
                               <span>
                                 {col.render
                                   ? col.render(row, idx)
-                                  : (row as any)[col.key]}
+                                  : (row as unknown as Record<string, unknown>)[
+                                      col.key
+                                    ] as React.ReactNode}
                               </span>
                             </div>
                           ))}

@@ -1,13 +1,5 @@
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  GraduationCap,
-  Loader2,
-  School,
-  Search,
-  UserPlus,
-  Users,
+    ArrowLeft, ArrowRight, Check, GraduationCap, Loader2, School, Search, UserPlus, Users
 } from "lucide-react";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -149,12 +141,10 @@ export default function EnrollmentWizardPage() {
   if (success) {
     return (
       <div className="mx-auto mt-10 max-w-lg space-y-6 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-success-bg text-success">
           <Check className="size-8" />
         </span>
-        <h1 className="text-2xl font-extrabold text-text">
-          Matrícula Creada
-        </h1>
+        <h1 className="text-2xl font-extrabold text-text">Matrícula Creada</h1>
         <p className="text-sm text-text-secondary">
           La matrícula se ha creado exitosamente.
         </p>
@@ -173,9 +163,7 @@ export default function EnrollmentWizardPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-text">
-            Nueva Matrícula
-          </h1>
+          <h1 className="text-2xl font-extrabold text-text">Nueva Matrícula</h1>
           <p className="mt-1 text-sm text-text-secondary">
             Asistente paso a paso para matricular un estudiante
           </p>
@@ -186,7 +174,7 @@ export default function EnrollmentWizardPage() {
         {[1, 2, 3].map((s) => (
           <div key={s} className="flex items-center gap-2">
             <span
-              className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${step === s ? "bg-primary text-primary-fg" : step > s ? "bg-emerald-100 text-emerald-700" : "bg-muted text-text-muted"}`}
+              className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${step === s ? "bg-primary text-primary-fg" : step > s ? "bg-success-bg text-success" : "bg-muted text-text-muted"}`}
             >
               {step > s ? <Check className="size-4" /> : s}
             </span>
@@ -201,16 +189,14 @@ export default function EnrollmentWizardPage() {
       </div>
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
           {error}
         </div>
       )}
 
       {step === 1 && (
         <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-text">
-            Buscar Estudiante
-          </h2>
+          <h2 className="text-lg font-semibold text-text">Buscar Estudiante</h2>
           <p className="mt-1 text-sm text-text-secondary">
             Busque por nombre, apellido o código del estudiante
           </p>
@@ -223,7 +209,7 @@ export default function EnrollmentWizardPage() {
                 dispatch1({ type: "SEARCH", term: e.target.value })
               }
               placeholder="Buscar estudiante..."
-              className="block w-full rounded-lg border border-border bg-surface py-2.5 pl-10 pr-4 text-sm text-text placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="block w-full rounded-lg border border-border bg-surface py-2.5 pl-10 pr-4 text-sm text-text placeholder-text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
           {step1.loading && (
@@ -270,19 +256,17 @@ export default function EnrollmentWizardPage() {
               </div>
             )}
           {step1.selected && (
-            <div className="mt-6 flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+            <div className="mt-6 flex items-center justify-between rounded-lg border border-success/30 bg-success-bg p-4">
               <div>
-                <p className="text-sm font-semibold text-emerald-900">
+                <p className="text-sm font-semibold text-success">
                   {step1.selected.full_name}
                 </p>
-                <p className="text-xs text-emerald-600">
-                  Estudiante seleccionado
-                </p>
+                <p className="text-xs text-success">Estudiante seleccionado</p>
               </div>
               <button
                 type="button"
                 onClick={() => dispatch1({ type: "CLEAR" })}
-                className="text-xs text-red-500 hover:underline"
+                className="text-xs text-danger hover:underline"
               >
                 Cambiar
               </button>

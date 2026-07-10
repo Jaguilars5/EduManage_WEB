@@ -34,9 +34,11 @@ export const useEvaluationBlockController = () => {
         );
         dispatch(loadSuccess({ items: result.items, count: result.count }));
       } catch (err) {
-        dispatch(loadError(
-          err instanceof Error ? err.message : "Error al cargar bloques",
-        ));
+        dispatch(
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar bloques",
+          ),
+        );
       }
     },
     [dispatch],
@@ -73,7 +75,9 @@ export const useEvaluationBlockController = () => {
   );
 
   const deleteItem = useCallback(
-    async (params: EvaluationBlockDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: EvaluationBlockDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await evaluationBlockService.softDelete(params);
         if (response.is_active === false) {
@@ -101,4 +105,6 @@ export const useEvaluationBlockController = () => {
   };
 };
 
-export type EvaluationBlockControllerT = ReturnType<typeof useEvaluationBlockController>;
+export type EvaluationBlockControllerT = ReturnType<
+  typeof useEvaluationBlockController
+>;

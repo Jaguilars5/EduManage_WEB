@@ -65,7 +65,10 @@ export const ColorTokens = memo(function ColorTokens() {
     <section className="mb-10">
       <h2 className="text-xl font-bold text-text mb-1">Colores</h2>
       <p className="text-sm text-text-secondary mb-6">
-        Tokens de color definidos en <code className="text-xs bg-muted px-1 py-0.5 rounded font-mono">globals.css</code>
+        Tokens de color definidos en{" "}
+        <code className="text-xs bg-muted px-1 py-0.5 rounded font-mono">
+          globals.css
+        </code>
       </p>
       <div className="space-y-6">
         {COLOR_GROUPS.map((group) => (
@@ -75,7 +78,11 @@ export const ColorTokens = memo(function ColorTokens() {
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {group.tokens.map((token) => (
-                <ColorSwatch key={token.name} name={token.name} value={token.value} />
+                <ColorSwatch
+                  key={token.name}
+                  name={token.name}
+                  value={token.value}
+                />
               ))}
             </div>
           </div>

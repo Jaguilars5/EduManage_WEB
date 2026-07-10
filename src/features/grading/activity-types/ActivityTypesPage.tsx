@@ -26,8 +26,15 @@ export default function ActivityTypesPage() {
     ACTIVITY_TYPES_PERMISSIONS.DELETE,
   );
 
-  const { items, totalCount, isLoading, loadItems, createItem, updateItem, deleteItem } =
-    useActivityTypesController();
+  const {
+    items,
+    totalCount,
+    isLoading,
+    loadItems,
+    createItem,
+    updateItem,
+    deleteItem,
+  } = useActivityTypesController();
 
   const {
     isOpen,

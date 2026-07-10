@@ -43,14 +43,25 @@ export const useClassScheduleForm = ({
   const handleSubmit = useCallback(
     async (values: ClassScheduleFormValues) => {
       setSubmitErrors({ general: [], validation: {} });
-      const { teacher_subject_section, day_of_week, start_time, end_time, is_active } =
-        values;
+      const {
+        teacher_subject_section,
+        day_of_week,
+        start_time,
+        end_time,
+        is_active,
+      } = values;
 
       if (editing) {
         const response = await unwrapMutation(
           {
             id: editing.id,
-            data: { teacher_subject_section, day_of_week, start_time, end_time, is_active },
+            data: {
+              teacher_subject_section,
+              day_of_week,
+              start_time,
+              end_time,
+              is_active,
+            },
           },
           update,
         );
@@ -63,7 +74,13 @@ export const useClassScheduleForm = ({
       }
 
       const response = await unwrapMutation(
-        { teacher_subject_section, day_of_week, start_time, end_time, is_active: true },
+        {
+          teacher_subject_section,
+          day_of_week,
+          start_time,
+          end_time,
+          is_active: true,
+        },
         create,
       );
       if (response.ok) {

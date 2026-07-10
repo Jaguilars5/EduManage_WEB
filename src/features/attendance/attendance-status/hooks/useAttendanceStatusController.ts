@@ -5,17 +5,8 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { attendanceStatusService } from "../attendance-status.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectError,
-  selectItems,
-  selectStatus,
-  selectTotalCount,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectError, selectItems, selectStatus, selectTotalCount
 } from "../attendance-status.slice";
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";

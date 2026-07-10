@@ -53,7 +53,7 @@ export const AcademicLevelViewModal: React.FC<AcademicLevelViewModalProps> = ({
         .then((data) => dispatch({ type: "success", data }))
         .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
-  }, [isOpen, academicLevelId, dispatch, academicLevelService]);
+  }, [isOpen, academicLevelId, dispatch]);
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">

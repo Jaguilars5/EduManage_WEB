@@ -23,10 +23,7 @@ export interface ConductIncidentT {
 }
 
 export type ConductIncidentOrderingT =
-  | "incident_date"
-  | "-incident_date"
-  | "id"
-  | "-id";
+  "incident_date" | "-incident_date" | "id" | "-id";
 
 export interface ConductIncidentListParamsT {
   page?: number;

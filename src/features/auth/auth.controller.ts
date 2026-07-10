@@ -7,13 +7,8 @@ import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { tokenManager } from "./auth-token.manager";
 import { authService } from "./auth.service";
 import {
-  loginError,
-  loginPending,
-  loginSuccess,
-  refreshError,
-  refreshSuccess,
-  selectAuthError,
-  selectAuthStatus,
+    loginError, loginPending, loginSuccess, refreshError, refreshSuccess, selectAuthError,
+    selectAuthStatus
 } from "./auth.slice";
 import { loginSchema } from "./auth.utils";
 

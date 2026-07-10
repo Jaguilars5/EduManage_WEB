@@ -21,7 +21,9 @@ import type {
 } from "./class-schedule.types";
 
 class ClassScheduleService implements ClassScheduleServiceT {
-  async list(params?: ClassScheduleListParamsT): Promise<PaginatedResult<ClassScheduleT>> {
+  async list(
+    params?: ClassScheduleListParamsT,
+  ): Promise<PaginatedResult<ClassScheduleT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -33,13 +35,18 @@ class ClassScheduleService implements ClassScheduleServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )
             .join("&")}`
         : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<ClassScheduleT>>>(
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<ClassScheduleT>>
+      >(
         `${CLASS_SCHEDULE_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}${filtersQuery}`,
       );
       return { items: data.data.results, count: data.data.count };

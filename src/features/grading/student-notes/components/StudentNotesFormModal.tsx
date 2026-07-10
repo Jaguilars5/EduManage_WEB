@@ -1,4 +1,4 @@
-﻿import { useFormik } from "formik";
+import { useFormik } from "formik";
 import { X } from "lucide-react";
 
 import { inputClassname, selectClassname } from "@app/styles/styles";
@@ -247,7 +247,7 @@ export const StudentNotesFormModal: React.FC<Props> = ({
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg hover:bg-primary-hover"
             >
               {formik.isSubmitting && (
-                <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span className="size-4 animate-spin rounded-full border-2 border-primary-fg border-t-transparent" />
               )}
               {isEdit ? "Actualizar" : "Crear"}
             </button>

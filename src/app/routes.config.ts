@@ -9,12 +9,12 @@ import { SCORING_CONFIG_PERMISSIONS } from "@features/analytics/scoring-config";
 import { attendanceRoutes } from "@features/attendance/attendance.routes.config";
 import { UserRoleEnum } from "@features/auth/auth.constants";
 import { behaviorRoutes } from "@features/behavior/behavior.routes.config";
+import { designSystemRoutes } from "@features/design-system";
 import { gradingRoutes } from "@features/grading/grading.routes.config";
 import { iamRoutes } from "@features/iam/iam.routes.config";
 import { institutionsRoutes } from "@features/institutions/institutions.routes.config";
 import { representativeRoutes } from "@features/representative/representative.routes.config";
 import { studentsRoutes } from "@features/students/students.routes.config";
-import { designSystemRoutes } from "@features/design-system";
 
 import { PROFILE_ROUTE, PROTECTED_ROUTES } from "./routes";
 
@@ -123,7 +123,9 @@ export const protectedRoutes: RoutesConfigItem[] = [
       {
         key: "risk-scores",
         path: PROTECTED_ROUTES.ANALYTICS_RISK_SCORES,
-        element: lazy(() => import("@features/analytics/risk-scores/RiskScoreListPage")),
+        element: lazy(
+          () => import("@features/analytics/risk-scores/RiskScoreListPage"),
+        ),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
         roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
         title: "Riesgo Académico",
@@ -134,7 +136,9 @@ export const protectedRoutes: RoutesConfigItem[] = [
       {
         key: "risk-scores-detail",
         path: PROTECTED_ROUTES.ANALYTICS_RISK_SCORE_DETAIL,
-        element: lazy(() => import("@features/analytics/risk-scores/RiskScoreDetailPage")),
+        element: lazy(
+          () => import("@features/analytics/risk-scores/RiskScoreDetailPage"),
+        ),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
         roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
         title: "Detalle de Riesgo",
@@ -160,9 +164,16 @@ export const protectedRoutes: RoutesConfigItem[] = [
       {
         key: "model-evaluator",
         path: PROTECTED_ROUTES.ANALYTICS_MODEL_EVALUATOR,
-        element: lazy(() => import("@features/analytics/model-evaluator/ModelEvaluatorPage")),
+        element: lazy(
+          () =>
+            import("@features/analytics/model-evaluator/ModelEvaluatorPage"),
+        ),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
-        roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.RECTOR, UserRoleEnum.TEACHER],
+        roles: [
+          UserRoleEnum.DIRECTOR,
+          UserRoleEnum.RECTOR,
+          UserRoleEnum.TEACHER,
+        ],
         title: "Simulador de Riesgo",
         isVisibleInNavbar: true,
         icon: Beaker,
@@ -171,9 +182,17 @@ export const protectedRoutes: RoutesConfigItem[] = [
       {
         key: "academic-risk",
         path: PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK,
-        element: lazy(() => import("@features/analytics/pages/AcademicRiskPage")),
+        element: lazy(
+          () => import("@features/analytics/pages/AcademicRiskPage"),
+        ),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
-        roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER, UserRoleEnum.COUNSELOR, UserRoleEnum.STUDENT, UserRoleEnum.REPRESENTATIVE],
+        roles: [
+          UserRoleEnum.DIRECTOR,
+          UserRoleEnum.TEACHER,
+          UserRoleEnum.COUNSELOR,
+          UserRoleEnum.STUDENT,
+          UserRoleEnum.REPRESENTATIVE,
+        ],
         title: "Riesgo por Materia y Anual",
         isVisibleInNavbar: false,
         icon: null,

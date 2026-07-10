@@ -4,8 +4,13 @@ import { RepresentadoSelector } from "./components/RepresentadoSelector";
 import { useRepresentados } from "./useRepresentados";
 
 export default function RepresentativeGradesPage() {
-  const { representados, selectedStudentId, setSelectedStudentId, loading, error } =
-    useRepresentados();
+  const {
+    representados,
+    selectedStudentId,
+    setSelectedStudentId,
+    loading,
+    error,
+  } = useRepresentados();
 
   return (
     <div className="space-y-4">
@@ -20,7 +25,11 @@ export default function RepresentativeGradesPage() {
       />
 
       {selectedStudentId != null && (
-        <StudentGradesPage key={selectedStudentId} studentId={selectedStudentId} embedded />
+        <StudentGradesPage
+          key={selectedStudentId}
+          studentId={selectedStudentId}
+          embedded
+        />
       )}
     </div>
   );

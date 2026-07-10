@@ -9,9 +9,8 @@ export const useClickOutside = ({
   ref,
   onClickOutside,
 }: UseClickOutsideProps): void => {
-  if (!ref) return;
-
   useEffect(() => {
+    if (!ref) return;
     const handleClickOutside = (event: MouseEvent): void => {
       if (ref.current && !ref.current.contains(event.target as Node)) {
         onClickOutside();

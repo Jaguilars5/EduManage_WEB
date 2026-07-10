@@ -39,9 +39,15 @@ export default function AcademicGradePage() {
   });
   const { academicSubLevelOptions } = useAcademicSubLevelOptions();
   const permissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(permissions, ACADEMIC_GRADE_PERMISSIONS.CREATE);
+  const canCreate = hasPermission(
+    permissions,
+    ACADEMIC_GRADE_PERMISSIONS.CREATE,
+  );
   const canEdit = hasPermission(permissions, ACADEMIC_GRADE_PERMISSIONS.UPDATE);
-  const canDelete = hasPermission(permissions, ACADEMIC_GRADE_PERMISSIONS.DELETE);
+  const canDelete = hasPermission(
+    permissions,
+    ACADEMIC_GRADE_PERMISSIONS.DELETE,
+  );
   const [viewing, setViewing] = useState<AcademicGradeT | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
   const [deleting, setDeleting] = useState<AcademicGradeT | null>(null);

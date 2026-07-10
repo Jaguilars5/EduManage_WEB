@@ -4,8 +4,13 @@ import { RepresentadoSelector } from "./components/RepresentadoSelector";
 import { useRepresentados } from "./useRepresentados";
 
 export default function RepresentativeAttendancePage() {
-  const { representados, selectedStudentId, setSelectedStudentId, loading, error } =
-    useRepresentados();
+  const {
+    representados,
+    selectedStudentId,
+    setSelectedStudentId,
+    loading,
+    error,
+  } = useRepresentados();
 
   return (
     <div className="space-y-4">

@@ -37,9 +37,15 @@ export default function AcademicLevelsPage() {
     update: updateAcademicLevel,
   });
   const permissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(permissions, ACADEMIC_LEVEL_PERMISSIONS.CREATE);
+  const canCreate = hasPermission(
+    permissions,
+    ACADEMIC_LEVEL_PERMISSIONS.CREATE,
+  );
   const canEdit = hasPermission(permissions, ACADEMIC_LEVEL_PERMISSIONS.UPDATE);
-  const canDelete = hasPermission(permissions, ACADEMIC_LEVEL_PERMISSIONS.DELETE);
+  const canDelete = hasPermission(
+    permissions,
+    ACADEMIC_LEVEL_PERMISSIONS.DELETE,
+  );
   const [viewing, setViewing] = useState<AcademicLevelT | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
   const [deleting, setDeleting] = useState<AcademicLevelT | null>(null);

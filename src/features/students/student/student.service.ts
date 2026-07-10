@@ -1,13 +1,13 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
+import { STUDENT_ENDPOINTS } from "./student.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
   ResponseApi,
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-
-import { STUDENT_ENDPOINTS } from "./student.constants";
 
 import type {
   AssignRepresentativeParamsT,
@@ -35,8 +35,10 @@ class StudentService implements StudentServiceT {
       if (p?.is_active !== undefined) qs.set("is_active", String(p.is_active));
       if (p?.city) qs.set("city", String(p.city));
       if (p?.parish) qs.set("parish", String(p.parish));
-      if (p?.has_special_needs !== undefined) qs.set("has_special_needs", String(p.has_special_needs));
-      if (p?.current_academic_year !== undefined) qs.set("current_academic_year", String(p.current_academic_year));
+      if (p?.has_special_needs !== undefined)
+        qs.set("has_special_needs", String(p.has_special_needs));
+      if (p?.current_academic_year !== undefined)
+        qs.set("current_academic_year", String(p.current_academic_year));
       const { data } = await apiClient.get<
         ResponseApi<PaginatedData<StudentT>>
       >(`${STUDENT_ENDPOINTS.LIST}?${qs.toString()}`);

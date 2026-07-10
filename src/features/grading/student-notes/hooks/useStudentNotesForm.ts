@@ -14,10 +14,7 @@ interface UseFormArgs {
   update: StudentNotesControllerT["updateStudentNote"];
 }
 
-export const useStudentNotesForm = ({
-  create,
-  update,
-}: UseFormArgs) => {
+export const useStudentNotesForm = ({ create, update }: UseFormArgs) => {
   const [isOpen, setIsOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<StudentNoteT | null>(null);
   const [submitErrors, setSubmitErrors] = useState<SubmitErrorState>({
@@ -48,11 +45,18 @@ export const useStudentNotesForm = ({
           {
             id: editingItem.id,
             data: {
-              enrollment: values.enrollment === "" ? undefined : values.enrollment,
-              evaluative_activity: values.evaluative_activity === "" ? undefined : values.evaluative_activity,
+              enrollment:
+                values.enrollment === "" ? undefined : values.enrollment,
+              evaluative_activity:
+                values.evaluative_activity === ""
+                  ? undefined
+                  : values.evaluative_activity,
               grading_mode: values.grading_mode,
               numeric_score: values.numeric_score,
-              qualitative_scale: values.qualitative_scale === "" ? null : values.qualitative_scale,
+              qualitative_scale:
+                values.qualitative_scale === ""
+                  ? null
+                  : values.qualitative_scale,
               teacher_observation: values.teacher_observation,
             },
           },
@@ -78,7 +82,8 @@ export const useStudentNotesForm = ({
             evaluative_activity: evaluative_activity as number,
             grading_mode,
             numeric_score,
-            qualitative_scale: qualitative_scale === "" ? null : qualitative_scale,
+            qualitative_scale:
+              qualitative_scale === "" ? null : qualitative_scale,
             teacher_observation,
           },
           create,

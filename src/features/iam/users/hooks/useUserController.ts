@@ -33,7 +33,11 @@ export const useUserController = () => {
         );
         dispatch(loadSuccess(items));
       } catch (err) {
-        dispatch(loadError(err instanceof Error ? err.message : "Error al cargar usuarios"));
+        dispatch(
+          loadError(
+            err instanceof Error ? err.message : "Error al cargar usuarios",
+          ),
+        );
       }
     },
     [dispatch],
@@ -91,7 +95,11 @@ export const useUserController = () => {
       try {
         await userService.changePassword(id, newPassword);
       } catch (err) {
-        dispatch(mutationError(err instanceof Error ? err.message : "Error al cambiar contraseña"));
+        dispatch(
+          mutationError(
+            err instanceof Error ? err.message : "Error al cambiar contraseña",
+          ),
+        );
         throw err;
       }
     },

@@ -36,7 +36,9 @@ export const useActivityTypesController = () => {
       } catch (err) {
         dispatch(
           loadError(
-            err instanceof Error ? err.message : "Error al cargar tipos de actividad",
+            err instanceof Error
+              ? err.message
+              : "Error al cargar tipos de actividad",
           ),
         );
       }
@@ -103,4 +105,6 @@ export const useActivityTypesController = () => {
   };
 };
 
-export type ActivityTypesControllerT = ReturnType<typeof useActivityTypesController>;
+export type ActivityTypesControllerT = ReturnType<
+  typeof useActivityTypesController
+>;

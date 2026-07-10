@@ -39,7 +39,16 @@ export interface StudentNoteListParamsT {
 
 export type StudentNoteCreateDataT = Omit<
   StudentNoteT,
-  "id" | "manually_overridden" | "sync_status" | "enrollment_name" | "evaluative_activity_title" | "qualitative_scale_name" | "created_by" | "modified_by" | "created_at" | "updated_at"
+  | "id"
+  | "manually_overridden"
+  | "sync_status"
+  | "enrollment_name"
+  | "evaluative_activity_title"
+  | "qualitative_scale_name"
+  | "created_by"
+  | "modified_by"
+  | "created_at"
+  | "updated_at"
 >;
 
 export type StudentNoteCreateParamsT = StudentNoteCreateDataT;

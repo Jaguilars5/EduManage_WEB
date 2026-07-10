@@ -5,7 +5,8 @@ export const EVALUATION_BLOCKS_ENDPOINTS = {
   CREATE: EVALUATION_BLOCKS_BASE_URL,
   GET: (id: number) => `${EVALUATION_BLOCKS_BASE_URL}${id}/`,
   UPDATE: (id: number) => `${EVALUATION_BLOCKS_BASE_URL}${id}/`,
-  SOFT_DELETE: (id: number) => `${EVALUATION_BLOCKS_BASE_URL}${id}/soft-delete/`,
+  SOFT_DELETE: (id: number) =>
+    `${EVALUATION_BLOCKS_BASE_URL}${id}/soft-delete/`,
 } as const;
 
 export const EVALUATION_BLOCKS_PERMISSIONS = {

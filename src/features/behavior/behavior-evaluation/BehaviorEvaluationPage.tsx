@@ -8,8 +8,7 @@ import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
 import {
-  useAcademicPeriodOptions,
-  useEnrollmentOptions,
+    useAcademicPeriodOptions, useEnrollmentOptions
 } from "../conduct-incident/hooks/useConductIncidentOptions";
 import { BEHAVIOR_EVALUATION_PERMISSIONS } from "./behavior-evaluation.constants";
 import { BehaviorEvaluationFormModal } from "./components/BehaviorEvaluationFormModal";

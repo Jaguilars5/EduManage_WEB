@@ -35,7 +35,11 @@ export const useRiskScoreController = () => {
         const data = await analyticsService.listRiskScores(params);
         dispatch(riskScoresLoaded(data));
       } catch (err) {
-        dispatch(riskScoresLoadError(err instanceof Error ? err.message : "Error al cargar puntajes"));
+        dispatch(
+          riskScoresLoadError(
+            err instanceof Error ? err.message : "Error al cargar puntajes",
+          ),
+        );
       }
     },
     [dispatch],
@@ -48,7 +52,11 @@ export const useRiskScoreController = () => {
         const data = await analyticsService.getRiskScore(id);
         dispatch(riskScoreDetailLoaded(data));
       } catch (err) {
-        dispatch(riskScoresLoadError(err instanceof Error ? err.message : "Error al cargar detalle"));
+        dispatch(
+          riskScoresLoadError(
+            err instanceof Error ? err.message : "Error al cargar detalle",
+          ),
+        );
       }
     },
     [dispatch],
@@ -58,9 +66,15 @@ export const useRiskScoreController = () => {
     async (params: FeatureSnapshotListParamsT) => {
       try {
         const snapshots = await analyticsService.listFeatureSnapshots(params);
-        dispatch(riskScoreSnapshotLoaded(snapshots.length > 0 ? snapshots[0] : null));
+        dispatch(
+          riskScoreSnapshotLoaded(snapshots.length > 0 ? snapshots[0] : null),
+        );
       } catch (err) {
-        dispatch(riskScoresLoadError(err instanceof Error ? err.message : "Error al cargar snapshot"));
+        dispatch(
+          riskScoresLoadError(
+            err instanceof Error ? err.message : "Error al cargar snapshot",
+          ),
+        );
       }
     },
     [dispatch],
@@ -77,7 +91,11 @@ export const useRiskScoreController = () => {
           dispatch(calculationFinished({ taskId: result.task_id }));
         }
       } catch (err) {
-        dispatch(calculationFailed(err instanceof Error ? err.message : "Error al recalcular"));
+        dispatch(
+          calculationFailed(
+            err instanceof Error ? err.message : "Error al recalcular",
+          ),
+        );
       }
     },
     [dispatch],

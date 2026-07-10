@@ -55,5 +55,7 @@ export interface AcademicSubLevelServiceT {
   get(params: AcademicSubLevelGetParamsT): Promise<AcademicSubLevelT>;
   create(params: AcademicSubLevelCreateParamsT): Promise<AcademicSubLevelT>;
   update(params: AcademicSubLevelUpdateParamsT): Promise<AcademicSubLevelT>;
-  softDelete(params: AcademicSubLevelDeleteParamsT): Promise<SoftDeleteResponseT>;
+  softDelete(
+    params: AcademicSubLevelDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }

@@ -1,4 +1,5 @@
 import { useFormik } from "formik";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { inputClassname, selectClassname } from "@app/styles/styles";
@@ -50,7 +51,9 @@ export const TeachersFormModal = ({
   onUpdate,
 }: Props) => {
   const [roleOptions, setRoleOptions] = useState<SelectOptionT[]>([]);
-  const [documentTypeOptions, setDocumentTypeOptions] = useState<SelectOptionT[]>([]);
+  const [documentTypeOptions, setDocumentTypeOptions] = useState<
+    SelectOptionT[]
+  >([]);
 
   useEffect(() => {
     apiClient
@@ -119,13 +122,13 @@ export const TeachersFormModal = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative max-h-[90vh] w-full max-w-lg animate-slide-up overflow-y-auto rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative max-h-[90vh] w-full max-w-lg animate-slide-up overflow-y-auto rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nuevo"} Docente
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               {isEdit
                 ? "Actualice los datos del docente"
                 : "Complete los datos del nuevo docente"}
@@ -134,35 +137,46 @@ export const TeachersFormModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
-            <svg className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="size-5" />
           </button>
         </div>
 
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <div className="mx-5 mt-3 rounded-lg border border-red-300 bg-red-50 p-4 shadow-sm">
+          <div className="mx-5 mt-3 rounded-lg border border-danger/30 bg-danger-bg p-4 shadow-sm">
             <div className="flex items-start gap-2">
-              <svg className="mt-0.5 size-5 flex-shrink-0 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-              </svg>
+              <span className="mt-0.5 size-5 shrink-0 text-danger">
+                <svg fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fillRule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </span>
               <div className="flex-1">
-                <p className="mb-2 text-sm font-semibold text-red-800">Error al guardar</p>
+                <p className="mb-2 text-sm font-semibold text-danger">
+                  Error al guardar
+                </p>
                 {submitErrors.general.length > 0 && (
                   <ul>
                     {submitErrors.general.map((e, i) => (
-                      <li key={i} className="text-sm text-red-700">• {e}</li>
+                      <li key={i} className="text-sm text-danger">
+                        • {e}
+                      </li>
                     ))}
                   </ul>
                 )}
                 {Object.keys(submitErrors.validation).length > 0 && (
                   <ul>
                     {Object.entries(submitErrors.validation).map(([f, m]) => (
-                      <li key={f} className="text-sm text-red-700">
-                        <span className="font-semibold">{getFieldLabel(f)}:</span> {m}
+                      <li key={f} className="text-sm text-danger">
+                        <span className="font-semibold">
+                          {getFieldLabel(f)}:
+                        </span>{" "}
+                        {m}
                       </li>
                     ))}
                   </ul>
@@ -179,20 +193,41 @@ export const TeachersFormModal = ({
                 <CustomInput
                   label="N° Documento"
                   name="document_number"
-                  value={(formik.values as TeacherCreateFormValues).document_number}
+                  value={
+                    (formik.values as TeacherCreateFormValues).document_number
+                  }
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   type="text"
-                  error={(formik.touched as unknown as TeacherCreateFormValues).document_number ? (formik.errors as unknown as TeacherCreateFormValues).document_number : undefined}
+                  error={
+                    (formik.touched as unknown as TeacherCreateFormValues)
+                      .document_number
+                      ? (formik.errors as unknown as TeacherCreateFormValues)
+                          .document_number
+                      : undefined
+                  }
                   className={inputClassname}
                 />
                 <CustomSelect
                   label="Tipo de Documento"
                   name="document_type"
                   placeholder="Seleccionar"
-                  value={(formik.values as TeacherCreateFormValues).document_type != null ? String((formik.values as TeacherCreateFormValues).document_type) : ""}
+                  value={
+                    (formik.values as TeacherCreateFormValues).document_type !=
+                    null
+                      ? String(
+                          (formik.values as TeacherCreateFormValues)
+                            .document_type,
+                        )
+                      : ""
+                  }
                   options={documentTypeOptions}
-                  onChange={(o) => formik.setFieldValue("document_type", o.value ? Number(o.value) : null)}
+                  onChange={(o) =>
+                    formik.setFieldValue(
+                      "document_type",
+                      o.value ? Number(o.value) : null,
+                    )
+                  }
                   className={selectClassname}
                 />
               </div>
@@ -204,7 +239,12 @@ export const TeachersFormModal = ({
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   type="text"
-                  error={(formik.touched as unknown as TeacherCreateFormValues).names ? (formik.errors as unknown as TeacherCreateFormValues).names : undefined}
+                  error={
+                    (formik.touched as unknown as TeacherCreateFormValues).names
+                      ? (formik.errors as unknown as TeacherCreateFormValues)
+                          .names
+                      : undefined
+                  }
                   className={inputClassname}
                 />
                 <CustomInput
@@ -214,7 +254,13 @@ export const TeachersFormModal = ({
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   type="text"
-                  error={(formik.touched as unknown as TeacherCreateFormValues).last_names ? (formik.errors as unknown as TeacherCreateFormValues).last_names : undefined}
+                  error={
+                    (formik.touched as unknown as TeacherCreateFormValues)
+                      .last_names
+                      ? (formik.errors as unknown as TeacherCreateFormValues)
+                          .last_names
+                      : undefined
+                  }
                   className={inputClassname}
                 />
               </div>
@@ -245,7 +291,13 @@ export const TeachersFormModal = ({
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 type="password"
-                error={(formik.touched as unknown as TeacherCreateFormValues).password ? (formik.errors as unknown as TeacherCreateFormValues).password : undefined}
+                error={
+                  (formik.touched as unknown as TeacherCreateFormValues)
+                    .password
+                    ? (formik.errors as unknown as TeacherCreateFormValues)
+                        .password
+                    : undefined
+                }
                 className={inputClassname}
               />
             </>
@@ -266,24 +318,30 @@ export const TeachersFormModal = ({
             placeholder="Seleccionar rol"
             value={formik.values.role_id ? String(formik.values.role_id) : ""}
             options={roleOptions}
-            onChange={(o) => formik.setFieldValue("role_id", o.value ? Number(o.value) : 0)}
+            onChange={(o) =>
+              formik.setFieldValue("role_id", o.value ? Number(o.value) : 0)
+            }
             className={selectClassname}
             error={formik.touched.role_id ? formik.errors.role_id : undefined}
           />
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-60"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-60"
             >
-              {formik.isSubmitting ? "Guardando..." : isEdit ? "Actualizar" : "Crear"}
+              {formik.isSubmitting
+                ? "Guardando..."
+                : isEdit
+                  ? "Actualizar"
+                  : "Crear"}
             </button>
           </div>
         </form>

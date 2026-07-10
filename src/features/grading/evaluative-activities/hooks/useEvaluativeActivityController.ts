@@ -44,7 +44,9 @@ export const useEvaluativeActivityController = () => {
   );
 
   const createItem = useCallback(
-    async (params: EvaluativeActivityCreateParamsT): Promise<EvaluativeActivityT> => {
+    async (
+      params: EvaluativeActivityCreateParamsT,
+    ): Promise<EvaluativeActivityT> => {
       try {
         const created = await evaluativeActivityService.create(params);
         dispatch(entityCreated(created));
@@ -59,7 +61,9 @@ export const useEvaluativeActivityController = () => {
   );
 
   const updateItem = useCallback(
-    async (params: EvaluativeActivityUpdateParamsT): Promise<EvaluativeActivityT> => {
+    async (
+      params: EvaluativeActivityUpdateParamsT,
+    ): Promise<EvaluativeActivityT> => {
       try {
         const updated = await evaluativeActivityService.update(params);
         dispatch(entityUpdated(updated));
@@ -74,7 +78,9 @@ export const useEvaluativeActivityController = () => {
   );
 
   const deleteItem = useCallback(
-    async (params: EvaluativeActivityDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: EvaluativeActivityDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await evaluativeActivityService.softDelete(params);
         if (response.is_active === false) {

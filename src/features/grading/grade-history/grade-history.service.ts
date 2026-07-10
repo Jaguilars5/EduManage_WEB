@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { GRADE_HISTORY_ENDPOINTS } from "./grade-history.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type {
   GradeChangeHistoryGetParamsT,
   GradeChangeHistoryListParamsT,
@@ -11,7 +15,9 @@ import type {
 } from "./grade-history.types";
 
 class GradeHistoryService implements GradeHistoryServiceT {
-  async list(params?: GradeChangeHistoryListParamsT): Promise<PaginatedResult<GradeChangeHistoryT>> {
+  async list(
+    params?: GradeChangeHistoryListParamsT,
+  ): Promise<PaginatedResult<GradeChangeHistoryT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -32,7 +38,9 @@ class GradeHistoryService implements GradeHistoryServiceT {
     }
   }
 
-  async get(params: GradeChangeHistoryGetParamsT): Promise<GradeChangeHistoryT> {
+  async get(
+    params: GradeChangeHistoryGetParamsT,
+  ): Promise<GradeChangeHistoryT> {
     try {
       const { data } = await apiClient.get<ResponseApi<GradeChangeHistoryT>>(
         GRADE_HISTORY_ENDPOINTS.GET(params.id),

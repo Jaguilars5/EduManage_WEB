@@ -1,8 +1,13 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import { ENROLLMENT_ENDPOINTS } from "./enrollments.constants";
+
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   EnrollmentListBySectionParamsT,
   EnrollmentListParamsT,
@@ -85,7 +90,9 @@ class EnrollmentService implements EnrollmentServiceT {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }
-  async softDelete(params: EnrollmentDeleteParamsT): Promise<SoftDeleteResponseT> {
+  async softDelete(
+    params: EnrollmentDeleteParamsT,
+  ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
       const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(

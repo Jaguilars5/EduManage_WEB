@@ -3,7 +3,10 @@ import { useCallback, useState } from "react";
 import { unwrapMutation } from "@shared/utils/validationErrors";
 
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
-import type { EvaluationBlockT, EvaluationBlockFormValues } from "../evaluation-blocks.types";
+import type {
+  EvaluationBlockT,
+  EvaluationBlockFormValues,
+} from "../evaluation-blocks.types";
 import type { EvaluationBlockControllerT } from "./useEvaluationBlockController";
 
 export interface UseFormArgs {
@@ -41,15 +44,35 @@ export const useEvaluationBlockForm = ({ create, update }: UseFormArgs) => {
           { id: editing.id, data: values },
           update,
         );
-        if (response.ok) { closeModal(); return; }
+        if (response.ok) {
+          closeModal();
+          return;
+        }
         setSubmitErrors(response.errors);
       } else {
-        const { code, name, weight_percentage, academic_period, subject_offering, block_type } = values;
+        const {
+          code,
+          name,
+          weight_percentage,
+          academic_period,
+          subject_offering,
+          block_type,
+        } = values;
         const response = await unwrapMutation(
-          { code, name, weight_percentage, academic_period, subject_offering, block_type },
+          {
+            code,
+            name,
+            weight_percentage,
+            academic_period,
+            subject_offering,
+            block_type,
+          },
           create,
         );
-        if (response.ok) { closeModal(); return; }
+        if (response.ok) {
+          closeModal();
+          return;
+        }
         setSubmitErrors(response.errors);
       }
     },

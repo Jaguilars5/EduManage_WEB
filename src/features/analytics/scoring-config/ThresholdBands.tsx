@@ -49,7 +49,9 @@ function ThresholdRow({
   return (
     <div className={`rounded-lg border p-3 ${LEVEL_STYLES[level]}`}>
       <div className="mb-2 flex items-center gap-2">
-        <span className={`inline-block h-2.5 w-2.5 rounded-full ${LEVEL_DOT[level]}`} />
+        <span
+          className={`inline-block h-2.5 w-2.5 rounded-full ${LEVEL_DOT[level]}`}
+        />
         <span className="text-sm font-semibold text-text">{title}</span>
       </div>
       <p className="mb-2 text-xs text-text-secondary">{description}</p>
@@ -224,7 +226,9 @@ export function ConductThresholdBands({
       />
       <div className={`rounded-lg border p-3 ${LEVEL_STYLES.verde}`}>
         <div className="mb-2 flex items-center gap-2">
-          <span className={`inline-block h-2.5 w-2.5 rounded-full ${LEVEL_DOT.verde}`} />
+          <span
+            className={`inline-block h-2.5 w-2.5 rounded-full ${LEVEL_DOT.verde}`}
+          />
           <span className="text-sm font-semibold text-text">Verde</span>
         </div>
         <p className="mb-3 text-xs text-text-secondary">

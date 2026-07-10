@@ -50,9 +50,7 @@ export const TeacherSubjectSectionViewModal: React.FC<
       teacherSubjectSectionService
         .get({ id: entityId })
         .then((data) => dispatch({ type: "success", data }))
-        .catch((err: Error) =>
-          dispatch({ type: "error", error: err.message }),
-        );
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, entityId]);
 
@@ -170,5 +168,3 @@ export const TeacherSubjectSectionViewModal: React.FC<
     </div>
   );
 };
-
-

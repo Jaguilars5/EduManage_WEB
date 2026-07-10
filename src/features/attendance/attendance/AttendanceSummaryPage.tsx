@@ -4,8 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { filterSelectClassname } from "@app/styles/styles";
 import { classScheduleService } from "@features/academic/class-schedule";
 import {
-  buildValidDateOptions,
-  getTodayLocal,
+    buildValidDateOptions, getTodayLocal
 } from "@features/attendance/take-attendance/take-attendance.utils";
 import { CustomSelect } from "@shared/components/Form/CustomSelect";
 

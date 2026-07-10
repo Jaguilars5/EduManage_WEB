@@ -28,7 +28,9 @@ export const useScoringConfigController = () => {
     } catch (err) {
       dispatch(
         loadError(
-          err instanceof Error ? err.message : "Error al cargar la configuración",
+          err instanceof Error
+            ? err.message
+            : "Error al cargar la configuración",
         ),
       );
     }

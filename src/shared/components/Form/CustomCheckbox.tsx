@@ -1,14 +1,24 @@
-import type { InputHTMLAttributes } from 'react'
+import type { InputHTMLAttributes } from "react";
 
-type CustomCheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'name' | 'type'> & {
-  name: string
-  label: string
-  error?: string
-  containerClassName?: string
-}
+type CustomCheckboxProps = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "name" | "type"
+> & {
+  name: string;
+  label: string;
+  error?: string;
+  containerClassName?: string;
+};
 
-export function CustomCheckbox({ label, error, containerClassName = '', id, name, ...props }: CustomCheckboxProps) {
-  const checkboxId = id ?? name
+export function CustomCheckbox({
+  label,
+  error,
+  containerClassName = "",
+  id,
+  name,
+  ...props
+}: CustomCheckboxProps) {
+  const checkboxId = id ?? name;
 
   return (
     <div className={containerClassName}>
@@ -28,10 +38,13 @@ export function CustomCheckbox({ label, error, containerClassName = '', id, name
         <span>{label}</span>
       </label>
       {error && (
-        <p className="mt-1 text-xs font-semibold text-danger" id={`${checkboxId}-error`}>
+        <p
+          className="mt-1 text-xs font-semibold text-danger"
+          id={`${checkboxId}-error`}
+        >
           {error}
         </p>
       )}
     </div>
-  )
+  );
 }

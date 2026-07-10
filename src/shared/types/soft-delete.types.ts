@@ -21,22 +21,28 @@ export interface SoftDeleteResultT {
 
 /** Union type for soft-delete responses */
 export type SoftDeleteResponseT =
-  | SoftDeleteConfirmationRequiredT
-  | SoftDeleteResultT;
+  SoftDeleteConfirmationRequiredT | SoftDeleteResultT;
 
 /** Type guard to check if confirmation is required */
 export function requiresConfirmation(
   response: SoftDeleteResponseT,
 ): response is SoftDeleteConfirmationRequiredT {
-  return "requires_confirmation" in response && response.requires_confirmation === true;
+  return (
+    "requires_confirmation" in response &&
+    response.requires_confirmation === true
+  );
 }
 
 /** Type guard to check if deletion was successful */
 export function isSoftDeleteSuccessful(
   response: SoftDeleteResponseT,
 ): response is SoftDeleteResultT {
-  return "deactivated_records" in response ||
-    ("is_active" in response && response.is_active === false && !("requires_confirmation" in response));
+  return (
+    "deactivated_records" in response ||
+    ("is_active" in response &&
+      response.is_active === false &&
+      !("requires_confirmation" in response))
+  );
 }
 
 /** Parameters for soft-delete service calls */

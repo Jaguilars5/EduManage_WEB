@@ -41,7 +41,9 @@ export const useGradeHistoryController = () => {
   );
 
   const getItem = useCallback(
-    async (params: GradeChangeHistoryGetParamsT): Promise<GradeChangeHistoryT> => {
+    async (
+      params: GradeChangeHistoryGetParamsT,
+    ): Promise<GradeChangeHistoryT> => {
       try {
         const item = await gradeHistoryService.get(params);
         dispatch(itemLoaded(item));
@@ -68,4 +70,6 @@ export const useGradeHistoryController = () => {
   };
 };
 
-export type GradeHistoryControllerT = ReturnType<typeof useGradeHistoryController>;
+export type GradeHistoryControllerT = ReturnType<
+  typeof useGradeHistoryController
+>;

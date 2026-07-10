@@ -1,11 +1,4 @@
-import {
-  AlertTriangle,
-  Calendar,
-  FileText,
-  User,
-  UserCheck,
-  X,
-} from "lucide-react";
+import { AlertTriangle, Calendar, FileText, User, UserCheck, X } from "lucide-react";
 import { useEffect, useReducer } from "react";
 
 import { DetailRow } from "@shared/components/DetailRow";

@@ -19,7 +19,9 @@ export const usePeriodGradeSummariesForm = ({
   update,
 }: UseFormArgs) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [editingItem, setEditingItem] = useState<PeriodGradeSummaryT | null>(null);
+  const [editingItem, setEditingItem] = useState<PeriodGradeSummaryT | null>(
+    null,
+  );
   const [submitErrors, setSubmitErrors] = useState<SubmitErrorState>({
     general: [],
     validation: {},

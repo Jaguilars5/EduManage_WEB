@@ -85,7 +85,9 @@ export const ActivityTypeDeleteModal: React.FC<
                   <span className="font-semibold">{activityType.name}</span>?
                 </p>
                 {activityType.code && (
-                  <p className="text-xs text-text-secondary">{activityType.code}</p>
+                  <p className="text-xs text-text-secondary">
+                    {activityType.code}
+                  </p>
                 )}
                 {message && (
                   <p className="text-sm text-text-secondary bg-muted p-3 rounded-lg">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
     subjectOfferingService
@@ -24,7 +24,14 @@ interface Option {
 export const useStudentGradeOptions = (sectionId: number | null) => {
   const { academicPeriodOptions } = useAcademicPeriodOptions();
   const [activityTypeOptions, setActivityTypeOptions] = useState<Option[]>([]);
-  const [subjectOptions, setSubjectOptions] = useState<Option[]>([]);
+  const [fetchedSubjectOptions, setFetchedSubjectOptions] = useState<Option[]>(
+    [],
+  );
+
+  const subjectOptions = useMemo(
+    () => (sectionId ? fetchedSubjectOptions : []),
+    [sectionId, fetchedSubjectOptions],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -45,16 +52,13 @@ export const useStudentGradeOptions = (sectionId: number | null) => {
   }, []);
 
   useEffect(() => {
-    if (!sectionId) {
-      setSubjectOptions([]);
-      return;
-    }
+    if (!sectionId) return;
     let cancelled = false;
     subjectOfferingService
       .list({ page: 1, pageSize: 100, filters: { section: sectionId } })
       .then(({ items }) => {
         if (cancelled) return;
-        setSubjectOptions(
+        setFetchedSubjectOptions(
           items.map((i) => ({
             label: i.subject_academic_config_name,
             value: String(i.id),

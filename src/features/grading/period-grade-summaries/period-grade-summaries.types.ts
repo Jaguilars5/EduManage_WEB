@@ -24,10 +24,7 @@ export interface PeriodGradeSummaryT {
 }
 
 export type PeriodGradeSummaryOrderingT =
-  | "final_avg_truncated"
-  | "-final_avg_truncated"
-  | "created_at"
-  | "-created_at";
+  "final_avg_truncated" | "-final_avg_truncated" | "created_at" | "-created_at";
 
 export interface PeriodGradeSummaryListParamsT {
   page?: number;
@@ -39,7 +36,16 @@ export interface PeriodGradeSummaryListParamsT {
 
 export type PeriodGradeSummaryCreateDataT = Omit<
   PeriodGradeSummaryT,
-  "id" | "enrollment_name" | "subject_offering_name" | "academic_period_name" | "qualitative_scale_name" | "calculated_by" | "approved_by" | "calculated_at" | "created_at" | "updated_at"
+  | "id"
+  | "enrollment_name"
+  | "subject_offering_name"
+  | "academic_period_name"
+  | "qualitative_scale_name"
+  | "calculated_by"
+  | "approved_by"
+  | "calculated_at"
+  | "created_at"
+  | "updated_at"
 >;
 
 export type PeriodGradeSummaryCreateParamsT = PeriodGradeSummaryCreateDataT;
@@ -63,11 +69,15 @@ export interface PeriodGradeSummaryDeleteParamsT {
 }
 
 export interface PeriodGradeSummaryServiceT {
-  list(params?: PeriodGradeSummaryListParamsT): Promise<PaginatedResult<PeriodGradeSummaryT>>;
+  list(
+    params?: PeriodGradeSummaryListParamsT,
+  ): Promise<PaginatedResult<PeriodGradeSummaryT>>;
   get(params: PeriodGradeSummaryGetParamsT): Promise<PeriodGradeSummaryT>;
   create(data: PeriodGradeSummaryCreateDataT): Promise<PeriodGradeSummaryT>;
   update(params: PeriodGradeSummaryUpdateParamsT): Promise<PeriodGradeSummaryT>;
-  softDelete(params: PeriodGradeSummaryDeleteParamsT): Promise<SoftDeleteResponseT>;
+  softDelete(
+    params: PeriodGradeSummaryDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }
 
 export interface PeriodGradeSummaryFormValues {

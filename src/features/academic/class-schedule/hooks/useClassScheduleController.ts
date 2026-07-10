@@ -73,7 +73,9 @@ export const useClassScheduleController = () => {
   );
 
   const deleteClassSchedule = useCallback(
-    async (params: ClassScheduleDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: ClassScheduleDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await classScheduleService.softDelete(params);
         if (response.is_active === false) {

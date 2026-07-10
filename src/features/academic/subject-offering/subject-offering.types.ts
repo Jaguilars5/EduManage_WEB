@@ -46,14 +46,21 @@ export interface SubjectOfferingGetParamsT {
 }
 
 import type { PaginatedResult } from "@shared/types/api.response.types";
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 
 export type SubjectOfferingDeleteParamsT = SoftDeleteParamsT;
 
 export interface SubjectOfferingServiceT {
-  list(params?: SubjectOfferingListParamsT): Promise<PaginatedResult<SubjectOfferingT>>;
+  list(
+    params?: SubjectOfferingListParamsT,
+  ): Promise<PaginatedResult<SubjectOfferingT>>;
   get(params: SubjectOfferingGetParamsT): Promise<SubjectOfferingT>;
   create(params: SubjectOfferingCreateParamsT): Promise<SubjectOfferingT>;
   update(params: SubjectOfferingUpdateParamsT): Promise<SubjectOfferingT>;
-  softDelete(params: SubjectOfferingDeleteParamsT): Promise<SoftDeleteResponseT>;
+  softDelete(
+    params: SubjectOfferingDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }

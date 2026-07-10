@@ -5,10 +5,7 @@ import { unwrapMutation } from "@shared/utils/validationErrors";
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
 import type { PeriodTypeControllerT } from "./usePeriodTypeController";
-import type {
-  PeriodTypeFormValues,
-  PeriodTypeT,
-} from "../period-types.types";
+import type { PeriodTypeFormValues, PeriodTypeT } from "../period-types.types";
 
 interface UsePeriodTypeFormArgs {
   create: PeriodTypeControllerT["createPeriodType"];

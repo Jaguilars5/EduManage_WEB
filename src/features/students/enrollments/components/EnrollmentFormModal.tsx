@@ -1,15 +1,8 @@
 import { useFormik } from "formik";
+import { X } from "lucide-react";
 
-import {
-  checkboxClassname,
-  inputClassname,
-  selectClassname,
-} from "@app/styles/styles";
-import {
-  CustomCheckbox,
-  CustomInput,
-  CustomSelect,
-} from "@shared/components/Form";
+import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
+import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type { EnrollmentFormValues, EnrollmentT } from "../enrollments.types";
@@ -91,44 +84,30 @@ export const EnrollmentFormModal = ({
             onClick={onClose}
             className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
-            <svg
-              className="size-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <X className="size-5" />
           </button>
         </div>
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <div className="mx-5 mt-3 rounded-lg border border-red-300 bg-red-50 p-4 shadow-sm">
+          <div className="mx-5 mt-3 rounded-lg border border-danger/30 bg-danger-bg p-4 shadow-sm">
             <div className="flex items-start gap-2">
-              <svg
-                className="mt-0.5 size-5 flex-shrink-0 text-red-600"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                  clipRule="evenodd"
-                />
-              </svg>
+              <span className="mt-0.5 size-5 shrink-0 text-danger">
+                <svg fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fillRule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </span>
               <div className="flex-1">
-                <p className="mb-2 text-sm font-semibold text-red-800">
+                <p className="mb-2 text-sm font-semibold text-danger">
                   Error al guardar
                 </p>
                 {submitErrors.general.length > 0 && (
                   <ul>
                     {submitErrors.general.map((e, i) => (
-                      <li key={i} className="text-sm text-red-700">
+                      <li key={i} className="text-sm text-danger">
                         • {e}
                       </li>
                     ))}
@@ -137,7 +116,7 @@ export const EnrollmentFormModal = ({
                 {Object.keys(submitErrors.validation).length > 0 && (
                   <ul>
                     {Object.entries(submitErrors.validation).map(([f, m]) => (
-                      <li key={f} className="text-sm text-red-700">
+                      <li key={f} className="text-sm text-danger">
                         <span className="font-semibold">
                           {getFieldLabel(f)}:
                         </span>{" "}

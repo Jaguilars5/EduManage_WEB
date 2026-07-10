@@ -43,7 +43,8 @@ export const useSubjectOfferingForm = ({
   const handleSubmit = useCallback(
     async (values: SubjectOfferingFormValues) => {
       setSubmitErrors({ general: [], validation: {} });
-      const { school_year, section, subject_academic_config, is_active } = values;
+      const { school_year, section, subject_academic_config, is_active } =
+        values;
       if (editing) {
         const response = await unwrapMutation(
           {

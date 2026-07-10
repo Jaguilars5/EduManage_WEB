@@ -5,18 +5,9 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { behaviorEvaluationService } from "../behavior-evaluation.service";
 import {
-  currentEvaluationLoaded,
-  entityUpdated,
-  evaluationCalculated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectCurrentBehaviorEvaluation,
-  selectError,
-  selectItems,
-  selectStatus,
-  selectTotalCount,
+    currentEvaluationLoaded, entityUpdated, evaluationCalculated, loadError, loadPending,
+    loadSuccess, mutationError, selectCurrentBehaviorEvaluation, selectError, selectItems,
+    selectStatus, selectTotalCount
 } from "../behavior-evaluation.slice";
 
 import type {

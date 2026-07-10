@@ -1,9 +1,11 @@
-﻿import { useFormik } from "formik";
+import { useFormik } from "formik";
 import { X } from "lucide-react";
 
 import { inputClassname, selectClassname } from "@app/styles/styles";
 import { getTodayLocal } from "@features/academic/academic-period/academic-period.utils";
-import { useBlockComponentOptions } from "@features/grading/block-components/hooks/useBlockComponentOptions";
+import {
+    useBlockComponentOptions
+} from "@features/grading/block-components/hooks/useBlockComponentOptions";
 import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput, CustomSelect } from "@shared/components/Form";
 
@@ -290,7 +292,7 @@ export const EvaluativeActivityFormModal: React.FC<
             >
               {formik.isSubmitting ? (
                 <>
-                  <span className="mr-2 size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  <span className="mr-2 size-4 animate-spin rounded-full border-2 border-primary-fg/30 border-t-primary-fg" />
                   Guardando...
                 </>
               ) : isEdit ? (

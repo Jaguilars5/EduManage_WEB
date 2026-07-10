@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { SEVERITY_ENDPOINTS } from "./severity.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   SeverityCreateParamsT,
@@ -15,7 +19,9 @@ import type {
 } from "./severity.types";
 
 class SeverityService implements SeverityServiceT {
-  async list(params?: SeverityListParamsT): Promise<PaginatedResult<SeverityT>> {
+  async list(
+    params?: SeverityListParamsT,
+  ): Promise<PaginatedResult<SeverityT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -76,9 +82,10 @@ class SeverityService implements SeverityServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(SEVERITY_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        SEVERITY_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

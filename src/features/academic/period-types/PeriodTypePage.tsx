@@ -47,8 +47,9 @@ export default function PeriodTypesPage() {
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
 
-  const [deletingEntity, setDeletingEntity] =
-    useState<PeriodTypeT | null>(null);
+  const [deletingEntity, setDeletingEntity] = useState<PeriodTypeT | null>(
+    null,
+  );
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const openViewModal = useCallback((periodType: PeriodTypeT) => {

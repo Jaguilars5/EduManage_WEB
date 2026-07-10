@@ -10,4 +10,5 @@ export const REPRESENTATIVE_SELF_ROUTES = {
  * obtener los estudiantes (representados) del representante autenticado.
  * El servicio mapea la respuesta de forma tolerante (ver representative.service.ts).
  */
-export const REPRESENTADOS_ENDPOINT = "/api/students/enrollments/by-representative/" as const;
+export const REPRESENTADOS_ENDPOINT =
+  "/api/students/enrollments/by-representative/" as const;

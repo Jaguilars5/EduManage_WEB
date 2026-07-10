@@ -11,9 +11,7 @@ interface CatalogState<O extends CatalogOption> {
 }
 
 type CatalogAction<O extends CatalogOption> =
-  | { type: "loading" }
-  | { type: "success"; options: O[] }
-  | { type: "error" };
+  { type: "loading" } | { type: "success"; options: O[] } | { type: "error" };
 
 function catalogReducer<O extends CatalogOption>(
   state: CatalogState<O>,
@@ -38,10 +36,10 @@ export const useCatalogOptions = <T, O extends CatalogOption = CatalogOption>(
   deps: ReadonlyArray<unknown>,
   map: (item: T) => O,
 ) => {
-  const [state, dispatch] = useReducer(
-    catalogReducer<O>,
-    { options: [], loading: true },
-  );
+  const [state, dispatch] = useReducer(catalogReducer<O>, {
+    options: [],
+    loading: true,
+  });
 
   useEffect(() => {
     let cancelled = false;

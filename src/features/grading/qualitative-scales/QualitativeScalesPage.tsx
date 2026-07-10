@@ -39,15 +39,28 @@ export default function QualitativeScalesPage() {
     update: updateQualitativeScale,
   });
 
-  const [viewingItem, setViewingItem] = useState<QualitativeScaleT | null>(null);
+  const [viewingItem, setViewingItem] = useState<QualitativeScaleT | null>(
+    null,
+  );
   const [isViewOpen, setIsViewOpen] = useState(false);
-  const [deletingItem, setDeletingItem] = useState<QualitativeScaleT | null>(null);
+  const [deletingItem, setDeletingItem] = useState<QualitativeScaleT | null>(
+    null,
+  );
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const permissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(permissions, QUALITATIVE_SCALES_PERMISSIONS.CREATE);
-  const canEdit = hasPermission(permissions, QUALITATIVE_SCALES_PERMISSIONS.UPDATE);
-  const canDelete = hasPermission(permissions, QUALITATIVE_SCALES_PERMISSIONS.DELETE);
+  const canCreate = hasPermission(
+    permissions,
+    QUALITATIVE_SCALES_PERMISSIONS.CREATE,
+  );
+  const canEdit = hasPermission(
+    permissions,
+    QUALITATIVE_SCALES_PERMISSIONS.UPDATE,
+  );
+  const canDelete = hasPermission(
+    permissions,
+    QUALITATIVE_SCALES_PERMISSIONS.DELETE,
+  );
 
   const openViewModal = useCallback((entity: QualitativeScaleT) => {
     setViewingItem(entity);

@@ -54,11 +54,15 @@ export interface QualitativeScaleDeleteParamsT {
 }
 
 export interface QualitativeScaleServiceT {
-  list(params?: QualitativeScaleListParamsT): Promise<PaginatedResult<QualitativeScaleT>>;
+  list(
+    params?: QualitativeScaleListParamsT,
+  ): Promise<PaginatedResult<QualitativeScaleT>>;
   get(params: QualitativeScaleGetParamsT): Promise<QualitativeScaleT>;
   create(data: QualitativeScaleCreateDataT): Promise<QualitativeScaleT>;
   update(params: QualitativeScaleUpdateParamsT): Promise<QualitativeScaleT>;
-  softDelete(params: QualitativeScaleDeleteParamsT): Promise<SoftDeleteResponseT>;
+  softDelete(
+    params: QualitativeScaleDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }
 
 export interface QualitativeScaleFormValues {

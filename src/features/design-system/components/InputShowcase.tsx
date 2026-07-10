@@ -3,15 +3,18 @@ import { memo } from "react";
 const INPUT_VARIANTS = [
   {
     label: "Default",
-    className: "border-border bg-surface text-text focus:border-primary focus:ring-1 focus:ring-primary",
+    className:
+      "border-border bg-surface text-text focus:border-primary focus:ring-1 focus:ring-primary",
   },
   {
     label: "Error",
-    className: "border-danger bg-surface text-text focus:border-danger focus:ring-1 focus:ring-danger",
+    className:
+      "border-danger bg-surface text-text focus:border-danger focus:ring-1 focus:ring-danger",
   },
   {
     label: "Success",
-    className: "border-success bg-surface text-text focus:border-success focus:ring-1 focus:ring-success",
+    className:
+      "border-success bg-surface text-text focus:border-success focus:ring-1 focus:ring-success",
   },
   {
     label: "Disabled",
@@ -34,7 +37,9 @@ export const InputShowcase = memo(function InputShowcase() {
             <div className="space-y-3">
               {INPUT_VARIANTS.map((variant) => (
                 <div key={variant.label}>
-                  <span className="block text-xs text-text-muted mb-1">{variant.label}</span>
+                  <span className="block text-xs text-text-muted mb-1">
+                    {variant.label}
+                  </span>
                   <input
                     type={type}
                     className={`block w-full max-w-xs rounded-lg border px-3 py-2 text-sm text-text shadow-sm transition placeholder:text-text-muted focus:outline-none ${variant.className}`}
@@ -52,7 +57,10 @@ export const InputShowcase = memo(function InputShowcase() {
             Con icono y error
           </h3>
           <div className="max-w-xs">
-            <label className="block text-sm font-medium text-text mb-1.5" htmlFor="input-error">
+            <label
+              className="block text-sm font-medium text-text mb-1.5"
+              htmlFor="input-error"
+            >
               Email
             </label>
             <div className="relative">

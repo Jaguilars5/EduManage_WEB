@@ -36,10 +36,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   autoReset,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [searchTerm, setSearchTerm] = useState<string>(() => {
-    const initial = options.find((opt) => opt.value === value);
-    return initial?.label ?? defaultSearch ?? "";
-  });
+  const [isUserInteracted, setIsUserInteracted] = useState(false);
+  const [manualSearchTerm, setManualSearchTerm] = useState<string>("");
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const [dropdownDir, setDropdownDir] = useState<DropdownDirectionT>(
     dropdownDirection || "down",
@@ -52,7 +50,6 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const isUserInteracted = useRef(false);
 
   const selectId = id || `select-${name}`;
   const listboxId = `${selectId}-listbox`;
@@ -71,6 +68,9 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     [options, value],
   );
 
+  const defaultSearchTerm = selectedOption?.label ?? defaultSearch ?? "";
+  const searchTerm = isUserInteracted ? manualSearchTerm : defaultSearchTerm;
+
   const filteredOptions = useMemo(() => {
     if (!searchTerm) return options;
     if (selectedOption && searchTerm === selectedOption.label) return options;
@@ -79,18 +79,11 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     );
   }, [options, searchTerm, selectedOption]);
 
-  // Sincroniza searchTerm cuando value cambia externamente y el usuario no ha interactuado
   useEffect(() => {
-    if (!isUserInteracted.current) {
-      if (selectedOption) {
-        setSearchTerm(selectedOption.label);
-        if (setSearchQuery) setSearchQuery(selectedOption.label);
-      } else if (!value) {
-        setSearchTerm("");
-        if (setSearchQuery) setSearchQuery("");
-      }
+    if (!isUserInteracted && setSearchQuery) {
+      setSearchQuery(defaultSearchTerm);
     }
-  }, [selectedOption, value, setSearchQuery]);
+  }, [defaultSearchTerm, isUserInteracted, setSearchQuery]);
 
   useClickOutside({
     ref: containerRef,
@@ -136,17 +129,17 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   }, [isOpen, filteredOptions.length, dropdownDirection]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    isUserInteracted.current = true;
+    setIsUserInteracted(true);
     const inputValue = e.target.value;
-    setSearchTerm(inputValue);
+    setManualSearchTerm(inputValue);
     if (setSearchQuery) setSearchQuery(inputValue);
     setIsOpen(true);
     setHighlightedIndex(-1);
   };
 
   const handleSelectOption = (option: SelectOptionT): void => {
-    isUserInteracted.current = false;
-    setSearchTerm(option.label);
+    setIsUserInteracted(false);
+    setManualSearchTerm("");
     setIsOpen(false);
     onChange(option);
     inputRef.current?.blur();
@@ -157,19 +150,9 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       }
 
       const timeout = setTimeout(() => {
-        const resetValue = autoReset.resetValue ?? "";
-        const resetOption = options.find((opt) => opt.value === resetValue);
-
-        if (resetOption) {
-          setSearchTerm(resetOption.label);
-        } else {
-          setSearchTerm("");
-        }
-
         if (autoReset.onReset) {
           autoReset.onReset();
         }
-
         setAutoResetTimeout(null);
       }, autoReset.delay ?? 3000);
 
@@ -245,8 +228,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     }
     if (helperText) {
       return (
-          <p
-            className="mt-1 text-sm text-text-muted"
+        <p
+          className="mt-1 text-sm text-text-muted"
           id={`${selectId}-description`}
         >
           {helperText}
@@ -317,7 +300,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           <ul
             ref={listRef}
             aria-label={label || "Opciones"}
-            className={`absolute left-0 right-0 z-50 overflow-y-auto rounded border bg-white shadow-lg ${
+            className={`absolute left-0 right-0 z-50 overflow-y-auto rounded border border-border bg-surface shadow-lg ${
               dropdownDir === "up" ? "bottom-full mb-1" : "mt-1"
             }`}
             style={{ maxHeight: dropdownMaxHeight }}

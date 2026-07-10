@@ -2,21 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { classScheduleService } from "@features/academic/class-schedule";
 import {
-  useAbsenceTypeOptions,
-  useAcademicPeriodOptions,
-  useAttendanceStatusOptions,
-  useTeacherSubjectSectionOptions,
+    useAbsenceTypeOptions, useAcademicPeriodOptions, useAttendanceStatusOptions,
+    useTeacherSubjectSectionOptions
 } from "@features/attendance/attendance";
 
 import { takeAttendanceService } from "../take-attendance.service";
 import {
-  buildValidDateOptions,
-  canEditAttendanceStatus,
-  formatAllowedDays,
-  getIsoWeekday,
-  getScheduleWindowLockReason,
-  getTodayLocal,
-  isAttendanceStatusChanging,
+    buildValidDateOptions, canEditAttendanceStatus, formatAllowedDays, getIsoWeekday,
+    getScheduleWindowLockReason, getTodayLocal, isAttendanceStatusChanging
 } from "../take-attendance.utils";
 
 import type {
@@ -371,13 +364,7 @@ export const useTakeAttendanceController = () => {
           err instanceof Error ? err.message : "Error al cargar estudiantes",
       }));
     }
-  }, [
-    state.teacherSubjectSectionId,
-    state.academicPeriodId,
-    state.attendanceDate,
-    state.selectedScheduleId,
-    isDateValid,
-  ]);
+  }, [state, isDateValid]);
 
   const saveAttendance = useCallback(async () => {
     const {
@@ -487,14 +474,7 @@ export const useTakeAttendanceController = () => {
         success: false,
       }));
     }
-  }, [
-    state.teacherSubjectSectionId,
-    state.academicPeriodId,
-    state.attendanceDate,
-    state.selectedScheduleId,
-    state.roster,
-    state.scheduleWindow,
-  ]);
+  }, [state]);
 
   const canLoad = !!(
     state.teacherSubjectSectionId &&

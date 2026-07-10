@@ -69,7 +69,9 @@ export const AcademicPeriodDeleteModal: React.FC<
                 <p className="text-sm font-medium text-text">
                   {message ?? "Esta seguro de desactivar?"}
                 </p>
-                <p className="mt-2 text-sm text-text-secondary">{entity.name}</p>
+                <p className="mt-2 text-sm text-text-secondary">
+                  {entity.name}
+                </p>
                 <p className="text-xs text-text-secondary">
                   {entity.school_year_name} &middot; {entity.period_type_name}
                 </p>
@@ -98,7 +100,7 @@ export const AcademicPeriodDeleteModal: React.FC<
                 <p className="text-sm font-medium text-text">
                   Desactivado exitosamente
                 </p>
-                  {deactivatedRecords !== null && deactivatedRecords > 0 && (
+                {deactivatedRecords !== null && deactivatedRecords > 0 && (
                   <p className="mt-1 text-sm text-text-secondary">
                     {deactivatedRecords} registro
                     {deactivatedRecords === 1 ? "" : "s"} desactivado
@@ -152,7 +154,7 @@ export const AcademicPeriodDeleteModal: React.FC<
             <button
               type="button"
               onClick={onClose}
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover"
             >
               Cerrar
             </button>
@@ -162,12 +164,12 @@ export const AcademicPeriodDeleteModal: React.FC<
               type="button"
               onClick={onClose}
               disabled={isBusy}
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                Cancelar
-              </button>
-            )}
-          </div>
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Cancelar
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -148,7 +148,7 @@ export const AcademicPeriodViewModal: React.FC<
                     : "Sin asignar"
                 }
               />
-                <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-text-secondary">
                   <span className="size-2 rounded-full bg-current" />
                 </span>

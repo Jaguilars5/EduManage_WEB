@@ -1,4 +1,4 @@
-import { memo, useState, useCallback } from "react";
+import { memo, useCallback, useState } from "react";
 
 const MODAL_SIZES = ["sm", "md", "lg", "xl"] as const;
 const MODAL_SIZE_CLASSES: Record<string, string> = {
@@ -34,7 +34,10 @@ function ModalDemo({ size }: { size: string }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 id={`modal-title-${size}`} className="text-lg font-bold text-text">
+              <h3
+                id={`modal-title-${size}`}
+                className="text-lg font-bold text-text"
+              >
                 Modal {size}
               </h3>
               <button
@@ -86,9 +89,12 @@ export const ModalShowcase = memo(function ModalShowcase() {
             Confirmacion de eliminacion
           </h3>
           <div className="max-w-md p-6 rounded-xl border border-danger/30 bg-danger-bg">
-            <h4 className="text-base font-bold text-danger mb-2">Eliminar registro</h4>
+            <h4 className="text-base font-bold text-danger mb-2">
+              Eliminar registro
+            </h4>
             <p className="text-sm text-danger/80 mb-4">
-              Esta accion no se puede deshacer. Se eliminaran todos los datos asociados.
+              Esta accion no se puede deshacer. Se eliminaran todos los datos
+              asociados.
             </p>
             <div className="flex justify-end gap-3">
               <button className="inline-flex items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50">

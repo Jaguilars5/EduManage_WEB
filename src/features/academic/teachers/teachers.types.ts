@@ -13,7 +13,8 @@ export interface TeacherT {
   created_at: string;
 }
 
-export type TeacherOrderingT = "username" | "-username" | "created_at" | "-created_at";
+export type TeacherOrderingT =
+  "username" | "-username" | "created_at" | "-created_at";
 
 export interface TeacherListParamsT {
   page?: number;

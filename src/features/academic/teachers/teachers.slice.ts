@@ -45,7 +45,9 @@ const teacherSlice = createSlice({
       state.status = "succeeded";
     },
     entityDeleted(state, action: PayloadAction<number>) {
-      state.teachers = state.teachers.filter((item) => item.id !== action.payload);
+      state.teachers = state.teachers.filter(
+        (item) => item.id !== action.payload,
+      );
       state.status = "succeeded";
     },
     mutationError(state, action: PayloadAction<string>) {
@@ -69,7 +71,8 @@ export const {
   clearTeacherError,
 } = teacherSlice.actions;
 
-export const selectTeachers = (state: RootState): TeacherT[] => state.academic.teachers.teachers;
+export const selectTeachers = (state: RootState): TeacherT[] =>
+  state.academic.teachers.teachers;
 
 export const selectTeachersStatus = (state: RootState): RequestStatusT =>
   state.academic.teachers.status;

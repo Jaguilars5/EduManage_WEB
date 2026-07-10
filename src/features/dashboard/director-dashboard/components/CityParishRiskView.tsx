@@ -32,8 +32,7 @@ function matchParishesToCity(
   return Object.entries(parishes).filter(([parishName]) => {
     const normalizedParish = normalize(parishName);
     return cityParts.some(
-      (part) =>
-        part.length > 2 && normalizedParish.includes(part),
+      (part) => part.length > 2 && normalizedParish.includes(part),
     );
   });
 }
@@ -57,7 +56,13 @@ function RiskCard({ name, data, isSelected, onClick, compact }: RiskCardProps) {
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
       onClick={onClick}
-      onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") onClick(); } : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") onClick();
+            }
+          : undefined
+      }
       className={`rounded-xl border bg-surface p-4 transition-all cursor-pointer hover:shadow-md ${
         isSelected
           ? "border-primary ring-2 ring-primary/20"
@@ -65,17 +70,23 @@ function RiskCard({ name, data, isSelected, onClick, compact }: RiskCardProps) {
       }`}
     >
       <div className="flex items-center justify-between mb-3">
-        <h4 className={`font-semibold text-text truncate ${compact ? "text-sm" : "text-base"}`}>
+        <h4
+          className={`font-semibold text-text truncate ${compact ? "text-sm" : "text-base"}`}
+        >
           {name}
         </h4>
-        <span className={`shrink-0 ml-2 font-medium text-text-secondary ${compact ? "text-xs" : "text-sm"}`}>
+        <span
+          className={`shrink-0 ml-2 font-medium text-text-secondary ${compact ? "text-xs" : "text-sm"}`}
+        >
           {total} estud.
         </span>
       </div>
 
       <div className="grid grid-cols-3 gap-2 mb-3">
         <div className="rounded-md bg-risk-high-bg border border-risk-high/30 p-2 text-center">
-          <p className={`font-bold text-risk-high ${compact ? "text-sm" : "text-lg"}`}>
+          <p
+            className={`font-bold text-risk-high ${compact ? "text-sm" : "text-lg"}`}
+          >
             {data.rojo}
           </p>
           <p className="text-[10px] text-risk-high font-medium leading-tight">
@@ -84,16 +95,22 @@ function RiskCard({ name, data, isSelected, onClick, compact }: RiskCardProps) {
           <p className="text-[10px] text-risk-high/70">{pctRojo.toFixed(0)}%</p>
         </div>
         <div className="rounded-md bg-risk-moderate-bg border border-risk-moderate/30 p-2 text-center">
-          <p className={`font-bold text-risk-moderate ${compact ? "text-sm" : "text-lg"}`}>
+          <p
+            className={`font-bold text-risk-moderate ${compact ? "text-sm" : "text-lg"}`}
+          >
             {data.amarillo}
           </p>
           <p className="text-[10px] text-risk-moderate font-medium leading-tight">
             {RISK_LABELS.amarillo}
           </p>
-          <p className="text-[10px] text-risk-moderate/70">{pctAmarillo.toFixed(0)}%</p>
+          <p className="text-[10px] text-risk-moderate/70">
+            {pctAmarillo.toFixed(0)}%
+          </p>
         </div>
         <div className="rounded-md bg-risk-low-bg border border-risk-low/30 p-2 text-center">
-          <p className={`font-bold text-risk-low ${compact ? "text-sm" : "text-lg"}`}>
+          <p
+            className={`font-bold text-risk-low ${compact ? "text-sm" : "text-lg"}`}
+          >
             {data.verde}
           </p>
           <p className="text-[10px] text-risk-low font-medium leading-tight">
@@ -180,9 +197,7 @@ export function CityParishRiskView({
                     data={data}
                     isSelected={selectedCity === city}
                     onClick={() =>
-                      setSelectedCity(
-                        selectedCity === city ? null : city,
-                      )
+                      setSelectedCity(selectedCity === city ? null : city)
                     }
                   />
                 ))}
@@ -207,14 +222,14 @@ export function CityParishRiskView({
                   <button
                     onClick={onLoadParish}
                     disabled={isLoading}
-            className="flex items-center gap-2 rounded-lg bg-muted px-4 py-2 text-sm font-medium text-text hover:bg-muted/80 disabled:opacity-50"
-          >
-            {isLoading ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <MapPin className="size-4" />
-            )}
-            Cargar parroquias
+                    className="flex items-center gap-2 rounded-lg bg-muted px-4 py-2 text-sm font-medium text-text hover:bg-muted/80 disabled:opacity-50"
+                  >
+                    {isLoading ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <MapPin className="size-4" />
+                    )}
+                    Cargar parroquias
                   </button>
                 ) : filteredParishes.length === 0 ? (
                   <p className="text-sm text-text-muted py-4 text-center">

@@ -239,10 +239,7 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
           label=""
           placeholder="Día"
           value={dayOfWeek ? String(dayOfWeek) : ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...dayFilterOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...dayFilterOptions]}
           onChange={(option) =>
             handleDayOfWeekChange(
               option.value ? Number(option.value) : undefined,

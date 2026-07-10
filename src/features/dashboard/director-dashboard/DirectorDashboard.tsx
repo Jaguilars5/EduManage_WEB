@@ -1,23 +1,11 @@
 import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowUpDown,
-  BarChart3,
-  Bell,
-  CalendarCheck,
-  GraduationCap,
-  Heart,
-  HeartHandshake,
-  LineChart,
-  Loader2,
-  MapPin,
-  TrendingDown,
-  UserCheck,
-  Users,
+    AlertCircle, AlertTriangle, ArrowUpDown, BarChart3, Bell, CalendarCheck, GraduationCap, Heart,
+    HeartHandshake, LineChart, Loader2, MapPin, TrendingDown, UserCheck, Users
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useAcademicPeriodController } from "@features/academic/academic-period";
+import type { AcademicPeriodT } from "@features/academic/academic-period";
 import { useDirectorDashboard } from "@features/analytics";
 import { analyticsService } from "@features/analytics/analytics.service";
 import { selectScoringConfig } from "@features/analytics/scoring-config/scoring-config.slice";
@@ -25,29 +13,13 @@ import { Badge } from "@shared/components/Badge";
 import { PageHeader } from "@shared/components/PageHeader";
 import { useAppSelector } from "@shared/redux/hooks";
 
+import { Card, PctBar, RiskBar, SectionTitle, StatCard } from "../shared/components";
 import {
-  Card,
-  PctBar,
-  RiskBar,
-  SectionTitle,
-  StatCard,
-} from "../shared/components";
-import {
-  RISK_COLORS,
-  RISK_LABELS,
-  SEVERITY_COLORS,
-  URGENCY_BADGE,
-  URGENCY_LABELS,
+    RISK_COLORS, RISK_LABELS, SEVERITY_COLORS, URGENCY_BADGE, URGENCY_LABELS
 } from "../shared/dashboard.constants";
+import { formatISODate, formatNumber, formatPercent } from "../shared/dashboard.utils";
 import {
-  formatISODate,
-  formatNumber,
-  formatPercent,
-} from "../shared/dashboard.utils";
-import {
-  CityParishRiskView,
-  CumulativeEnrollmentChart,
-  EnrollmentComparisonChart,
+    CityParishRiskView, CumulativeEnrollmentChart, EnrollmentComparisonChart
 } from "./components";
 
 import type {
@@ -80,7 +52,9 @@ export function DirectorDashboard() {
     if (academicPeriods.length === 0) return null;
     const now = new Date();
     return (
-      academicPeriods.find((p: any) => p.is_active && new Date(p.start_date) <= now)?.id ??
+      academicPeriods.find(
+        (p: AcademicPeriodT) => p.is_active && new Date(p.start_date) <= now,
+      )?.id ??
       academicPeriods[0]?.id ??
       null
     );
@@ -158,7 +132,7 @@ export function DirectorDashboard() {
       .map((label) => ({
         label,
         value: dist[label],
-        color:           RISK_COLORS[label] ?? "bg-text-muted",
+        color: RISK_COLORS[label] ?? "bg-text-muted",
       }))
       .filter((r) => r.value > 0)
       .sort((a, b) => b.value - a.value);
@@ -196,7 +170,7 @@ export function DirectorDashboard() {
             className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             disabled={isLoading || academicPeriods.length === 0}
           >
-            {academicPeriods.map((p: any) => (
+            {academicPeriods.map((p: AcademicPeriodT) => (
               <option key={p.id} value={p.id}>
                 {p.name} {p.is_active ? "· activo" : ""}
               </option>

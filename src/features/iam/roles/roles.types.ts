@@ -26,7 +26,10 @@ export interface RoleListParamsT {
   filters?: Record<string, string | number | boolean>;
 }
 
-export type RoleCreateDataT = Omit<RoleT, "id" | "is_active" | "created_at" | "role_permissions">;
+export type RoleCreateDataT = Omit<
+  RoleT,
+  "id" | "is_active" | "created_at" | "role_permissions"
+>;
 export type RoleCreateParamsT = RoleCreateDataT;
 export type RoleUpdateDataT = Partial<RoleCreateDataT>;
 

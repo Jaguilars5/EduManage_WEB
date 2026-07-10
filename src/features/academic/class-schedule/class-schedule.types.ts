@@ -26,10 +26,7 @@ export interface ClassScheduleFormValues {
 }
 
 export type ClassScheduleOrderingT =
-  | "day_of_week"
-  | "-day_of_week"
-  | "start_time"
-  | "-start_time";
+  "day_of_week" | "-day_of_week" | "start_time" | "-start_time";
 
 export interface ClassScheduleListParamsT {
   page?: number;
@@ -56,12 +53,17 @@ export interface ClassScheduleGetParamsT {
 }
 
 import type { PaginatedResult } from "@shared/types/api.response.types";
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 
 export type ClassScheduleDeleteParamsT = SoftDeleteParamsT;
 
 export interface ClassScheduleServiceT {
-  list(params?: ClassScheduleListParamsT): Promise<PaginatedResult<ClassScheduleT>>;
+  list(
+    params?: ClassScheduleListParamsT,
+  ): Promise<PaginatedResult<ClassScheduleT>>;
   get(params: ClassScheduleGetParamsT): Promise<ClassScheduleT>;
   create(params: ClassScheduleCreateParamsT): Promise<ClassScheduleT>;
   update(params: ClassScheduleUpdateParamsT): Promise<ClassScheduleT>;

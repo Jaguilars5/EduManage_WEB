@@ -223,10 +223,7 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
           label=""
           placeholder="Año escolar"
           value={schoolYear ? String(schoolYear) : ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...schoolYearOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...schoolYearOptions]}
           onChange={(option) =>
             handleSchoolYearChange(
               option.value ? Number(option.value) : undefined,
@@ -240,10 +237,7 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
           label=""
           placeholder="Sección"
           value={section ? String(section) : ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...sectionOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...sectionOptions]}
           onChange={(option) =>
             handleSectionChange(option.value ? Number(option.value) : undefined)
           }

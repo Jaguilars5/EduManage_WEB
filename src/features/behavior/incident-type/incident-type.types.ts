@@ -42,7 +42,9 @@ export interface IncidentTypeDeleteParamsT {
 }
 
 export interface IncidentTypeServiceT {
-  list(params?: IncidentTypeListParamsT): Promise<PaginatedResult<IncidentTypeT>>;
+  list(
+    params?: IncidentTypeListParamsT,
+  ): Promise<PaginatedResult<IncidentTypeT>>;
   get(params: IncidentTypeGetParamsT): Promise<IncidentTypeT>;
   create(params: IncidentTypeCreateParamsT): Promise<IncidentTypeT>;
   update(params: IncidentTypeUpdateParamsT): Promise<IncidentTypeT>;

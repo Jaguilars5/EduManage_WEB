@@ -2,7 +2,11 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { BLOCK_COMPONENTS_ENDPOINTS } from "./block-components.constants";
 
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   BlockComponentCreateParamsT,
@@ -15,7 +19,9 @@ import type {
 } from "./block-components.types";
 
 class BlockComponentService implements BlockComponentServiceT {
-  async list(params?: BlockComponentListParamsT): Promise<PaginatedResult<BlockComponentT>> {
+  async list(
+    params?: BlockComponentListParamsT,
+  ): Promise<PaginatedResult<BlockComponentT>> {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
@@ -27,8 +33,13 @@ class BlockComponentService implements BlockComponentServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
-            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
+            .map(
+              ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
+            )
             .join("&")}`
         : "";
       const { data } = await apiClient.get<
@@ -96,9 +107,10 @@ class BlockComponentService implements BlockComponentServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(BLOCK_COMPONENTS_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        BLOCK_COMPONENTS_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

@@ -52,9 +52,7 @@ export const StudentNoteViewModal: React.FC<Props> = ({
       studentNoteService
         .get({ id: studentNoteId })
         .then((data) => dispatch({ type: "success", data }))
-        .catch((err: Error) =>
-          dispatch({ type: "error", error: err.message }),
-        );
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, studentNoteId]);
 
@@ -66,9 +64,7 @@ export const StudentNoteViewModal: React.FC<Props> = ({
       <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-text">
-              Detalle de Nota
-            </h3>
+            <h3 className="text-lg font-semibold text-text">Detalle de Nota</h3>
             <p className="mt-0.5 text-sm text-text-secondary">
               Información de la nota del estudiante
             </p>

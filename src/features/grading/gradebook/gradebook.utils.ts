@@ -58,10 +58,7 @@ export function isPeriodOpen(
 }
 
 export type GradingLockReasonT =
-  | "period_closed"
-  | "outside_period"
-  | "due_date_passed"
-  | null;
+  "period_closed" | "outside_period" | "due_date_passed" | null;
 
 export function getGlobalGradingLockReason(
   ctx: GradingContextT | null,
@@ -148,9 +145,7 @@ export function rosterHasChanges(roster: GradeRosterEntryT[]): boolean {
 
 export function formatSaveErrors(result: TakeByActivitySaveResultT): string {
   if (!result.errors?.length) return "";
-  return result.errors
-    .map((e) => `Fila ${e.index + 1}: ${e.error}`)
-    .join(" ");
+  return result.errors.map((e) => `Fila ${e.index + 1}: ${e.error}`).join(" ");
 }
 
 export function isPartialSaveResult(

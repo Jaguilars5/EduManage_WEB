@@ -2,7 +2,10 @@ import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { PERMISSION_ENDPOINTS } from "./permission.constants";
 
-import type { PaginatedData, ResponseApi } from "@shared/types/api.response.types";
+import type {
+  PaginatedData,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type {
   PermissionCreateDataT,
   PermissionGetParamsT,
@@ -17,14 +20,22 @@ class PermissionService implements PermissionServiceT {
     try {
       const page = params?.page ?? 1;
       const pageSize = params?.pageSize ?? 100;
-      const searchQuery = params?.search ? `&search=${encodeURIComponent(params.search)}` : "";
-      const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
+      const searchQuery = params?.search
+        ? `&search=${encodeURIComponent(params.search)}`
+        : "";
+      const orderingQuery = params?.ordering
+        ? `&ordering=${encodeURIComponent(params.ordering)}`
+        : "";
       const filters = params?.filters ?? {};
       const filterQuery = Object.entries(filters)
-        .filter(([, value]) => value !== undefined && value !== null && value !== 0)
+        .filter(
+          ([, value]) => value !== undefined && value !== null && value !== 0,
+        )
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)
         .join("");
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<PermissionT>>>(
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<PermissionT>>
+      >(
         `${PERMISSION_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}${filterQuery}`,
       );
       return data.data.results;
@@ -67,7 +78,6 @@ class PermissionService implements PermissionServiceT {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }
-
 }
 
 export const permissionService = new PermissionService();

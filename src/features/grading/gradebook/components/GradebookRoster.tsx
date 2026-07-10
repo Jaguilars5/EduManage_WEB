@@ -25,7 +25,8 @@ const GradeScoreInput: React.FC<GradeScoreInputProps> = ({
   const isScoreChange =
     entry.numericScore !== entry.originalNumericScore &&
     !(entry.numericScore === null && entry.originalNumericScore === null);
-  const disabled = !allowed && (entry.originalNumericScore !== null || isScoreChange);
+  const disabled =
+    !allowed && (entry.originalNumericScore !== null || isScoreChange);
 
   const handleChange = (rawValue: string) => {
     if (disabled) return;
@@ -120,7 +121,10 @@ export const GradebookRoster: React.FC<GradebookRosterProps> = ({
     {
       key: "numericScore",
       label: maxScore !== null ? `Nota (máx. ${maxScore})` : "Nota",
-      className: { th: `w-48 ${tableColumnsClassname.th}`, td: "w-48 px-3 py-2" },
+      className: {
+        th: `w-48 ${tableColumnsClassname.th}`,
+        td: "w-48 px-3 py-2",
+      },
       render: (entry) => (
         <GradeScoreInput
           entry={entry}
@@ -138,7 +142,9 @@ export const GradebookRoster: React.FC<GradebookRosterProps> = ({
         <input
           type="text"
           value={entry.teacherObservation ?? ""}
-          onChange={(e) => updateObservation(entry.enrollmentId, e.target.value)}
+          onChange={(e) =>
+            updateObservation(entry.enrollmentId, e.target.value)
+          }
           placeholder="Opcional"
           className="block w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         />

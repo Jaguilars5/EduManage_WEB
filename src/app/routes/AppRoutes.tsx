@@ -42,7 +42,10 @@ export const AppRoutes = () => {
         )}
 
         <Route element={<PrivateRoute />}>
-          <Route path="/change-password" element={<ForceChangePasswordPage />} />
+          <Route
+            path="/change-password"
+            element={<ForceChangePasswordPage />}
+          />
           <Route element={<Layout />}>
             {allowedRoutes.map(
               (route) =>

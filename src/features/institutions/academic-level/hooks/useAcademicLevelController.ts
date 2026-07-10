@@ -68,7 +68,9 @@ export const useAcademicLevelController = () => {
     [dispatch],
   );
   const disable = useCallback(
-    async (params: AcademicLevelDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: AcademicLevelDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await academicLevelService.softDelete(params);
         // Only dispatch entityDeleted when actually deactivated

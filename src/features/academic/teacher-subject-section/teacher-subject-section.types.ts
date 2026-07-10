@@ -20,12 +20,7 @@ export interface TeacherSubjectSectionT {
 }
 
 export type TeacherSubjectSectionOrderingT =
-  | "id"
-  | "-id"
-  | "created_at"
-  | "-created_at"
-  | "is_active"
-  | "-is_active";
+  "id" | "-id" | "created_at" | "-created_at" | "is_active" | "-is_active";
 
 export type TeacherSubjectSectionFiltersT = {
   academic_grade?: number;
@@ -65,9 +60,12 @@ export type TeacherSubjectSectionCreateDataT = Omit<
   | "updated_at"
 >;
 
-export type TeacherSubjectSectionCreateParamsT = TeacherSubjectSectionCreateDataT;
+export type TeacherSubjectSectionCreateParamsT =
+  TeacherSubjectSectionCreateDataT;
 
-export type TeacherSubjectSectionUpdateDataT = Partial<Omit<TeacherSubjectSectionT, "id">>;
+export type TeacherSubjectSectionUpdateDataT = Partial<
+  Omit<TeacherSubjectSectionT, "id">
+>;
 
 export interface TeacherSubjectSectionUpdateParamsT {
   id: number;
@@ -75,7 +73,10 @@ export interface TeacherSubjectSectionUpdateParamsT {
 }
 
 import type { PaginatedResult } from "@shared/types/api.response.types";
-import type { SoftDeleteParamsT, SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
+} from "@shared/types/soft-delete.types";
 
 export interface TeacherSubjectSectionGetParamsT {
   id: number;
@@ -84,11 +85,19 @@ export interface TeacherSubjectSectionGetParamsT {
 export type TeacherSubjectSectionDeleteParamsT = SoftDeleteParamsT;
 
 export interface TeacherSubjectSectionServiceT {
-  list(params?: TeacherSubjectSectionListParamsT): Promise<PaginatedResult<TeacherSubjectSectionT>>;
+  list(
+    params?: TeacherSubjectSectionListParamsT,
+  ): Promise<PaginatedResult<TeacherSubjectSectionT>>;
   get(params: TeacherSubjectSectionGetParamsT): Promise<TeacherSubjectSectionT>;
-  create(data: TeacherSubjectSectionCreateDataT): Promise<TeacherSubjectSectionT>;
-  update(params: TeacherSubjectSectionUpdateParamsT): Promise<TeacherSubjectSectionT>;
-  softDelete(params: TeacherSubjectSectionDeleteParamsT): Promise<SoftDeleteResponseT>;
+  create(
+    data: TeacherSubjectSectionCreateDataT,
+  ): Promise<TeacherSubjectSectionT>;
+  update(
+    params: TeacherSubjectSectionUpdateParamsT,
+  ): Promise<TeacherSubjectSectionT>;
+  softDelete(
+    params: TeacherSubjectSectionDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }
 
 export interface TeacherSubjectSectionFormValues {

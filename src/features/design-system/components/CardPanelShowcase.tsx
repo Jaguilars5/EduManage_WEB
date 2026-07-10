@@ -12,7 +12,8 @@ export const CardPanelShowcase = memo(function CardPanelShowcase() {
           <div className="rounded-lg border border-border bg-surface p-6 shadow-sm">
             <h4 className="text-base font-bold text-text mb-2">Card Title</h4>
             <p className="text-sm text-text-secondary">
-              Contenido de la card con borde y sombra suave. Ideal para paneles de informacion.
+              Contenido de la card con borde y sombra suave. Ideal para paneles
+              de informacion.
             </p>
           </div>
         </div>
@@ -21,7 +22,9 @@ export const CardPanelShowcase = memo(function CardPanelShowcase() {
             Elevated
           </h3>
           <div className="rounded-lg border border-border bg-surface p-6 shadow-lg">
-            <h4 className="text-base font-bold text-text mb-2">Card Elevated</h4>
+            <h4 className="text-base font-bold text-text mb-2">
+              Card Elevated
+            </h4>
             <p className="text-sm text-text-secondary">
               Card con sombra elevada para destacar contenido importante.
             </p>
@@ -50,7 +53,9 @@ export const CardPanelShowcase = memo(function CardPanelShowcase() {
             Bordered
           </h3>
           <div className="rounded-lg border-2 border-primary/20 bg-primary-soft/50 p-6">
-            <h4 className="text-base font-bold text-primary mb-2">Card Destacada</h4>
+            <h4 className="text-base font-bold text-primary mb-2">
+              Card Destacada
+            </h4>
             <p className="text-sm text-primary/80">
               Card con borde primary para destacar informacion importante.
             </p>

@@ -96,9 +96,14 @@ export const useStudentGrades = (studentId?: number | null) => {
 
   const filteredRows = useMemo(() => {
     return state.rows.filter((r) => {
-      if (selectedPeriodId && r.academicPeriodId !== selectedPeriodId) return false;
-      if (selectedSubject && String(r.subjectOfferingId) !== selectedSubject) return false;
-      if (selectedActivityType && String(r.activityTypeId) !== selectedActivityType)
+      if (selectedPeriodId && r.academicPeriodId !== selectedPeriodId)
+        return false;
+      if (selectedSubject && String(r.subjectOfferingId) !== selectedSubject)
+        return false;
+      if (
+        selectedActivityType &&
+        String(r.activityTypeId) !== selectedActivityType
+      )
         return false;
       return true;
     });

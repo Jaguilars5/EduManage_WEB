@@ -5,7 +5,8 @@ export const ROLE_ENDPOINTS = {
   CREATE: ROLE_BASE_URL,
   GET: (id: number) => `${ROLE_BASE_URL}${id}/`,
   UPDATE: (id: number) => `${ROLE_BASE_URL}${id}/`,
-  ASSIGN_PERMISSIONS: (id: number) => `${ROLE_BASE_URL}${id}/assign_permissions/`,
+  ASSIGN_PERMISSIONS: (id: number) =>
+    `${ROLE_BASE_URL}${id}/assign_permissions/`,
 } as const;
 
 export const ROLE_PERMISSIONS = {

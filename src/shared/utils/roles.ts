@@ -29,7 +29,13 @@ const rolePermissions: Record<UserRoleT, RolePermissions> = {
     ],
   },
   DOCENTE: {
-    modules: ["dashboard", "academico", "horarios", "calificaciones", "asistencia"],
+    modules: [
+      "dashboard",
+      "academico",
+      "horarios",
+      "calificaciones",
+      "asistencia",
+    ],
     excludedItems: ["academic-config", "activities"],
   },
   DIRECTOR: {

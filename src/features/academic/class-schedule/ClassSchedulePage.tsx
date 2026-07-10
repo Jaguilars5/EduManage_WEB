@@ -43,15 +43,22 @@ export default function ClassSchedulesPage() {
   });
 
   const permissions = useAppSelector(selectUserPermissions);
-  const canCreate = hasPermission(permissions, CLASS_SCHEDULE_PERMISSIONS.CREATE);
+  const canCreate = hasPermission(
+    permissions,
+    CLASS_SCHEDULE_PERMISSIONS.CREATE,
+  );
   const canEdit = hasPermission(permissions, CLASS_SCHEDULE_PERMISSIONS.UPDATE);
-  const canDelete = hasPermission(permissions, CLASS_SCHEDULE_PERMISSIONS.DELETE);
+  const canDelete = hasPermission(
+    permissions,
+    CLASS_SCHEDULE_PERMISSIONS.DELETE,
+  );
 
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
 
-  const [deletingEntity, setDeletingEntity] =
-    useState<ClassScheduleT | null>(null);
+  const [deletingEntity, setDeletingEntity] = useState<ClassScheduleT | null>(
+    null,
+  );
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const openViewModal = useCallback((schedule: ClassScheduleT) => {

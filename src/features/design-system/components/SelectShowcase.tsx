@@ -3,7 +3,10 @@ import { memo } from "react";
 const SELECT_STATES = [
   { label: "Default", className: "border-border bg-surface text-text" },
   { label: "Error", className: "border-danger bg-surface text-text" },
-  { label: "Disabled", className: "border-border bg-muted text-text-muted cursor-not-allowed" },
+  {
+    label: "Disabled",
+    className: "border-border bg-muted text-text-muted cursor-not-allowed",
+  },
 ] as const;
 
 const OPTIONS = [
@@ -25,7 +28,9 @@ export const SelectShowcase = memo(function SelectShowcase() {
           <div className="space-y-4">
             {SELECT_STATES.map((state) => (
               <div key={state.label} className="max-w-xs">
-                <span className="block text-xs text-text-muted mb-1">{state.label}</span>
+                <span className="block text-xs text-text-muted mb-1">
+                  {state.label}
+                </span>
                 <select
                   className={`block w-full rounded-lg border px-3 py-2 text-sm shadow-sm transition focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none ${state.className}`}
                   disabled={state.label === "Disabled"}
@@ -47,8 +52,12 @@ export const SelectShowcase = memo(function SelectShowcase() {
           </h3>
           <div className="max-w-xs p-4 rounded-lg border border-border bg-surface">
             <p className="text-sm text-text-secondary">
-              El componente CustomMultiSelect se implementa como dropdown personalizado con checkboxes.
-              Ver implementacion en <code className="text-xs bg-muted px-1 rounded font-mono">CustomMultiSelect/</code>.
+              El componente CustomMultiSelect se implementa como dropdown
+              personalizado con checkboxes. Ver implementacion en{" "}
+              <code className="text-xs bg-muted px-1 rounded font-mono">
+                CustomMultiSelect/
+              </code>
+              .
             </p>
           </div>
         </div>

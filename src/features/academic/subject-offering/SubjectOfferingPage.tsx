@@ -51,7 +51,10 @@ export default function SubjectOfferingsPage() {
     permissions,
     SUBJECT_OFFERING_PERMISSIONS.CREATE,
   );
-  const canEdit = hasPermission(permissions, SUBJECT_OFFERING_PERMISSIONS.UPDATE);
+  const canEdit = hasPermission(
+    permissions,
+    SUBJECT_OFFERING_PERMISSIONS.UPDATE,
+  );
   const canDelete = hasPermission(
     permissions,
     SUBJECT_OFFERING_PERMISSIONS.DELETE,
@@ -60,8 +63,9 @@ export default function SubjectOfferingsPage() {
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
 
-  const [deletingEntity, setDeletingEntity] =
-    useState<SubjectOfferingT | null>(null);
+  const [deletingEntity, setDeletingEntity] = useState<SubjectOfferingT | null>(
+    null,
+  );
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const openViewModal = useCallback((offering: SubjectOfferingT) => {

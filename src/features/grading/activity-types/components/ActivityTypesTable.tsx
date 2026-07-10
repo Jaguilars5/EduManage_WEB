@@ -61,7 +61,7 @@ export const ActivityTypesTable: React.FC<ActivityTypesTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData();
+    fetchData({ page: 1, pageSize });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearch = useCallback(
@@ -72,19 +72,19 @@ export const ActivityTypesTable: React.FC<ActivityTypesTableProps> = ({
       setHasSearched(true);
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
-        fetchData({ page: 1, search: v || undefined });
+        fetchData({ page: 1, pageSize, search: v || undefined });
       }, 400);
     },
-    [fetchData],
+    [fetchData, pageSize],
   );
 
   const handleOrdering = useCallback(
     (value: ActivityTypeOrderingT) => {
       setOrdering(value);
       setPage(1);
-      fetchData({ page: 1, ordering: value });
+      fetchData({ page: 1, pageSize, ordering: value });
     },
-    [fetchData],
+    [fetchData, pageSize],
   );
 
   const hasNextPage = totalCount > page * pageSize;
@@ -193,7 +193,7 @@ export const ActivityTypesTable: React.FC<ActivityTypesTableProps> = ({
         hasNextPage={hasNextPage}
         onPageChange={(np) => {
           setPage(np);
-          fetchData({ page: np });
+          fetchData({ page: np, pageSize });
         }}
         onPageSizeChange={(ns) => {
           setPageSize(ns);

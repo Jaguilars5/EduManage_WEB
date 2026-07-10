@@ -57,7 +57,9 @@ export const useQualitativeScalesController = () => {
   );
 
   const updateQualitativeScale = useCallback(
-    async (params: QualitativeScaleUpdateParamsT): Promise<QualitativeScaleT> => {
+    async (
+      params: QualitativeScaleUpdateParamsT,
+    ): Promise<QualitativeScaleT> => {
       try {
         const updated = await qualitativeScaleService.update(params);
         dispatch(entityUpdated(updated));
@@ -72,7 +74,9 @@ export const useQualitativeScalesController = () => {
   );
 
   const deleteQualitativeScale = useCallback(
-    async (params: QualitativeScaleDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: QualitativeScaleDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await qualitativeScaleService.softDelete(params);
         if (response.is_active === false) {

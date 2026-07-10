@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import {
-  isSoftDeleteSuccessful,
-  requiresConfirmation,
-} from "@shared/types/soft-delete.types";
+import { isSoftDeleteSuccessful, requiresConfirmation } from "@shared/types/soft-delete.types";
 
 import type {
   SoftDeleteParamsT,
@@ -11,12 +8,7 @@ import type {
 } from "@shared/types/soft-delete.types";
 
 export type SoftDeletePhase =
-  | "idle"
-  | "probing"
-  | "confirm"
-  | "deactivating"
-  | "done"
-  | "error";
+  "idle" | "probing" | "confirm" | "deactivating" | "done" | "error";
 
 interface UseSoftDeleteFlowArgs {
   isOpen: boolean;

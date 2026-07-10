@@ -14,9 +14,7 @@ export const ANALYTICS_ENDPOINTS = {
   DASHBOARD_SECTION_SUMMARY: (sectionId: number) =>
     `/api/analytics/dashboard/section_summary/?section_id=${sectionId}`,
   DASHBOARD_ENROLLMENT_TREND: (schoolYearId?: number) => {
-    const qs = schoolYearId
-      ? `?school_year_id=${schoolYearId}`
-      : "";
+    const qs = schoolYearId ? `?school_year_id=${schoolYearId}` : "";
     return `/api/analytics/dashboard/enrollment_trend/${qs}`;
   },
   DASHBOARD_ENROLLMENT_COMPARISON: () =>
@@ -32,10 +30,12 @@ export const ANALYTICS_ENDPOINTS = {
     include_special_needs_gap?: boolean;
   }) => {
     const qs = new URLSearchParams({ period_id: String(params.period_id) });
-    if (params.school_year_id) qs.set("school_year_id", String(params.school_year_id));
+    if (params.school_year_id)
+      qs.set("school_year_id", String(params.school_year_id));
     if (params.include_risk_by_city) qs.set("include_risk_by_city", "true");
     if (params.include_risk_by_parish) qs.set("include_risk_by_parish", "true");
-    if (params.include_special_needs_gap) qs.set("include_special_needs_gap", "true");
+    if (params.include_special_needs_gap)
+      qs.set("include_special_needs_gap", "true");
     return `/api/analytics/dashboard/director_dashboard/?${qs.toString()}`;
   },
   DASHBOARD_TEACHER: (params: { period_id: number }) => {

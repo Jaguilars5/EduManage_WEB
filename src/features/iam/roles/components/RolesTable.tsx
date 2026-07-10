@@ -65,7 +65,10 @@ export const RolesTable: React.FC<Props> = ({
       loadData({
         page: overrides?.page ?? page,
         pageSize: overrides?.pageSize ?? pageSize,
-        search: overrides?.search !== undefined ? overrides.search : search || undefined,
+        search:
+          overrides?.search !== undefined
+            ? overrides.search
+            : search || undefined,
         ordering: overrides?.ordering ?? ordering,
         filters: overrides?.filters ?? buildFilters(),
       });
@@ -101,13 +104,10 @@ export const RolesTable: React.FC<Props> = ({
     [fetchData],
   );
 
-  const handleIsActiveChange = useCallback(
-    (option: SelectOptionT) => {
-      setIsActiveFilter(option.value as string);
-      setPage(1);
-    },
-    [],
-  );
+  const handleIsActiveChange = useCallback((option: SelectOptionT) => {
+    setIsActiveFilter(option.value as string);
+    setPage(1);
+  }, []);
 
   useEffect(() => {
     fetchData({ page: 1 });
@@ -117,7 +117,11 @@ export const RolesTable: React.FC<Props> = ({
 
   const columns: TableColumnProps<RoleT>[] = [
     { key: "name", label: "Nombre", className: tableFirstColumnClassname },
-    { key: "description", label: "Descripción", className: tableColumnsClassname },
+    {
+      key: "description",
+      label: "Descripción",
+      className: tableColumnsClassname,
+    },
     {
       key: "is_active",
       label: "Estado",

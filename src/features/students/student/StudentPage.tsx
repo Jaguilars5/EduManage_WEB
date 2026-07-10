@@ -2,13 +2,10 @@ import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useAppSelector } from "@shared/redux/hooks";
 import { selectUserPermissions } from "@features/auth/auth.slice";
-import { hasPermission } from "@shared/utils/permissions";
-import { STUDENT_PERMISSIONS } from "./student.constants";
-
 import { STUDENTS_ROUTES } from "@features/students/students.routes";
-import type { StudentT } from "./student.types";
+import { useAppSelector } from "@shared/redux/hooks";
+import { hasPermission } from "@shared/utils/permissions";
 
 import { StudentDeleteModal } from "./components/StudentDeleteModal";
 import { StudentFormModal } from "./components/StudentFormModal";
@@ -16,6 +13,9 @@ import { StudentTable } from "./components/StudentTable";
 import { StudentViewModal } from "./components/StudentViewModal";
 import { useStudentController } from "./hooks/useStudentController";
 import { useStudentForm } from "./hooks/useStudentForm";
+import { STUDENT_PERMISSIONS } from "./student.constants";
+
+import type { StudentT } from "./student.types";
 
 export default function StudentsPage() {
   const navigate = useNavigate();
@@ -63,9 +63,7 @@ export default function StudentsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-text">
-            Estudiantes
-          </h1>
+          <h1 className="text-2xl font-extrabold text-text">Estudiantes</h1>
           <p className="mt-1 text-sm text-text-secondary">
             Gestiona los estudiantes
           </p>

@@ -1,5 +1,5 @@
 import { Loader2, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { inputClassname } from "@app/styles/styles";
 import { CustomInput } from "@shared/components/Form";
@@ -25,13 +25,6 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
 }) => {
   const [dueDate, setDueDate] = useState(gradingContext.dueDate);
   const [reason, setReason] = useState("");
-
-  useEffect(() => {
-    if (isOpen) {
-      setDueDate(gradingContext.dueDate);
-      setReason("");
-    }
-  }, [isOpen, gradingContext.dueDate]);
 
   if (!isOpen) return null;
 
@@ -71,8 +64,8 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4 px-5 py-4">
           <p className="text-sm text-text-secondary">
             El cambio quedará registrado en el historial. La nueva fecha debe
-            estar dentro del período «{gradingContext.periodName}» (
-            {minDate} — {maxDate}).
+            estar dentro del período «{gradingContext.periodName}» ({minDate} —{" "}
+            {maxDate}).
           </p>
 
           <CustomInput

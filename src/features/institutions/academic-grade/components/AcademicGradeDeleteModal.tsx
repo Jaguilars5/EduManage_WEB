@@ -44,7 +44,10 @@ export const AcademicGradeDeleteModal: React.FC<
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/40" onClick={!isBusy ? handleClose : undefined} />
+      <div
+        className="absolute inset-0 bg-black/40"
+        onClick={!isBusy ? handleClose : undefined}
+      />
       <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h3 className="text-lg font-semibold text-text">
@@ -69,7 +72,9 @@ export const AcademicGradeDeleteModal: React.FC<
           {phase === "probing" && (
             <div className="flex flex-col items-center gap-4 py-6 text-center">
               <Loader2 className="size-10 animate-spin text-primary" />
-              <p className="text-sm text-text-secondary">Verificando registros relacionados...</p>
+              <p className="text-sm text-text-secondary">
+                Verificando registros relacionados...
+              </p>
             </div>
           )}
 
@@ -85,7 +90,9 @@ export const AcademicGradeDeleteModal: React.FC<
                   <span className="font-semibold">{academicGrade.name}</span>?
                 </p>
                 {academicGrade.code && (
-                  <p className="text-xs text-text-secondary">{academicGrade.code}</p>
+                  <p className="text-xs text-text-secondary">
+                    {academicGrade.code}
+                  </p>
                 )}
                 {message && (
                   <p className="text-sm text-text-secondary bg-surface-secondary p-3 rounded-lg">
@@ -105,7 +112,9 @@ export const AcademicGradeDeleteModal: React.FC<
           {phase === "deactivating" && (
             <div className="flex flex-col items-center gap-4 py-6 text-center">
               <Loader2 className="size-10 animate-spin text-danger" />
-              <p className="text-sm text-text-secondary">Desactivando registro y dependencias...</p>
+              <p className="text-sm text-text-secondary">
+                Desactivando registro y dependencias...
+              </p>
             </div>
           )}
 
@@ -117,7 +126,8 @@ export const AcademicGradeDeleteModal: React.FC<
               </span>
               <div>
                 <p className="text-sm text-text font-medium">
-                  <span className="font-semibold">{academicGrade.name}</span> desactivado
+                  <span className="font-semibold">{academicGrade.name}</span>{" "}
+                  desactivado
                 </p>
                 {deactivatedRecords !== null && deactivatedRecords > 0 && (
                   <p className="text-xs text-text-secondary mt-1">
@@ -135,7 +145,9 @@ export const AcademicGradeDeleteModal: React.FC<
                 <XCircle className="size-6" />
               </span>
               <div>
-                <p className="text-sm text-text font-medium">No se pudo desactivar</p>
+                <p className="text-sm text-text font-medium">
+                  No se pudo desactivar
+                </p>
                 {errorMsg && (
                   <p className="text-xs text-text-secondary mt-1">{errorMsg}</p>
                 )}

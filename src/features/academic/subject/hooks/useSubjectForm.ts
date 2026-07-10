@@ -49,7 +49,10 @@ export const useSubjectForm = ({ create, update }: UseSubjectFormArgs) => {
         }
         setSubmitErrors(response.errors);
       } else {
-        const response = await unwrapMutation({ name, code, is_active: true }, create);
+        const response = await unwrapMutation(
+          { name, code, is_active: true },
+          create,
+        );
         if (response.ok) {
           closeModal();
           return;

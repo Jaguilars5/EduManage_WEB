@@ -11,7 +11,10 @@ import type { NotificationT } from "../notification.types";
 function NotificationIcon({
   notification_type,
   className,
-}: { notification_type: string; className?: string }) {
+}: {
+  notification_type: string;
+  className?: string;
+}) {
   switch (notification_type) {
     case "ACTIVITY_CREATED":
       return <ClipboardList className={className} />;
@@ -87,8 +90,15 @@ function NotificationItem({
 }
 
 export function NotificationDropdown() {
-  const { notifications, loading, isOpen, loadNotifications, markRead, markAllRead, closePanel } =
-    useNotificationController();
+  const {
+    notifications,
+    loading,
+    isOpen,
+    loadNotifications,
+    markRead,
+    markAllRead,
+    closePanel,
+  } = useNotificationController();
 
   const panelRef = useRef<HTMLDivElement>(null);
 

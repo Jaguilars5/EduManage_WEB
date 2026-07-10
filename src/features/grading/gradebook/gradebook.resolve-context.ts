@@ -6,7 +6,10 @@ import {
 
 import { evaluativeActivityService } from "../evaluative-activities/evaluative-activities.service";
 
-import type { GradingContextT, TakeByActivityResponseT } from "./gradebook.types";
+import type {
+  GradingContextT,
+  TakeByActivityResponseT,
+} from "./gradebook.types";
 
 type RosterPeriodT = TakeByActivityResponseT["academic_period"];
 type RosterActivityT = TakeByActivityResponseT["evaluative_activity"];
@@ -38,11 +41,7 @@ export async function resolveGradingContext(
   rosterActivity?: RosterActivityT,
   rosterPeriod?: RosterPeriodT,
 ): Promise<GradingContextT> {
-  if (
-    rosterPeriod?.id &&
-    rosterActivity?.due_date &&
-    rosterActivity.id
-  ) {
+  if (rosterPeriod?.id && rosterActivity?.due_date && rosterActivity.id) {
     return buildGradingContext(
       {
         id: rosterActivity.id,

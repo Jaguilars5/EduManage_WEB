@@ -3,7 +3,10 @@ import { useCallback, useState } from "react";
 import { unwrapMutation } from "@shared/utils/validationErrors";
 
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
-import type { BlockComponentT, BlockComponentFormValues } from "../block-components.types";
+import type {
+  BlockComponentT,
+  BlockComponentFormValues,
+} from "../block-components.types";
 import type { useBlockComponentsController } from "./useBlockComponentsController";
 
 export type BCControllerT = ReturnType<typeof useBlockComponentsController>;
@@ -41,7 +44,10 @@ export const useBlockComponentsForm = ({ create, update }: UseFormArgs) => {
       if (editing) {
         const { code, name, internal_weight, evaluation_block } = values;
         const response = await unwrapMutation(
-          { id: editing.id, data: { code, name, internal_weight, evaluation_block } },
+          {
+            id: editing.id,
+            data: { code, name, internal_weight, evaluation_block },
+          },
           update,
         );
         if (response.ok) {

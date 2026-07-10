@@ -93,7 +93,9 @@ export const useAcademicPeriodController = () => {
   );
 
   const deleteAcademicPeriod = useCallback(
-    async (params: AcademicPeriodDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: AcademicPeriodDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await academicPeriodService.softDelete(params);
         if (response.is_active === false) {

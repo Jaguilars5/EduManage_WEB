@@ -5,6 +5,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { useAcademicPeriodController } from "@features/academic/academic-period";
+import type { AcademicPeriodT } from "@features/academic/academic-period";
 import { useTeacherDashboard } from "@features/analytics";
 import { Badge } from "@shared/components/Badge";
 import { PageHeader } from "@shared/components/PageHeader";
@@ -29,7 +30,9 @@ export function TeacherDashboard({ userName = "" }: TeacherDashboardProps) {
     if (academicPeriods.length === 0) return null;
     const now = new Date();
     return (
-      academicPeriods.find((p: any) => p.is_active && new Date(p.start_date) <= now)?.id ??
+      academicPeriods.find(
+        (p: AcademicPeriodT) => p.is_active && new Date(p.start_date) <= now,
+      )?.id ??
       academicPeriods[0]?.id ??
       null
     );
@@ -114,7 +117,7 @@ export function TeacherDashboard({ userName = "" }: TeacherDashboardProps) {
             className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             disabled={isLoading || academicPeriods.length === 0}
           >
-            {academicPeriods.map((p: any) => (
+            {academicPeriods.map((p: AcademicPeriodT) => (
               <option key={p.id} value={p.id}>
                 {p.name} {p.is_active ? "· activo" : ""}
               </option>
@@ -251,7 +254,9 @@ export function TeacherDashboard({ userName = "" }: TeacherDashboardProps) {
                         <p className="font-medium text-text">
                           {sec.section_name}
                         </p>
-                        <p className="text-xs text-text-secondary">{sec.subject}</p>
+                        <p className="text-xs text-text-secondary">
+                          {sec.subject}
+                        </p>
                       </div>
                       <div className="text-right text-xs text-text-secondary">
                         <p>{sec.total_students} estud.</p>

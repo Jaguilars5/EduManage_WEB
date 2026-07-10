@@ -69,7 +69,10 @@ export const useTeachersForm = ({ create, update }: UseFormArgs) => {
       if (!editingItem) return;
       setSubmitErrors({ general: [], validation: {} });
       const result = await unwrapMutation(
-        { id: editingItem.id, data: { email: values.email, role_id: values.role_id } },
+        {
+          id: editingItem.id,
+          data: { email: values.email, role_id: values.role_id },
+        },
         update,
       );
       if (result.ok) {

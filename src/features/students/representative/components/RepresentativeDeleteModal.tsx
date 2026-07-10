@@ -64,7 +64,7 @@ export const RepresentativeDeleteModal: React.FC<
           )}
           {phase === "confirm" && (
             <div className="flex flex-col items-center gap-4 py-2 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-amber-50 text-amber-500">
+              <span className="flex size-12 items-center justify-center rounded-full bg-warning-bg text-warning">
                 <AlertTriangle className="size-6" />
               </span>
               <div>
@@ -75,7 +75,7 @@ export const RepresentativeDeleteModal: React.FC<
                   {entity.names} {entity.last_names}
                 </p>
                 {affectedRecords !== null && affectedRecords > 0 && (
-                  <p className="mt-3 text-sm text-amber-700 bg-amber-50 rounded-lg px-3 py-2">
+                  <p className="mt-3 text-sm text-warning bg-warning-bg rounded-lg px-3 py-2">
                     Se desactivarán {affectedRecords} registro
                     {affectedRecords === 1 ? "" : "s"} relacionado
                     {affectedRecords === 1 ? "" : "s"}.
@@ -86,13 +86,13 @@ export const RepresentativeDeleteModal: React.FC<
           )}
           {phase === "deactivating" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
-              <Loader2 className="size-8 animate-spin text-red-500" />
+              <Loader2 className="size-8 animate-spin text-danger" />
               <p className="text-sm text-text-secondary">Desactivando...</p>
             </div>
           )}
           {phase === "done" && (
             <div className="flex flex-col items-center gap-4 py-2 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
+              <span className="flex size-12 items-center justify-center rounded-full bg-success-bg text-success">
                 <CheckCircle2 className="size-6" />
               </span>
               <div>
@@ -111,11 +111,11 @@ export const RepresentativeDeleteModal: React.FC<
           )}
           {phase === "error" && (
             <div className="flex flex-col items-center gap-4 py-2 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-500">
+              <span className="flex size-12 items-center justify-center rounded-full bg-danger-bg text-danger">
                 <X className="size-6" />
               </span>
               <div>
-                <p className="text-sm font-medium text-red-700">
+                <p className="text-sm font-medium text-danger">
                   {errorMsg ?? "Error al desactivar"}
                 </p>
               </div>

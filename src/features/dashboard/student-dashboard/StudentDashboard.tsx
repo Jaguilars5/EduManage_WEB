@@ -128,10 +128,8 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
         })}
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <h3 className="font-bold text-text">
-            Resumen de Calificaciones
-          </h3>
+        <div className="rounded-xl border border-border bg-surface p-5">
+          <h3 className="font-bold text-text">Resumen de Calificaciones</h3>
           {subjects.length === 0 ? (
             <p className="mt-4 text-sm text-text-muted">
               Sin calificaciones registradas
@@ -168,7 +166,7 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
             </div>
           )}
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-border bg-surface p-5">
           <h3 className="font-bold text-text">Resumen de Asistencia</h3>
           {attendanceSummary.total === 0 ? (
             <p className="mt-4 text-sm text-text-muted">
@@ -189,7 +187,9 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
                   <p className="text-xl font-extrabold text-attendance-absent">
                     {attendanceSummary.absent}
                   </p>
-                  <p className="text-xs font-medium text-attendance-absent">Ausencias</p>
+                  <p className="text-xs font-medium text-attendance-absent">
+                    Ausencias
+                  </p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -197,13 +197,17 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
                   <p className="text-xl font-extrabold text-attendance-late">
                     {attendanceSummary.late}
                   </p>
-                  <p className="text-xs font-medium text-attendance-late">Atrasos</p>
+                  <p className="text-xs font-medium text-attendance-late">
+                    Atrasos
+                  </p>
                 </div>
                 <div className="rounded-lg border border-attendance-justified/30 bg-attendance-justified-bg p-3 text-center">
                   <p className="text-xl font-extrabold text-attendance-justified">
                     {attendanceSummary.justified}
                   </p>
-                  <p className="text-xs font-medium text-attendance-justified">Justificados</p>
+                  <p className="text-xs font-medium text-attendance-justified">
+                    Justificados
+                  </p>
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-3">
@@ -216,7 +220,9 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
               </div>
               <div className="mt-3">
                 <div className="flex items-center justify-between text-sm mb-1">
-                  <span className="text-text-secondary">Tasa de asistencia</span>
+                  <span className="text-text-secondary">
+                    Tasa de asistencia
+                  </span>
                   <span className="font-semibold text-text">
                     {attendanceRate}%
                   </span>

@@ -60,9 +60,7 @@ export default function GradebookPage() {
         {loaded && (
           <div className="flex items-center gap-3">
             <span className="text-sm text-text-secondary">
-              <span className="font-semibold text-text">
-                {roster.length}
-              </span>{" "}
+              <span className="font-semibold text-text">{roster.length}</span>{" "}
               estudiantes
               {gradedCount > 0 && (
                 <>
@@ -216,6 +214,7 @@ export default function GradebookPage() {
 
       {gradingContext && (
         <ExtendDueDateModal
+          key={`${extendDueDateOpen}-${gradingContext.dueDate}`}
           isOpen={extendDueDateOpen}
           gradingContext={gradingContext}
           saving={extendingDueDate}

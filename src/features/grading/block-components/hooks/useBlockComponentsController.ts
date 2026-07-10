@@ -75,7 +75,9 @@ export const useBlockComponentsController = () => {
   );
 
   const deleteItem = useCallback(
-    async (params: BlockComponentDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: BlockComponentDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await blockComponentService.softDelete(params);
         if (response.is_active === false) {
@@ -103,4 +105,6 @@ export const useBlockComponentsController = () => {
   };
 };
 
-export type BlockComponentsControllerT = ReturnType<typeof useBlockComponentsController>;
+export type BlockComponentsControllerT = ReturnType<
+  typeof useBlockComponentsController
+>;

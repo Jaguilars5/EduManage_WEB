@@ -4,9 +4,7 @@ import { unwrapMutation } from "@shared/utils/validationErrors";
 
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
-import type {
-  TeacherSubjectSectionControllerT,
-} from "./useTeacherSubjectSectionController";
+import type { TeacherSubjectSectionControllerT } from "./useTeacherSubjectSectionController";
 import type {
   TeacherSubjectSectionFormValues,
   TeacherSubjectSectionT,
@@ -48,7 +46,10 @@ export const useTeacherSubjectSectionForm = ({
       const { user, subject_offering, is_active } = values;
       if (editingTeacherSubjectSection) {
         const result = await unwrapMutation(
-          { id: editingTeacherSubjectSection.id, data: { user, subject_offering, is_active } },
+          {
+            id: editingTeacherSubjectSection.id,
+            data: { user, subject_offering, is_active },
+          },
           update,
         );
         if (result.ok) {
@@ -57,10 +58,7 @@ export const useTeacherSubjectSectionForm = ({
         }
         setSubmitErrors(result.errors);
       } else {
-        const result = await unwrapMutation(
-          { user, subject_offering },
-          create,
-        );
+        const result = await unwrapMutation({ user, subject_offering }, create);
         if (result.ok) {
           closeModal();
           return;

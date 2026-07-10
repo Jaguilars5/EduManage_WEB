@@ -17,12 +17,18 @@ interface TeacherSubjectSectionDeleteModalProps {
 export const TeacherSubjectSectionDeleteModal: React.FC<
   TeacherSubjectSectionDeleteModalProps
 > = ({ isOpen, entity, onClose, onSoftDelete }) => {
-  const { phase, message, affectedRecords, deactivatedRecords, errorMsg, confirm } =
-    useSoftDeleteFlow({
-      isOpen,
-      id: entity?.id ?? null,
-      softDelete: onSoftDelete,
-    });
+  const {
+    phase,
+    message,
+    affectedRecords,
+    deactivatedRecords,
+    errorMsg,
+    confirm,
+  } = useSoftDeleteFlow({
+    isOpen,
+    id: entity?.id ?? null,
+    softDelete: onSoftDelete,
+  });
 
   if (!isOpen || !entity) return null;
 
@@ -50,7 +56,9 @@ export const TeacherSubjectSectionDeleteModal: React.FC<
           {phase === "probing" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <Loader2 className="size-8 animate-spin text-primary" />
-              <p className="text-sm text-text-secondary">Verificando registros relacionados...</p>
+              <p className="text-sm text-text-secondary">
+                Verificando registros relacionados...
+              </p>
             </div>
           )}
 
@@ -68,7 +76,9 @@ export const TeacherSubjectSectionDeleteModal: React.FC<
                 </p>
                 {affectedRecords !== null && affectedRecords > 0 && (
                   <p className="mt-3 text-sm text-warning bg-warning-bg rounded-lg px-3 py-2">
-                    Se desactivarán {affectedRecords} registro{affectedRecords === 1 ? "" : "s"} relacionado{affectedRecords === 1 ? "" : "s"}.
+                    Se desactivarán {affectedRecords} registro
+                    {affectedRecords === 1 ? "" : "s"} relacionado
+                    {affectedRecords === 1 ? "" : "s"}.
                   </p>
                 )}
               </div>
@@ -78,7 +88,9 @@ export const TeacherSubjectSectionDeleteModal: React.FC<
           {phase === "deactivating" && (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <Loader2 className="size-8 animate-spin text-danger" />
-              <p className="text-sm text-text-secondary">Desactivando asignacion...</p>
+              <p className="text-sm text-text-secondary">
+                Desactivando asignacion...
+              </p>
             </div>
           )}
 
@@ -93,7 +105,9 @@ export const TeacherSubjectSectionDeleteModal: React.FC<
                 </p>
                 {deactivatedRecords !== null && deactivatedRecords > 0 && (
                   <p className="mt-1 text-sm text-text-secondary">
-                    {deactivatedRecords} registro{deactivatedRecords === 1 ? "" : "s"} desactivado{deactivatedRecords === 1 ? "" : "s"}.
+                    {deactivatedRecords} registro
+                    {deactivatedRecords === 1 ? "" : "s"} desactivado
+                    {deactivatedRecords === 1 ? "" : "s"}.
                   </p>
                 )}
               </div>

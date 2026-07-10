@@ -14,7 +14,8 @@ export default function StudentConductPage({
   studentId,
   embedded = false,
 }: StudentConductPageProps = {}) {
-  const { evaluations, incidents, loading, error } = useStudentConduct(studentId);
+  const { evaluations, incidents, loading, error } =
+    useStudentConduct(studentId);
 
   if (loading) {
     return (
@@ -38,7 +39,11 @@ export default function StudentConductPage({
         </div>
       )}
 
-      {error && <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">{error}</div>}
+      {error && (
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
+          {error}
+        </div>
+      )}
 
       {!loading && evaluations.length === 0 && incidents.length === 0 && (
         <div className="rounded-xl border border-border bg-surface py-16 text-center text-sm text-text-secondary">
@@ -63,7 +68,8 @@ export default function StudentConductPage({
               </div>
               {e.general_observation && (
                 <p className="text-sm text-text-secondary">
-                  <span className="font-semibold">Observación:</span> {e.general_observation}
+                  <span className="font-semibold">Observación:</span>{" "}
+                  {e.general_observation}
                 </p>
               )}
             </div>
@@ -74,16 +80,25 @@ export default function StudentConductPage({
       {incidents.length > 0 && (
         <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
           <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-text-secondary">
-            <AlertTriangle className="size-4 text-red-500" />
+            <AlertTriangle className="size-4 text-danger" />
             Incidentes Registrados
           </h3>
           <div className="mt-4 space-y-3">
             {incidents.map((inc) => (
-              <div key={inc.id} className="flex items-start gap-3 rounded-lg border border-border p-3">
-                <span className={`mt-1 size-2 shrink-0 rounded-full ${severityDot(inc.severity_name)}`} />
+              <div
+                key={inc.id}
+                className="flex items-start gap-3 rounded-lg border border-border p-3"
+              >
+                <span
+                  className={`mt-1 size-2 shrink-0 rounded-full ${severityDot(inc.severity_name)}`}
+                />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-text">{inc.incident_type_name}</p>
-                  <p className="text-xs text-text-secondary">{inc.incident_date}</p>
+                  <p className="text-sm font-medium text-text">
+                    {inc.incident_type_name}
+                  </p>
+                  <p className="text-xs text-text-secondary">
+                    {inc.incident_date}
+                  </p>
                 </div>
                 <Badge className={severityBadge(inc.severity_name)}>
                   {inc.severity_name}
@@ -94,9 +109,10 @@ export default function StudentConductPage({
         </div>
       )}
 
-      <div className="rounded-lg bg-blue-50 p-3 text-xs text-blue-700">
+      <div className="rounded-lg bg-info-bg p-3 text-xs text-info">
         <Info className="mr-1 inline size-3" />
-        Los incidentes y evaluaciones aquí mostrados corresponden a tu registro académico general.
+        Los incidentes y evaluaciones aquí mostrados corresponden a tu registro
+        académico general.
       </div>
     </div>
   );

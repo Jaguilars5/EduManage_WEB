@@ -45,10 +45,30 @@ const TOAST_VARIANTS: {
   icon: string;
   iconClass: string;
 }[] = [
-  { variant: "success", className: "bg-success text-white", icon: "✓", iconClass: "text-white" },
-  { variant: "error", className: "bg-danger text-white", icon: "!", iconClass: "text-white" },
-  { variant: "warning", className: "bg-warning text-white", icon: "!", iconClass: "text-white" },
-  { variant: "info", className: "bg-info text-white", icon: "i", iconClass: "text-white" },
+  {
+    variant: "success",
+    className: "bg-success text-white",
+    icon: "✓",
+    iconClass: "text-white",
+  },
+  {
+    variant: "error",
+    className: "bg-danger text-white",
+    icon: "!",
+    iconClass: "text-white",
+  },
+  {
+    variant: "warning",
+    className: "bg-warning text-white",
+    icon: "!",
+    iconClass: "text-white",
+  },
+  {
+    variant: "info",
+    className: "bg-info text-white",
+    icon: "i",
+    iconClass: "text-white",
+  },
 ];
 
 export const AlertShowcase = memo(function AlertShowcase() {
@@ -62,23 +82,29 @@ export const AlertShowcase = memo(function AlertShowcase() {
             Alerts
           </h3>
           <div className="space-y-3">
-            {ALERT_VARIANTS.map(({ variant, className, borderClass, icon, iconClass }) => (
-              <div
-                key={variant}
-                className={`flex items-start gap-3 rounded-lg border-l-4 p-4 ${className} ${borderClass}`}
-                role="alert"
-              >
-                <span className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${iconClass}`}>
-                  {icon}
-                </span>
-                <div>
-                  <p className="text-sm font-medium text-text capitalize">{variant}</p>
-                  <p className="text-xs text-text-secondary mt-1">
-                    Este es un mensaje de alerta de tipo {variant}.
-                  </p>
+            {ALERT_VARIANTS.map(
+              ({ variant, className, borderClass, icon, iconClass }) => (
+                <div
+                  key={variant}
+                  className={`flex items-start gap-3 rounded-lg border-l-4 p-4 ${className} ${borderClass}`}
+                  role="alert"
+                >
+                  <span
+                    className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${iconClass}`}
+                  >
+                    {icon}
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-text capitalize">
+                      {variant}
+                    </p>
+                    <p className="text-xs text-text-secondary mt-1">
+                      Este es un mensaje de alerta de tipo {variant}.
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
         </div>
 
@@ -94,7 +120,9 @@ export const AlertShowcase = memo(function AlertShowcase() {
                 role="alert"
                 aria-live="polite"
               >
-                <span className={`flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${iconClass}`}>
+                <span
+                  className={`flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${iconClass}`}
+                >
                   {icon}
                 </span>
                 <p className="text-sm font-medium text-white flex-1">
@@ -103,7 +131,10 @@ export const AlertShowcase = memo(function AlertShowcase() {
                   {variant === "warning" && "Advertencia: revise los datos"}
                   {variant === "info" && "Informacion actualizada"}
                 </p>
-                <button className="text-white/80 hover:text-white text-sm" aria-label="Cerrar">
+                <button
+                  className="text-white/80 hover:text-white text-sm"
+                  aria-label="Cerrar"
+                >
                   x
                 </button>
               </div>

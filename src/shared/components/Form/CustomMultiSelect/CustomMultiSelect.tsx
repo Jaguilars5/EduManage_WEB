@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useClickOutside } from "./useClickOutside";
 
@@ -44,10 +44,7 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filteredOptions, setFilteredOptions] = useState(options);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const [selectedOptions, setSelectedOptions] = useState<SelectOptionT[]>([]);
-
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -58,19 +55,21 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
   const iconColor = className.select
     ?.split(" ")
     .find(
-      (classItem) => classItem.startsWith("border-") && classItem !== "border"
+      (classItem) => classItem.startsWith("border-") && classItem !== "border",
     )
     ?.replace("border-", "text-");
 
-  // Sincronizar el estado inicial con las opciones seleccionadas desde `value`.
-  useEffect(() => {
-    const initialSelected = options.filter((opt) => value.includes(opt.value));
-    setSelectedOptions(initialSelected);
-  }, [value, options]);
+  const selectedOptions = useMemo(
+    () => options.filter((opt) => value.includes(opt.value)),
+    [options, value],
+  );
 
-  useEffect(() => {
-    setFilteredOptions(options);
-  }, [options]);
+  const filteredOptions = useMemo(() => {
+    if (!searchTerm) return options;
+    return options.filter((option) =>
+      option.label.toLowerCase().includes(searchTerm.toLowerCase()),
+    );
+  }, [options, searchTerm]);
 
   useClickOutside({
     ref: containerRef,
@@ -80,24 +79,16 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const inputValue = e.target.value;
     setSearchTerm(inputValue);
-    const filtered = options.filter((option) =>
-      option.label.toLowerCase().includes(inputValue.toLowerCase())
-    );
-    setFilteredOptions(filtered);
     setIsOpen(true);
     setHighlightedIndex(-1);
   };
 
   const toggleSelectOption = (option: SelectOptionT): void => {
-    let updatedSelectedOptions: SelectOptionT[];
-    if (selectedOptions.find((opt) => opt.value === option.value)) {
-      updatedSelectedOptions = selectedOptions.filter(
-        (opt) => opt.value !== option.value
-      );
-    } else {
-      updatedSelectedOptions = [...selectedOptions, option];
-    }
-    setSelectedOptions(updatedSelectedOptions);
+    const updatedSelectedOptions = selectedOptions.some(
+      (opt) => opt.value === option.value,
+    )
+      ? selectedOptions.filter((opt) => opt.value !== option.value)
+      : [...selectedOptions, option];
     onChange(updatedSelectedOptions);
   };
 
@@ -111,7 +102,7 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
           setIsOpen(true);
         } else {
           setHighlightedIndex((prev) =>
-            prev < filteredOptions.length - 1 ? prev + 1 : prev
+            prev < filteredOptions.length - 1 ? prev + 1 : prev,
           );
         }
         break;
@@ -169,8 +160,8 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
     }
     if (helperText) {
       return (
-          <p
-            className="mt-1 text-sm text-text-muted"
+        <p
+          className="mt-1 text-sm text-text-muted"
           id={`${selectId}-description`}
         >
           {helperText}
@@ -184,10 +175,7 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
     <div ref={containerRef} className={className.container || "w-full"}>
       {label && (
         <label
-          className={
-            className.label ||
-            "block text-sm font-medium text-text"
-          }
+          className={className.label || "block text-sm font-medium text-text"}
           htmlFor={selectId}
         >
           {label}
@@ -251,16 +239,16 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
           <ul
             ref={listRef}
             aria-label={label || "Opciones"}
-            className="absolute left-0 right-0 z-10 mt-1 max-h-60 overflow-y-auto rounded border bg-white shadow-lg"
+            className="absolute left-0 right-0 z-10 mt-1 max-h-60 overflow-y-auto rounded border border-border bg-surface shadow-lg"
             id={listboxId}
             role="listbox"
           >
             {loadingOptions ? (
-              <li className="flex items-center justify-center p-2 text-slate-500">
+              <li className="flex items-center justify-center p-2 text-text-muted">
                 Cargando...
               </li>
             ) : filteredOptions.length === 0 ? (
-              <li className="p-2 text-center text-slate-500">
+              <li className="p-2 text-center text-text-muted">
                 No hay resultados
               </li>
             ) : (
@@ -268,15 +256,15 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
                 <li
                   key={option.value}
                   aria-selected={selectedOptions.some(
-                    (opt) => opt.value === option.value
+                    (opt) => opt.value === option.value,
                   )}
                   className={`flex cursor-pointer items-center p-2 ${
                     selectedOptions.some((opt) => opt.value === option.value)
-                                             ? "bg-primary-soft"
+                      ? "bg-primary-soft"
                       : ""
                   } ${
                     highlightedIndex === index ? "bg-primary-soft/50" : ""
-                  } hover:bg-slate-100`}
+                  } hover:bg-muted`}
                   id={`${selectId}-option-${index}`}
                   role="option"
                   onClick={() => toggleSelectOption(option)}

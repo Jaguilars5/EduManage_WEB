@@ -6,7 +6,7 @@ import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { PROTECTED_ROUTES } from "@app/routes";
-import { toast } from "@shared/components/Toast";
+import { toast } from "@shared/components/toastUtils";
 
 import { ENGINE_OPTIONS, PRESET_OPTIONS, WEIGHT_SUM } from "./scoring-config.constants";
 import { useScoringConfigController } from "./scoring-config.controller";
@@ -45,8 +45,15 @@ const PRESET_LABELS: Record<string, string> = {
 
 export default function ScoringConfigPage() {
   const navigate = useNavigate();
-  const { config, isLoading, error, loadConfig, save, applyPreset, resetError } =
-    useScoringConfigController();
+  const {
+    config,
+    isLoading,
+    error,
+    loadConfig,
+    save,
+    applyPreset,
+    resetError,
+  } = useScoringConfigController();
 
   useEffect(() => {
     loadConfig();
@@ -93,7 +100,9 @@ export default function ScoringConfigPage() {
     }
   };
 
-  const fieldError = (name: keyof ScoringConfigFormValues): string | undefined =>
+  const fieldError = (
+    name: keyof ScoringConfigFormValues,
+  ): string | undefined =>
     formik.touched[name] && formik.errors[name]
       ? (formik.errors[name] as string)
       : undefined;
@@ -126,7 +135,9 @@ export default function ScoringConfigPage() {
         {config && (
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold ${
-              isMlEngine ? "bg-indigo-100 text-indigo-800" : "bg-muted text-text-secondary"
+              isMlEngine
+                ? "bg-primary-soft text-primary"
+                : "bg-muted text-text-secondary"
             }`}
           >
             {isMlEngine
@@ -177,31 +188,35 @@ export default function ScoringConfigPage() {
         </section>
 
         {isMlEngine && (
-          <div className="flex gap-3 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-4 text-sm text-indigo-950">
-            <FlaskConical className="mt-0.5 size-5 shrink-0 text-indigo-600" />
+          <div className="flex gap-3 rounded-xl border border-chart-4/30 bg-chart-4/5 px-4 py-4 text-sm text-chart-4">
+            <FlaskConical className="mt-0.5 size-5 shrink-0 text-chart-4" />
             <div className="space-y-2">
               <p className="font-semibold">Configuración del modelo ML</p>
-              <p className="text-indigo-900/90">
-                El puntaje en producción es la probabilidad de reprobar estimada por la
-                regresión logística. No se ajusta desde esta pantalla: los pesos y umbrales
-                del motor de reglas quedan ocultos porque no afectan al ML.
+              <p className="opacity-90">
+                El puntaje en producción es la probabilidad de reprobar estimada
+                por la regresión logística. No se ajusta desde esta pantalla:
+                los pesos y umbrales del motor de reglas quedan ocultos porque
+                no afectan al ML.
               </p>
-              <ul className="list-inside list-disc space-y-0.5 text-indigo-900/80">
+              <ul className="list-inside list-disc space-y-0.5 opacity-80">
                 <li>
                   Entrenar o actualizar el modelo:{" "}
-                  <code className="rounded bg-indigo-100 px-1 text-xs">
+                  <code className="rounded bg-chart-4/10 px-1 text-xs">
                     python manage.py train_risk_model
                   </code>
                 </li>
                 <li>
-                  Si el artefacto no existe, el sistema usa el motor de reglas como respaldo
-                  (con la última configuración de reglas guardada).
+                  Si el artefacto no existe, el sistema usa el motor de reglas
+                  como respaldo (con la última configuración de reglas
+                  guardada).
                 </li>
               </ul>
               <button
                 type="button"
-                onClick={() => navigate(PROTECTED_ROUTES.ANALYTICS_MODEL_EVALUATOR)}
-                className="mt-1 text-xs font-semibold text-indigo-700 underline hover:text-indigo-900"
+                onClick={() =>
+                  navigate(PROTECTED_ROUTES.ANALYTICS_MODEL_EVALUATOR)
+                }
+                className="mt-1 text-xs font-semibold text-chart-4 underline hover:opacity-80"
               >
                 Abrir simulador para comparar reglas vs ML
               </button>
@@ -213,9 +228,10 @@ export default function ScoringConfigPage() {
           <div className="flex gap-3 rounded-xl border border-info/30 bg-info-bg px-4 py-3 text-sm text-info">
             <Info className="mt-0.5 size-5 shrink-0 text-info" />
             <p>
-              Configure abajo los <strong>pesos</strong> y <strong>umbrales</strong> del
-              semáforo heurístico. Si más adelante activa ML, esta configuración se conserva
-              como respaldo y para el detalle por variable.
+              Configure abajo los <strong>pesos</strong> y{" "}
+              <strong>umbrales</strong> del semáforo heurístico. Si más adelante
+              activa ML, esta configuración se conserva como respaldo y para el
+              detalle por variable.
             </p>
           </div>
         )}
@@ -259,8 +275,12 @@ export default function ScoringConfigPage() {
                         : "border-border"
                     }`}
                   >
-                    <span className="text-sm font-bold text-text">{preset.label}</span>
-                    <span className="mt-1 text-xs text-text-secondary">{preset.description}</span>
+                    <span className="text-sm font-bold text-text">
+                      {preset.label}
+                    </span>
+                    <span className="mt-1 text-xs text-text-secondary">
+                      {preset.description}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -281,7 +301,9 @@ export default function ScoringConfigPage() {
                 </div>
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-bold ${
-                    sumOk ? "bg-success-bg text-success" : "bg-danger-bg text-danger"
+                    sumOk
+                      ? "bg-success-bg text-success"
+                      : "bg-danger-bg text-danger"
                   }`}
                 >
                   Total: {total}% / {WEIGHT_SUM}%
@@ -298,7 +320,9 @@ export default function ScoringConfigPage() {
                 ).map(([field, label]) => (
                   <div key={field}>
                     <div className="mb-1 flex items-center justify-between">
-                      <label className="text-sm font-medium text-text">{label}</label>
+                      <label className="text-sm font-medium text-text">
+                        {label}
+                      </label>
                       <span className="text-sm font-semibold text-text">
                         {Number(formik.values[field])}%
                       </span>
@@ -309,11 +333,15 @@ export default function ScoringConfigPage() {
                       max={100}
                       step={1}
                       value={Number(formik.values[field])}
-                      onChange={(e) => formik.setFieldValue(field, Number(e.target.value))}
+                      onChange={(e) =>
+                        formik.setFieldValue(field, Number(e.target.value))
+                      }
                       className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-muted accent-primary"
                     />
                     {fieldError(field) && (
-                      <p className="mt-1 text-xs text-danger">{fieldError(field)}</p>
+                      <p className="mt-1 text-xs text-danger">
+                        {fieldError(field)}
+                      </p>
                     )}
                   </div>
                 ))}
@@ -333,7 +361,8 @@ export default function ScoringConfigPage() {
                     Umbrales del motor de reglas
                   </h2>
                   <p className="text-xs text-text-secondary">
-                    Cortes rojo, amarillo y verde por asistencia, promedio y conducta
+                    Cortes rojo, amarillo y verde por asistencia, promedio y
+                    conducta
                   </p>
                 </div>
               </div>

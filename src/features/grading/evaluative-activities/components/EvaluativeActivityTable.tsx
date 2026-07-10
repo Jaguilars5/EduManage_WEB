@@ -81,6 +81,8 @@ export const EvaluativeActivityTable: React.FC<
 
   useEffect(() => {
     fetchData({
+      page: 1,
+      pageSize,
       ordering,
       search: search || undefined,
       filters: buildFilters(),
@@ -97,13 +99,14 @@ export const EvaluativeActivityTable: React.FC<
       debounceRef.current = setTimeout(() => {
         fetchData({
           page: 1,
+          pageSize,
           search: v || undefined,
           ordering,
           filters: buildFilters(),
         });
       }, 400);
     },
-    [fetchData, ordering, buildFilters],
+    [fetchData, pageSize, ordering, buildFilters],
   );
 
   const handleOrdering = useCallback(
@@ -112,12 +115,13 @@ export const EvaluativeActivityTable: React.FC<
       setPage(1);
       fetchData({
         page: 1,
+        pageSize,
         ordering: value,
         search: search || undefined,
         filters: buildFilters(),
       });
     },
-    [fetchData, search, buildFilters],
+    [fetchData, pageSize, search, buildFilters],
   );
 
   const handleTssFilterChange = useCallback(
@@ -126,6 +130,7 @@ export const EvaluativeActivityTable: React.FC<
       setPage(1);
       fetchData({
         page: 1,
+        pageSize,
         ordering,
         search: search || undefined,
         filters: {
@@ -134,7 +139,7 @@ export const EvaluativeActivityTable: React.FC<
         },
       });
     },
-    [fetchData, ordering, search, periodFilter],
+    [fetchData, pageSize, ordering, search, periodFilter],
   );
 
   const handlePeriodFilterChange = useCallback(
@@ -143,6 +148,7 @@ export const EvaluativeActivityTable: React.FC<
       setPage(1);
       fetchData({
         page: 1,
+        pageSize,
         ordering,
         search: search || undefined,
         filters: {
@@ -151,7 +157,7 @@ export const EvaluativeActivityTable: React.FC<
         },
       });
     },
-    [fetchData, ordering, search, tssFilter],
+    [fetchData, pageSize, ordering, search, tssFilter],
   );
 
   const goToGradebook = useCallback(
@@ -206,10 +212,7 @@ export const EvaluativeActivityTable: React.FC<
           label=""
           placeholder="Todos los períodos"
           value={periodFilter || ""}
-          options={[
-            { label: "Todos", value: "" },
-            ...academicPeriodOptions,
-          ]}
+          options={[{ label: "Todos", value: "" }, ...academicPeriodOptions]}
           onChange={(option) =>
             handlePeriodFilterChange(option.value ? Number(option.value) : 0)
           }
@@ -290,6 +293,7 @@ export const EvaluativeActivityTable: React.FC<
           setPage(np);
           fetchData({
             page: np,
+            pageSize,
             ordering,
             search: search || undefined,
             filters: buildFilters(),

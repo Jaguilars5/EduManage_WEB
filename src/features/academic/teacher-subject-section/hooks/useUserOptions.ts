@@ -20,9 +20,7 @@ export const useUserOptions = () => {
   useEffect(() => {
     let cancelled = false;
     apiClient
-      .get<ResponseApi<UserT[]>>(
-        `${TEACHER_ENDPOINTS.LIST}`,
-      )
+      .get<ResponseApi<UserT[]>>(`${TEACHER_ENDPOINTS.LIST}`)
       .then(({ data }) => {
         if (!cancelled) {
           setUserOptions(
