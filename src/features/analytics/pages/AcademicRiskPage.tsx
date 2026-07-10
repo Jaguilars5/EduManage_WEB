@@ -4,9 +4,15 @@ import { AlertTriangle, ArrowLeft, BarChart3, GraduationCap, TrendingUp } from "
 
 import { PageHeader } from "@shared/components/PageHeader";
 import { Badge } from "@shared/components/Badge";
+import {
+  tableClassname,
+  tableColumnsClassname,
+  tableFirstColumnClassname,
+} from "@app/styles/styles";
 import { analyticsService } from "../analytics.service";
 import { PROTECTED_ROUTES } from "@app/routes";
-import type { StudentAnnualReportT, SubjectRiskPredictionT, AnnualRiskPredictionT } from "../analytics.types";
+
+import type { StudentAnnualReportT, SubjectRiskPredictionT, AnnualRiskPredictionT, FactorDetailT } from "../analytics.types";
 
 type TabT = "annual" | "subject-risk" | "annual-risk";
 
@@ -17,21 +23,30 @@ const SUBJECT_NAMES: Record<string, string> = {
   FIL: "Filosofía", EDU_FIS: "Educación Física", EDU_ART: "Educación Cultural y Artística",
 };
 
-function riskColor(level: string): string {
-  switch (level) {
-    case "alto": return "bg-red-100 text-red-800 border-red-300";
-    case "medio": return "bg-yellow-100 text-yellow-800 border-yellow-300";
-    case "bajo": return "bg-green-100 text-green-800 border-green-300";
-    default: return "bg-gray-100 text-gray-800 border-gray-300";
-  }
-}
-
-function riskBadge(level: string): "destructive" | "warning" | "success" | "default" {
+function riskBadge(level: string): "destructive" | "warning" | "success" | "default" | "info" {
   switch (level) {
     case "alto": return "destructive";
     case "medio": return "warning";
     case "bajo": return "success";
     default: return "default";
+  }
+}
+
+function riskBarColor(level: string): string {
+  switch (level) {
+    case "alto": return "bg-danger";
+    case "medio": return "bg-warning";
+    case "bajo": return "bg-success";
+    default: return "bg-muted";
+  }
+}
+
+function riskCardBorder(level: string): string {
+  switch (level) {
+    case "alto": return "border-danger/30 bg-danger-bg";
+    case "medio": return "border-warning/30 bg-warning-bg";
+    case "bajo": return "border-success/30 bg-success-bg";
+    default: return "border-border bg-surface";
   }
 }
 
@@ -97,16 +112,17 @@ export default function AcademicRiskPage() {
 
   if (!enrollmentId) {
     return (
-      <div className="p-6">
+      <div className="p-6 space-y-4">
         <PageHeader title="Riesgo Académico" description="Seleccione un estudiante para ver su análisis" />
-        <div className="mt-8 text-center text-gray-500">
-          <AlertTriangle className="w-12 h-12 mx-auto mb-2" />
-          <p className="mb-4">No se ha seleccionado ningún estudiante.</p>
+        <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-surface px-6 py-16">
+          <AlertTriangle className="mb-4 size-12 text-text-muted" />
+          <h3 className="text-lg font-semibold text-text-secondary">Sin estudiante seleccionado</h3>
+          <p className="mt-1 text-sm text-text-secondary mb-4">No hay un estudiante seleccionado para analizar.</p>
           <button
             onClick={() => navigate(PROTECTED_ROUTES.DASHBOARD)}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg transition hover:bg-primary-hover"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="size-4" />
             Volver al Dashboard
           </button>
         </div>
@@ -115,18 +131,18 @@ export default function AcademicRiskPage() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <PageHeader title="Riesgo Académico" description="Análisis integral por materia y anual" />
 
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+      <div className="flex gap-1 bg-surface-secondary rounded-lg p-1 border border-border">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setActiveTab(t.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === t.key
-                ? "bg-white text-gray-900 shadow-sm"
-                : "text-gray-600 hover:text-gray-900"
+                ? "bg-surface text-text shadow-sm border border-border"
+                : "text-text-secondary hover:text-text hover:bg-muted"
             }`}
           >
             {t.icon}
@@ -135,8 +151,18 @@ export default function AcademicRiskPage() {
         ))}
       </div>
 
-      {loading && <div className="text-center py-8 text-gray-500">Cargando...</div>}
-      {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">{error}</div>}
+      {loading && (
+        <div className="flex items-center justify-center py-16">
+          <div className="text-sm text-text-secondary">Cargando...</div>
+        </div>
+      )}
+
+      {error && (
+        <div className="flex items-center gap-2 rounded-lg border border-danger/30 bg-danger-bg px-4 py-3 text-sm text-danger">
+          <AlertTriangle className="size-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
 
       {!loading && !error && activeTab === "annual" && annualReport && (
         <AnnualSummaryTab report={annualReport} />
@@ -154,42 +180,54 @@ export default function AcademicRiskPage() {
 }
 
 function AnnualSummaryTab({ report }: { report: StudentAnnualReportT }) {
+  const allFinalized = report.subjects.length > 0 && report.subjects.every((s) => s.is_finalized);
+  const anyFailing = report.subjects.some((s) => s.is_failing);
+
+  let yearBadge: { variant: "success" | "destructive" | "warning" | "info"; label: string };
+  if (allFinalized) {
+    yearBadge = anyFailing
+      ? { variant: "destructive", label: "Perdi\u00f3 el a\u00f1o" }
+      : { variant: "success", label: "Aprob\u00f3 el a\u00f1o" };
+  } else {
+    yearBadge = anyFailing
+      ? { variant: "warning", label: "En riesgo de perder el a\u00f1o" }
+      : { variant: "info", label: "En curso" };
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <h2 className="text-lg font-semibold">
-          {report.school_year_name || "Año Lectivo"}
+        <h2 className="text-lg font-semibold text-text">
+          {report.school_year_name || "A\u00f1o Lectivo"}
         </h2>
-        <Badge variant={report.year_failed ? "destructive" : "success"}>
-          {report.year_failed ? "Perdi\u00f3 el a\u00f1o" : "Aprob\u00f3 el a\u00f1o"}
-        </Badge>
+        <Badge variant={yearBadge.variant}>{yearBadge.label}</Badge>
       </div>
 
-      <div className="overflow-hidden border border-gray-200 rounded-lg">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <div className={tableClassname.container}>
+        <table className={tableClassname.table}>
+          <thead className={tableClassname.thead}>
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Materia</th>
-              <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">Promedio Anual</th>
-              <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">Estado</th>
-              <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">Finalizado</th>
+              <th className={tableFirstColumnClassname.th}>Materia</th>
+              <th className={tableColumnsClassname.th}>Promedio Anual</th>
+              <th className={tableColumnsClassname.th}>Estado</th>
+              <th className={tableColumnsClassname.th}>Periodos</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className={tableClassname.tbody}>
             {report.subjects.map((s) => (
-              <tr key={s.subject_code} className="hover:bg-gray-50">
-                <td className="px-4 py-3 text-sm font-medium text-gray-900">
+              <tr key={s.subject_code} className={tableClassname.trBody}>
+                <td className={tableFirstColumnClassname.td}>
                   {SUBJECT_NAMES[s.subject_code] || s.subject_name || s.subject_code}
                 </td>
-                <td className="px-4 py-3 text-sm text-center">{s.annual_final_avg}</td>
-                <td className="px-4 py-3 text-center">
+                <td className={tableColumnsClassname.td}>{s.annual_final_avg}</td>
+                <td className={tableColumnsClassname.td}>
                   <Badge variant={s.is_failing ? "destructive" : "success"}>
                     {s.is_failing ? "Reprobado" : "Aprobado"}
                   </Badge>
                 </td>
-                <td className="px-4 py-3 text-center">
+                <td className={tableColumnsClassname.td}>
                   <Badge variant={s.is_finalized ? "success" : "default"}>
-                    {s.is_finalized ? "S\u00ed" : "No"}
+                    {s.is_finalized ? "Cerrado" : "En curso"}
                   </Badge>
                 </td>
               </tr>
@@ -202,9 +240,11 @@ function AnnualSummaryTab({ report }: { report: StudentAnnualReportT }) {
 }
 
 function SubjectRiskTab({ predictions }: { predictions: SubjectRiskPredictionT[] }) {
+  const [expanded, setExpanded] = useState<string | null>(null);
+
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-text-secondary">
         Probabilidad de que cada materia termine con promedio menor a 7 en el per\u00edodo actual.
       </p>
 
@@ -212,29 +252,36 @@ function SubjectRiskTab({ predictions }: { predictions: SubjectRiskPredictionT[]
         {predictions.map((p) => {
           const prob = p.probability ?? 0;
           const name = SUBJECT_NAMES[p.subject_code] || p.subject_code;
+          const isOpen = expanded === p.subject_code;
           return (
-            <div
-              key={p.subject_code}
-              className={`border rounded-lg p-4 ${riskColor(p.risk_level)}`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-semibold text-sm">{name}</span>
-                <span className="text-xs font-medium uppercase px-2 py-0.5 rounded-full bg-white/60">
-                  {p.risk_level}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex-1 h-2 bg-white/60 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all ${
-                      p.risk_level === "alto" ? "bg-red-500" :
-                      p.risk_level === "medio" ? "bg-yellow-500" : "bg-green-500"
-                    }`}
-                    style={{ width: `${prob}%` }}
-                  />
+            <div key={p.subject_code} className="rounded-xl border bg-surface shadow-sm overflow-hidden">
+              <div
+                className={`p-4 cursor-pointer transition-colors hover:bg-muted ${riskCardBorder(p.risk_level).replace("bg-", "border-l-4 border-").split(" ")[0]} ${riskCardBorder(p.risk_level).includes("bg-danger") ? "bg-danger-bg/30" : riskCardBorder(p.risk_level).includes("bg-warning") ? "bg-warning-bg/30" : ""}`}
+                onClick={() => setExpanded(isOpen ? null : p.subject_code)}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-semibold text-sm text-text">{name}</span>
+                  <Badge variant={riskBadge(p.risk_level)}>
+                    {p.risk_level}
+                  </Badge>
                 </div>
-                <span className="text-sm font-bold min-w-[3rem] text-right">{prob.toFixed(0)}%</span>
+                <div className="flex items-center gap-2">
+                  <div className="flex-1 h-2 rounded-full bg-surface-secondary overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all ${riskBarColor(p.risk_level)}`}
+                      style={{ width: `${prob}%` }}
+                    />
+                  </div>
+                  <span className="text-sm font-bold text-text min-w-[3rem] text-right tabular-nums">
+                    {prob.toFixed(0)}%
+                  </span>
+                </div>
               </div>
+              {isOpen && p.factors && p.factors.length > 0 && (
+                <div className="border-t border-border px-4 py-3">
+                  <FactorDetailList factors={p.factors} />
+                </div>
+              )}
             </div>
           );
         })}
@@ -243,39 +290,89 @@ function SubjectRiskTab({ predictions }: { predictions: SubjectRiskPredictionT[]
   );
 }
 
+function FactorDetailList({ factors }: { factors: FactorDetailT[] }) {
+  return (
+    <div className="space-y-2">
+      <p className="text-xs font-medium text-text-secondary uppercase tracking-wider">Factores que m\u00e1s influyen</p>
+      {factors.map((f) => (
+        <div key={f.feature} className="flex items-center justify-between text-xs">
+          <span className="text-text-secondary truncate mr-2">{f.label}</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="w-16 h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${Math.min(f.importance * 100, 100)}%` }}
+              />
+            </div>
+            <span className="text-text-muted w-8 text-right tabular-nums">
+              {f.value.toFixed(1)}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function AnnualRiskTab({ prediction }: { prediction: AnnualRiskPredictionT }) {
   const prob = prediction.probability ?? 0;
   return (
     <div className="space-y-6">
-      <div className="bg-white border rounded-lg p-6 text-center">
-        <h3 className="text-lg font-semibold mb-4">Probabilidad de perder el a\u00f1o</h3>
+      <div className="rounded-xl border border-border bg-surface p-6 text-center">
+        <h3 className="text-lg font-semibold text-text mb-4">Probabilidad de perder el a\u00f1o</h3>
         <div className="relative w-40 h-40 mx-auto mb-4">
           <svg className="w-40 h-40 -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#e5e7eb" strokeWidth="8" />
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" className="text-surface-secondary" strokeWidth="8" />
             <circle
               cx="50" cy="50" r="42" fill="none"
-              stroke={prob >= 60 ? "#ef4444" : prob >= 30 ? "#eab308" : "#22c55e"}
+              stroke={prob >= 60 ? "currentColor" : prob >= 30 ? "currentColor" : "currentColor"}
+              className={prob >= 60 ? "text-danger" : prob >= 30 ? "text-warning" : "text-success"}
               strokeWidth="8"
               strokeDasharray={`${(prob / 100) * 264} 264`}
               strokeLinecap="round"
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className={`text-3xl font-bold ${
-              prob >= 60 ? "text-red-600" : prob >= 30 ? "text-yellow-600" : "text-green-600"
+            <span className={`text-3xl font-bold tabular-nums ${
+              prob >= 60 ? "text-danger" : prob >= 30 ? "text-warning" : "text-success"
             }`}>
               {prob.toFixed(0)}%
             </span>
           </div>
         </div>
-        <Badge variant={riskBadge(prediction.risk_level)} className="text-base">
+        <Badge variant={riskBadge(prediction.risk_level)}>
           Riesgo {prediction.risk_level}
         </Badge>
       </div>
 
       {prediction.error && (
-        <div className="bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 rounded-lg">
-          {prediction.error}
+        <div className="flex items-center gap-2 rounded-lg border border-warning/30 bg-warning-bg px-4 py-3 text-sm text-warning">
+          <AlertTriangle className="size-4 shrink-0" />
+          <span>{prediction.error}</span>
+        </div>
+      )}
+
+      {prediction.factors && prediction.factors.length > 0 && (
+        <div className="rounded-xl border border-border bg-surface p-5">
+          <h4 className="text-sm font-semibold text-text mb-3">Factores que m\u00e1s influyen en el riesgo</h4>
+          <div className="space-y-3">
+            {prediction.factors.map((f) => (
+              <div key={f.feature} className="flex items-center justify-between">
+                <span className="text-sm text-text-secondary">{f.label}</span>
+                <div className="flex items-center gap-3">
+                  <div className="w-24 h-2 rounded-full bg-surface-secondary overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all"
+                      style={{ width: `${Math.min(f.importance * 100, 100)}%` }}
+                    />
+                  </div>
+                  <span className="text-xs text-text-muted w-8 text-right tabular-nums">
+                    {f.value.toFixed(1)}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

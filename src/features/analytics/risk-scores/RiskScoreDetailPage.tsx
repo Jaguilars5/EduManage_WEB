@@ -82,6 +82,13 @@ export default function RiskScoreDetailPage() {
     }
   }, [id, loadDetail]);
 
+  const handleGoToAcademicRisk = useCallback(() => {
+    if (!selectedScore) return;
+    navigate(
+      `${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${selectedScore.enrollment}&academic_period_id=${selectedScore.academic_period}`
+    );
+  }, [navigate, selectedScore]);
+
   if (isLoading && !selectedScore) {
     return (
       <div className="space-y-4">
@@ -135,14 +142,6 @@ export default function RiskScoreDetailPage() {
 
   const riskLabel = deriveRiskLabelFromScore(selectedScore.risk_score);
   const labelConfig = RISK_LABEL_CONFIG[riskLabel];
-
-  const handleGoToAcademicRisk = useCallback(() => {
-    if (selectedScore) {
-      navigate(
-        `${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${selectedScore.enrollment}&academic_period_id=${selectedScore.academic_period}`
-      );
-    }
-  }, [navigate, selectedScore]);
 
   return (
     <div className="space-y-6">

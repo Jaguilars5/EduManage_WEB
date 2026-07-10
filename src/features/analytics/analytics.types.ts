@@ -361,17 +361,26 @@ export interface StudentAnnualReportT {
   subjects: AnnualSubjectSummaryT[];
 }
 
+export interface FactorDetailT {
+  feature: string;
+  label: string;
+  importance: number;
+  value: number;
+}
+
 export interface SubjectRiskPredictionT {
   subject_code: string;
   probability: number | null;
   risk_level: string;
   error?: string;
+  factors?: FactorDetailT[];
 }
 
 export interface AnnualRiskPredictionT {
   probability: number | null;
   risk_level: string;
   error?: string;
+  factors?: FactorDetailT[];
 }
 
 export interface AnalyticsServiceT {
