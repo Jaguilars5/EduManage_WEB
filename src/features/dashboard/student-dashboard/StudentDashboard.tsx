@@ -1,8 +1,10 @@
-import { AlertTriangle, BookOpen, CalendarCheck, Loader2, TrendingUp } from "lucide-react";
+import { AlertTriangle, BookOpen, CalendarCheck, Loader2, TrendingUp, ShieldAlert } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import { averageBadge } from "@features/student/student.utils";
 import { Badge } from "@shared/components/Badge";
 import { PageHeader } from "@shared/components/PageHeader";
+import { PROTECTED_ROUTES } from "@app/routes";
 
 import { useStudentDashboard } from "./hooks/useStudentDashboard";
 
@@ -11,6 +13,7 @@ interface StudentDashboardProps {
 }
 
 export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
+  const navigate = useNavigate();
   const { data, loading, error } = useStudentDashboard();
 
   if (loading)
@@ -127,6 +130,21 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
           );
         })}
       </div>
+      <div className="mb-4">
+        <button
+          onClick={() => {
+            const enrollmentId = data?.enrollment?.id;
+            if (enrollmentId) {
+              navigate(`${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${enrollmentId}`);
+            }
+          }}
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors"
+        >
+          <ShieldAlert className="w-5 h-5" />
+          Ver Análisis de Riesgo por Materia
+        </button>
+      </div>
+
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <h3 className="font-bold text-text">

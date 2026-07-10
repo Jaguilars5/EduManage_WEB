@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { AlertTriangle, BarChart3, GraduationCap, TrendingUp } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { AlertTriangle, ArrowLeft, BarChart3, GraduationCap, TrendingUp } from "lucide-react";
 
 import { PageHeader } from "@shared/components/PageHeader";
 import { Badge } from "@shared/components/Badge";
 import { analyticsService } from "../analytics.service";
+import { PROTECTED_ROUTES } from "@app/routes";
 import type { StudentAnnualReportT, SubjectRiskPredictionT, AnnualRiskPredictionT } from "../analytics.types";
 
 type TabT = "annual" | "subject-risk" | "annual-risk";
@@ -35,6 +36,7 @@ function riskBadge(level: string): "destructive" | "warning" | "success" | "defa
 }
 
 export default function AcademicRiskPage() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const enrollmentId = searchParams.get("enrollment_id");
   const schoolYearId = searchParams.get("school_year_id");
@@ -99,7 +101,14 @@ export default function AcademicRiskPage() {
         <PageHeader title="Riesgo Académico" description="Seleccione un estudiante para ver su análisis" />
         <div className="mt-8 text-center text-gray-500">
           <AlertTriangle className="w-12 h-12 mx-auto mb-2" />
-          <p>Use el parámetro enrollment_id para ver el análisis de un estudiante.</p>
+          <p className="mb-4">No se ha seleccionado ningún estudiante.</p>
+          <button
+            onClick={() => navigate(PROTECTED_ROUTES.DASHBOARD)}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Volver al Dashboard
+          </button>
         </div>
       </div>
     );
