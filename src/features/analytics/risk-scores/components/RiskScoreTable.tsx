@@ -1,4 +1,4 @@
-import { Eye, RotateCcw } from "lucide-react";
+import { BarChart3, Eye, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
@@ -27,6 +27,7 @@ type RiskScoreTableProps = {
   onViewDetail: (id: number) => void;
   onRecalculate: () => void;
   isCalculating: boolean;
+  onRiskAnalysis?: (enrollmentId: number, academicPeriodId: number) => void;
 };
 
 export const RiskScoreTable = ({
@@ -38,6 +39,7 @@ export const RiskScoreTable = ({
   onViewDetail,
   onRecalculate,
   isCalculating,
+  onRiskAnalysis,
 }: RiskScoreTableProps) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -217,6 +219,16 @@ export const RiskScoreTable = ({
             >
               <Eye className="size-4" />
             </button>
+            {onRiskAnalysis && (
+              <button
+                type="button"
+                onClick={() => onRiskAnalysis(s.enrollment, s.academic_period)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-blue-500 transition-colors hover:bg-blue-50 hover:text-blue-700"
+                title="Ver riesgo por materia"
+              >
+                <BarChart3 className="size-4" />
+              </button>
+            )}
           </div>
         )}
       />
