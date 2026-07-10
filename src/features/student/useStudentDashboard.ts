@@ -82,9 +82,11 @@ export const useStudentDashboard = () => {
         let recoveryCount = 0;
         let subjects: DashboardData["subjects"] = [];
         if (periods.length > 0) {
+          const now = new Date();
+          const activePeriod = periods.find((p: any) => p.is_active && new Date(p.start_date) <= now) ?? periods[0];
           const summaries = await studentApiService.getPeriodGradeSummaries(
             enrollment.id,
-            periods[0].id,
+            activePeriod.id,
           );
           const mapped = mapGradeActivities(summaries);
           subjects = mapped.subjects;

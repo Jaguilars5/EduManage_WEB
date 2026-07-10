@@ -27,8 +27,9 @@ export function TeacherDashboard({ userName = "" }: TeacherDashboardProps) {
 
   const defaultPeriodId = useMemo(() => {
     if (academicPeriods.length === 0) return null;
+    const now = new Date();
     return (
-      academicPeriods.find((p: any) => p.is_active)?.id ??
+      academicPeriods.find((p: any) => p.is_active && new Date(p.start_date) <= now)?.id ??
       academicPeriods[0]?.id ??
       null
     );

@@ -93,7 +93,8 @@ export const useRepresentativeDashboard = () => {
           page: 1,
           pageSize: 100,
         });
-        const activePeriod = periods.find((p: any) => p.is_active) ?? periods[0];
+        const now = new Date();
+        const activePeriod = periods.find((p: any) => p.is_active && new Date(p.start_date) <= now) ?? periods[0];
         const periodId = activePeriod?.id;
 
         const dashboards = await Promise.all(

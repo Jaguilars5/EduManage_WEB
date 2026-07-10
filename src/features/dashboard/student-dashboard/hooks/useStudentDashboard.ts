@@ -43,7 +43,9 @@ export const useStudentDashboard = () => {
         let subjects: StudentDashboardData["subjects"] = [];
 
         if (periods.length > 0) {
-          const summaries = await studentApiService.getPeriodGradeSummaries(enrollment.id, periods[0].id);
+          const now = new Date();
+          const activePeriod = periods.find((p: any) => p.is_active && new Date(p.start_date) <= now) ?? periods[0];
+          const summaries = await studentApiService.getPeriodGradeSummaries(enrollment.id, activePeriod.id);
           subjects = summaries.map((s) => ({
             name: s.subject_offering_name,
             average: s.final_avg_truncated != null ? Number(s.final_avg_truncated) : null,

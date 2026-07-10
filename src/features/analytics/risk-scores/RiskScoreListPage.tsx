@@ -35,8 +35,9 @@ export default function RiskScoreListPage() {
 
   const activePeriod = useMemo(() => {
     if (academicPeriods.length === 0) return null;
+    const now = new Date();
     return (
-      academicPeriods.find((p) => p.is_active) ?? academicPeriods[0] ?? null
+      academicPeriods.find((p) => p.is_active && new Date(p.start_date) <= now) ?? academicPeriods[0] ?? null
     );
   }, [academicPeriods]);
 
