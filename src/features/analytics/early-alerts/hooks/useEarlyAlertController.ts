@@ -1,28 +1,20 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 
-import { toRejectValue } from "@shared/utils/validationErrors";
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { earlyAlertService } from "../early-alerts.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectError,
-  selectItems,
-  selectStatus,
+    entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError, selectError,
+    selectItems, selectRefreshVersion, selectStatus
 } from "../early-alerts.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import type {
-  EarlyAlertCreateParamsT,
   EarlyAlertDeleteParamsT,
   EarlyAlertListParamsT,
   EarlyAlertT,
-  EarlyAlertUpdateParamsT,
 } from "../early-alerts.types";
 
 export const useEarlyAlertController = () => {
@@ -30,6 +22,7 @@ export const useEarlyAlertController = () => {
   const items = useAppSelector(selectItems);
   const status = useAppSelector(selectStatus);
   const error = useAppSelector(selectError);
+  const refreshVersion = useAppSelector(selectRefreshVersion);
 
   const loadItems = useCallback(async (params?: EarlyAlertListParamsT) => {
     dispatch(loadPending());
@@ -41,29 +34,11 @@ export const useEarlyAlertController = () => {
     }
   }, [dispatch]);
 
-  const create = useCallback(async (data: EarlyAlertCreateParamsT): Promise<EarlyAlertT> => {
-    try {
-      const created = await earlyAlertService.create(data);
-      dispatch(entityCreated(created));
-      return created;
-    } catch (err) {
-      const rv = toRejectValue(err);
-      dispatch(mutationError(rv.msg));
-      throw rv;
+  useEffect(() => {
+    if (refreshVersion > 0) {
+      loadItems();
     }
-  }, [dispatch]);
-
-  const update = useCallback(async (params: EarlyAlertUpdateParamsT): Promise<EarlyAlertT> => {
-    try {
-      const updated = await earlyAlertService.update(params);
-      dispatch(entityUpdated(updated));
-      return updated;
-    } catch (err) {
-      const rv = toRejectValue(err);
-      dispatch(mutationError(rv.msg));
-      throw rv;
-    }
-  }, [dispatch]);
+  }, [refreshVersion, loadItems]);
 
   const remove = useCallback(
     async (params: EarlyAlertDeleteParamsT): Promise<SoftDeleteResponseT> => {
@@ -93,7 +68,7 @@ export const useEarlyAlertController = () => {
     }
   }, [dispatch]);
 
-  return { items, isLoading: status === "loading", error, loadItems, create, update, remove, markAttended };
+  return { items, isLoading: status === "loading", error, loadItems, remove, markAttended };
 };
 
 export type EarlyAlertControllerT = ReturnType<typeof useEarlyAlertController>;

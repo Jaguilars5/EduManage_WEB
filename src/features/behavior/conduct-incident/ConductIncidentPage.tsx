@@ -5,21 +5,20 @@ import { selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
-import { useConductIncidentController } from "./hooks/useConductIncidentController";
-import { useConductIncidentForm } from "./hooks/useConductIncidentForm";
-import {
-  useIncidentTypeOptions,
-  useSeverityOptions,
-  useEnrollmentOptions,
-  useAcademicPeriodOptions,
-} from "./hooks/useConductIncidentOptions";
 import { ConductIncidentFormModal } from "./components/ConductIncidentFormModal";
 import { ConductIncidentTable } from "./components/ConductIncidentTable";
 import { ConductIncidentViewModal } from "./components/ConductIncidentViewModal";
+import { CONDUCT_INCIDENT_PERMISSIONS } from "./conduct-incident.constants";
+import { useConductIncidentController } from "./hooks/useConductIncidentController";
+import { useConductIncidentForm } from "./hooks/useConductIncidentForm";
+import {
+  useAcademicPeriodOptions,
+  useEnrollmentOptions,
+  useIncidentTypeOptions,
+  useSeverityOptions,
+} from "./hooks/useConductIncidentOptions";
 
 import type { ConductIncidentT } from "./conduct-incident.types";
-import { CONDUCT_INCIDENT_PERMISSIONS } from "./conduct-incident.constants";
-
 export default function ConductIncidentsPage() {
   const permissions = useAppSelector(selectUserPermissions);
   const canCreate = hasPermission(
@@ -65,10 +64,10 @@ export default function ConductIncidentsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Incidentes de Conducta
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Registro de incidentes de conducta de estudiantes
           </p>
         </div>
@@ -76,7 +75,7 @@ export default function ConductIncidentsPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Plus className="size-4" />
             Nuevo Incidente

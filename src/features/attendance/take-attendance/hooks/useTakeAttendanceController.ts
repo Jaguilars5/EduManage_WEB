@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { classScheduleService } from "@features/academic/class-schedule";
-import { useTeacherSubjectSectionOptions } from "@features/attendance/attendance";
-import { useAcademicPeriodOptions } from "@features/attendance/attendance";
-import { useAttendanceStatusOptions } from "@features/attendance/attendance";
-import { useAbsenceTypeOptions } from "@features/attendance/attendance";
 
+import { classScheduleService } from "@features/academic/class-schedule";
+import {
+  useAbsenceTypeOptions,
+  useAcademicPeriodOptions,
+  useAttendanceStatusOptions,
+  useTeacherSubjectSectionOptions,
+} from "@features/attendance/attendance";
+
+import { takeAttendanceService } from "../take-attendance.service";
 import {
   buildValidDateOptions,
   canEditAttendanceStatus,
@@ -14,7 +18,6 @@ import {
   getTodayLocal,
   isAttendanceStatusChanging,
 } from "../take-attendance.utils";
-import { takeAttendanceService } from "../take-attendance.service";
 
 import type {
   RosterEntryT,
@@ -183,7 +186,8 @@ export const useTakeAttendanceController = () => {
           if (!allowed) {
             return {
               ...prev,
-              error: reason ?? "No puede modificar la asistencia fuera de horario.",
+              error:
+                reason ?? "No puede modificar la asistencia fuera de horario.",
             };
           }
         }
@@ -192,9 +196,7 @@ export const useTakeAttendanceController = () => {
           ...prev,
           error: null,
           roster: prev.roster.map((item) =>
-            item.enrollmentId === enrollmentId
-              ? { ...item, ...updates }
-              : item,
+            item.enrollmentId === enrollmentId ? { ...item, ...updates } : item,
           ),
         };
       });

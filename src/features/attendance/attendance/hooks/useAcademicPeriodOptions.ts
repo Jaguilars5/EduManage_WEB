@@ -1,8 +1,9 @@
 import { useEffect, useReducer } from "react";
-import { useAppSelector } from "@shared/redux/hooks";
-import { selectAuthUser } from "@features/auth/auth.slice";
-import { UserRoleEnum } from "@features/auth";
+
 import { academicPeriodService } from "@features/academic/academic-period";
+import { UserRoleEnum } from "@features/auth";
+import { selectAuthUser } from "@features/auth/auth.slice";
+import { useAppSelector } from "@shared/redux/hooks";
 
 export interface AcademicPeriodOption {
   label: string;

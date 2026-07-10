@@ -1,27 +1,30 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { attendanceStatusService } from "../attendance-status.service";
 import {
+  entityCreated,
+  entityDeleted,
+  entityUpdated,
+  loadError,
   loadPending,
   loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
   mutationError,
-  selectItems,
-  selectTotalCount,
-  selectStatus,
   selectError,
+  selectItems,
+  selectStatus,
+  selectTotalCount,
 } from "../attendance-status.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
-  AttendanceStatusListParamsT,
   AttendanceStatusCreateParamsT,
+  AttendanceStatusDeleteParamsT,
+  AttendanceStatusListParamsT,
   AttendanceStatusT,
   AttendanceStatusUpdateParamsT,
-  AttendanceStatusDeleteParamsT,
 } from "../attendance-status.types";
 
 export const useAttendanceStatusController = () => {
@@ -42,7 +45,9 @@ export const useAttendanceStatusController = () => {
       } catch (err) {
         dispatch(
           loadError(
-            err instanceof Error ? err.message : "Error al cargar estados de asistencia",
+            err instanceof Error
+              ? err.message
+              : "Error al cargar estados de asistencia",
           ),
         );
       }
@@ -51,7 +56,9 @@ export const useAttendanceStatusController = () => {
   );
 
   const createItem = useCallback(
-    async (params: AttendanceStatusCreateParamsT): Promise<AttendanceStatusT> => {
+    async (
+      params: AttendanceStatusCreateParamsT,
+    ): Promise<AttendanceStatusT> => {
       try {
         const created = await attendanceStatusService.create(params);
         dispatch(entityCreated(created));
@@ -66,7 +73,9 @@ export const useAttendanceStatusController = () => {
   );
 
   const updateItem = useCallback(
-    async (params: AttendanceStatusUpdateParamsT): Promise<AttendanceStatusT> => {
+    async (
+      params: AttendanceStatusUpdateParamsT,
+    ): Promise<AttendanceStatusT> => {
       try {
         const updated = await attendanceStatusService.update(params);
         dispatch(entityUpdated(updated));
@@ -81,7 +90,9 @@ export const useAttendanceStatusController = () => {
   );
 
   const deleteItem = useCallback(
-    async (params: AttendanceStatusDeleteParamsT): Promise<SoftDeleteResponseT> => {
+    async (
+      params: AttendanceStatusDeleteParamsT,
+    ): Promise<SoftDeleteResponseT> => {
       try {
         const response = await attendanceStatusService.softDelete(params);
         if (response.is_active === false) {
@@ -109,4 +120,6 @@ export const useAttendanceStatusController = () => {
   };
 };
 
-export type AttendanceStatusControllerT = ReturnType<typeof useAttendanceStatusController>;
+export type AttendanceStatusControllerT = ReturnType<
+  typeof useAttendanceStatusController
+>;

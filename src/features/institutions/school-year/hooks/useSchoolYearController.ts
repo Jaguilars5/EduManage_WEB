@@ -1,20 +1,15 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { useCallback } from "react";
+
 import { schoolYearService } from "../school-year.service";
 import {
-  selectSchoolYears,
-  selectSchoolYearsStatus,
-  selectSchoolYearError,
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
-  mutationError,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectSchoolYearError, selectSchoolYears, selectSchoolYearsStatus
 } from "../school-year.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   SchoolYearListParamsT,
   SchoolYearCreateParamsT,

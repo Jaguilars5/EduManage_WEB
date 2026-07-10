@@ -5,6 +5,7 @@ export const ATTENDANCE_ENDPOINTS = {
   CREATE: ATTENDANCE_BASE_URL,
   GET: (id: number) => `${ATTENDANCE_BASE_URL}${id}/`,
   UPDATE: (id: number) => `${ATTENDANCE_BASE_URL}${id}/`,
+  SUMMARY: `${ATTENDANCE_BASE_URL}summary/`,
 } as const;
 
 export const ATTENDANCE_PERMISSIONS = {

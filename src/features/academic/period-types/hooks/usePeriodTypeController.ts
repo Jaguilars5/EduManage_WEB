@@ -1,22 +1,16 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
 import { periodTypeService } from "../period-types.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectPeriodTypeError,
-  selectPeriodTypeTotalCount,
-  selectPeriodTypes,
-  selectPeriodTypesStatus,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectPeriodTypeError, selectPeriodTypes, selectPeriodTypesStatus, selectPeriodTypeTotalCount
 } from "../period-types.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import type {
   PeriodTypeCreateParamsT,
   PeriodTypeDeleteParamsT,

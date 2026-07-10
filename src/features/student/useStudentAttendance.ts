@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useReducer } from "react";
-import { useStudentData } from "./useStudentData";
+
 import { studentApiService } from "./student.service";
+import { useStudentData } from "./useStudentData";
+
 import type { AttendanceRecord } from "./student.types";
 
 interface State {

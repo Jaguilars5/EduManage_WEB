@@ -1,4 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { QualitativeScaleT } from "./qualitative-scales.types";
@@ -25,7 +27,10 @@ const qualitativeScalesSlice = createSlice({
       state.status = "loading";
       state.error = null;
     },
-    loadSuccess(state, action: PayloadAction<{ items: QualitativeScaleT[]; count: number }>) {
+    loadSuccess(
+      state,
+      action: PayloadAction<{ items: QualitativeScaleT[]; count: number }>,
+    ) {
       state.qualitativeScales = action.payload.items;
       state.totalCount = action.payload.count;
       state.status = "succeeded";
@@ -72,14 +77,16 @@ export const {
   clearQualitativeScalesError,
 } = qualitativeScalesSlice.actions;
 
-export const selectQualitativeScales = (state: RootState): QualitativeScaleT[] =>
-  state.grading.qualitativeScales.qualitativeScales;
+export const selectQualitativeScales = (
+  state: RootState,
+): QualitativeScaleT[] => state.grading.qualitativeScales.qualitativeScales;
 
 export const selectTotalCount = (state: RootState): number =>
   state.grading.qualitativeScales.totalCount;
 
-export const selectQualitativeScalesStatus = (state: RootState): RequestStatusT =>
-  state.grading.qualitativeScales.status;
+export const selectQualitativeScalesStatus = (
+  state: RootState,
+): RequestStatusT => state.grading.qualitativeScales.status;
 
 export const selectQualitativeScalesError = (state: RootState): string | null =>
   state.grading.qualitativeScales.error;

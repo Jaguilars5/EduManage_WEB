@@ -1,10 +1,13 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
+
 import { inputClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import type { SubmitErrorState } from "@shared/utils/validationErrors";
+
 import { qualitativeScaleSchema } from "../qualitative-scales.utils";
+
+import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type {
   QualitativeScaleFormValues,
   QualitativeScaleT,
@@ -21,10 +24,10 @@ interface Props {
 
 const getFieldLabel = (field: string): string =>
   ({
-    code: "Código",
+    code: "Codigo",
     name: "Nombre",
-    description: "Descripción",
-    numeric_equivalence: "Equivalencia numérica",
+    description: "Descripcion",
+    numeric_equivalence: "Equivalencia numerica",
     non_field_errors: "Error general",
   })[field] || field;
 
@@ -60,30 +63,33 @@ export const QualitativeScalesFormModal: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nueva"} Escala
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               Configure la escala cualitativa
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
             <X className="size-5" />
           </button>
         </div>
 
-        <ErrrosInForm submitErrors={submitErrors} getFieldLabel={getFieldLabel} />
+        <ErrorsInForm
+          submitErrors={submitErrors}
+          getFieldLabel={getFieldLabel}
+        />
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <CustomInput
-            label="Código"
+            label="Codigo"
             name="code"
             placeholder="Ej: EXC, SAT..."
             value={formik.values.code}
@@ -107,7 +113,7 @@ export const QualitativeScalesFormModal: React.FC<Props> = ({
           />
 
           <CustomInput
-            label="Descripción"
+            label="Descripcion"
             name="description"
             placeholder="Ej: Desempeño excepcional..."
             value={formik.values.description}
@@ -115,15 +121,13 @@ export const QualitativeScalesFormModal: React.FC<Props> = ({
             onChange={formik.handleChange}
             type="text"
             error={
-              formik.touched.description
-                ? formik.errors.description
-                : undefined
+              formik.touched.description ? formik.errors.description : undefined
             }
             className={inputClassname}
           />
 
           <CustomInput
-            label="Equivalencia Numérica (0-10)"
+            label="Equivalencia Numerica (0-10)"
             name="numeric_equivalence"
             placeholder="Ej: 10.00"
             value={formik.values.numeric_equivalence}
@@ -138,18 +142,18 @@ export const QualitativeScalesFormModal: React.FC<Props> = ({
             className={inputClassname}
           />
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg hover:bg-primary-hover"
             >
               {formik.isSubmitting && (
                 <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

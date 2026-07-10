@@ -1,5 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { SubjectAcademicConfigT } from "./subject-academic-config.types";
@@ -26,7 +27,10 @@ const subjectAcademicConfigSlice = createSlice({
       state.status = "loading";
       state.error = null;
     },
-    loadSuccess(state, action: PayloadAction<{ items: SubjectAcademicConfigT[]; count: number }>) {
+    loadSuccess(
+      state,
+      action: PayloadAction<{ items: SubjectAcademicConfigT[]; count: number }>,
+    ) {
       state.subjectAcademicConfigs = action.payload.items;
       state.totalCount = action.payload.count;
       state.status = "succeeded";
@@ -86,7 +90,9 @@ export const selectSubjectAcademicConfigsStatus = (
   state: RootState,
 ): RequestStatusT => state.academic.subjectAcademicConfigs.status;
 
-export const selectSubjectAcademicConfigTotalCount = (state: RootState): number => state.academic.subjectAcademicConfigs.totalCount;
+export const selectSubjectAcademicConfigTotalCount = (
+  state: RootState,
+): number => state.academic.subjectAcademicConfigs.totalCount;
 
 export const selectSubjectAcademicConfigError = (
   state: RootState,

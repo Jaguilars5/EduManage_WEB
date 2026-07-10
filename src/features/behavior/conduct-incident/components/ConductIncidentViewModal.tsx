@@ -2,6 +2,7 @@ import { AlertTriangle, Calendar, FileText, User, X } from "lucide-react";
 import { useEffect, useReducer } from "react";
 
 import { DetailRow } from "@shared/components/DetailRow";
+
 import { conductIncidentService } from "../conduct-incident.service";
 
 import type { ConductIncidentT } from "../conduct-incident.types";
@@ -57,20 +58,20 @@ export const ConductIncidentViewModal: React.FC<
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative flex max-h-[85vh] w-full max-w-lg flex-col animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-3">
+      <div className="relative flex max-h-[85vh] w-full max-w-lg flex-col animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-3">
           <div>
-            <h3 className="text-base font-semibold text-slate-900">
+            <h3 className="text-base font-semibold text-text">
               Incidente de Conducta
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-secondary">
               Detalle del incidente reportado
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
           >
             <X className="size-5" />
           </button>
@@ -80,17 +81,17 @@ export const ConductIncidentViewModal: React.FC<
             <div className="flex animate-pulse flex-col gap-3 py-2">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-start gap-2">
-                  <div className="size-7 rounded-lg bg-slate-100" />
+                  <div className="size-7 rounded-lg bg-muted" />
                   <div className="flex-1 space-y-1">
-                    <div className="h-2.5 w-16 rounded bg-slate-100" />
-                    <div className="h-3.5 w-40 rounded bg-slate-100" />
+                    <div className="h-2.5 w-16 rounded bg-muted" />
+                    <div className="h-3.5 w-40 rounded bg-muted" />
                   </div>
                 </div>
               ))}
             </div>
           )}
           {state.error && (
-            <div className="flex items-center gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            <div className="flex items-center gap-2 rounded-lg bg-danger-bg p-3 text-sm text-danger">
               <X className="size-4 shrink-0" />
               {state.error}
             </div>
@@ -130,15 +131,15 @@ export const ConductIncidentViewModal: React.FC<
                 />
               </div>
               {state.data.description && (
-                <p className="rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">
-                  <span className="font-semibold text-slate-500">
-                    Descripción:{" "}
+                <p className="rounded-md bg-muted px-3 py-2 text-xs text-text-secondary">
+                  <span className="font-semibold text-text-secondary">
+                    Descripcion:{" "}
                   </span>
                   {state.data.description}
                 </p>
               )}
               {state.data.actions_taken && (
-                <p className="rounded-md bg-blue-50 px-3 py-2 text-xs text-blue-700">
+                <p className="rounded-md bg-info-bg px-3 py-2 text-xs text-info">
                   <span className="font-semibold">Acciones tomadas: </span>
                   {state.data.actions_taken}
                 </p>
@@ -146,11 +147,11 @@ export const ConductIncidentViewModal: React.FC<
             </div>
           )}
         </div>
-        <div className="flex shrink-0 items-center justify-end border-t border-slate-200 px-5 py-3">
+        <div className="flex shrink-0 items-center justify-end border-t border-border px-5 py-3">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text-secondary shadow-sm transition-colors hover:bg-muted"
           >
             Cerrar
           </button>

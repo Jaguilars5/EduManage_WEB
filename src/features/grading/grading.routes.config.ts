@@ -3,17 +3,10 @@ import { lazy } from "react";
 
 import { UserRoleEnum } from "@features/auth";
 import {
-  ACTIVITY_TYPES_PERMISSIONS,
-  BLOCK_COMPONENTS_PERMISSIONS,
-  EVALUATION_BLOCKS_PERMISSIONS,
-  EVALUATIVE_ACTIVITY_PERMISSIONS,
-  GRADE_HISTORY_PERMISSIONS,
-  PERIOD_GRADE_SUMMARIES_PERMISSIONS,
-  QUALITATIVE_SCALE_SUBLEVEL_PERMISSIONS,
-  QUALITATIVE_SCALES_PERMISSIONS,
-  STUDENT_NOTES_PERMISSIONS,
+    ACTIVITY_TYPES_PERMISSIONS, BLOCK_COMPONENTS_PERMISSIONS, EVALUATION_BLOCKS_PERMISSIONS,
+    EVALUATIVE_ACTIVITY_PERMISSIONS, GRADE_HISTORY_PERMISSIONS, PERIOD_GRADE_SUMMARIES_PERMISSIONS,
+    QUALITATIVE_SCALES_PERMISSIONS, STUDENT_NOTES_PERMISSIONS
 } from "@features/grading";
-
 import { STUDENT_ROUTES } from "@features/student/student.routes";
 
 import { GRADING_ROUTES } from "./grading.routes";
@@ -57,20 +50,6 @@ export const gradingRoutes: RoutesConfigItem[] = [
         isVisibleInNavbar: true,
         icon: null,
         order: 2,
-      },
-      {
-        key: "qualitative-scale-sublevels",
-        path: GRADING_ROUTES.QUALITATIVE_SCALE_SUBLEVELS,
-        element: lazy(
-          () =>
-            import("@features/grading/qualitative-scale-sublevels/QualitativeScaleSublevelsPage"),
-        ),
-        permission: [QUALITATIVE_SCALE_SUBLEVEL_PERMISSIONS.GET],
-        roles: [UserRoleEnum.DIRECTOR],
-        title: "Escalas x Subnivel",
-        isVisibleInNavbar: true,
-        icon: null,
-        order: 3,
       },
       // ===================== MAESTRAS =====================
       {

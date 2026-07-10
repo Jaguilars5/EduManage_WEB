@@ -17,7 +17,7 @@ export const TableRowOptions: React.FC<TableRowOptionsProps> = ({
     <div className="flex items-center justify-center space-x-2">
       {activeOption.includes("view") && (
         <button
-          className="rounded-full bg-indigo-100 p-2 text-xs text-indigo-500 hover:bg-indigo-500 hover:text-white"
+          className="rounded-full bg-primary-soft p-2 text-xs text-primary hover:bg-primary hover:text-primary-fg transition-colors"
           onClick={onView}
         >
           <Eye />
@@ -25,7 +25,7 @@ export const TableRowOptions: React.FC<TableRowOptionsProps> = ({
       )}
       {activeOption.includes("edit") && (
         <button
-          className="rounded-full bg-green-100 p-2 text-xs text-green-500 hover:bg-green-500 hover:text-white"
+          className="rounded-full bg-success-bg p-2 text-xs text-success hover:bg-success hover:text-white transition-colors"
           onClick={onEdit}
         >
           <Edit />
@@ -33,7 +33,7 @@ export const TableRowOptions: React.FC<TableRowOptionsProps> = ({
       )}
       {activeOption.includes("delete") && (
         <button
-          className="rounded-full bg-red-100 p-2 text-xs text-red-500 hover:bg-red-500 hover:text-white"
+          className="rounded-full bg-danger-bg p-2 text-xs text-danger hover:bg-danger hover:text-white transition-colors"
           onClick={onDelete}
         >
           <Trash />

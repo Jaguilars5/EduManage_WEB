@@ -1,8 +1,8 @@
 import axios, { AxiosError } from "axios";
 
+import { AUTH_ENDPOINTS } from "@features/auth";
 import { tokenManager } from "@features/auth/auth-token.manager";
 
-import { AUTH_ENDPOINTS } from "@features/auth";
 import type { InternalAxiosRequestConfig } from "axios";
 import type { RefreshResponseT } from "@features/auth/auth.types";
 

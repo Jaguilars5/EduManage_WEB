@@ -2,13 +2,10 @@ import { ClipboardCheck, Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { GRADING_ROUTES } from "@features/grading/grading.routes";
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
+import { GRADING_ROUTES } from "@features/grading/grading.routes";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
@@ -180,8 +177,8 @@ export const EvaluativeActivityTable: React.FC<
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -194,8 +191,11 @@ export const EvaluativeActivityTable: React.FC<
           name="filter-tss"
           label=""
           placeholder="Todas las clases"
-          value={tssFilter}
-          options={teacherSubjectSectionOptions}
+          value={tssFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...teacherSubjectSectionOptions,
+          ]}
           onChange={(option) =>
             handleTssFilterChange(option.value ? Number(option.value) : 0)
           }
@@ -205,8 +205,11 @@ export const EvaluativeActivityTable: React.FC<
           name="filter-period"
           label=""
           placeholder="Todos los períodos"
-          value={periodFilter}
-          options={academicPeriodOptions}
+          value={periodFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...academicPeriodOptions,
+          ]}
           onChange={(option) =>
             handlePeriodFilterChange(option.value ? Number(option.value) : 0)
           }
@@ -241,7 +244,7 @@ export const EvaluativeActivityTable: React.FC<
             <button
               type="button"
               onClick={() => goToGradebook(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-emerald-500 hover:bg-emerald-50"
+              className="inline-flex items-center justify-center rounded-md p-2 text-success hover:bg-success-bg"
               title="Calificar"
             >
               <ClipboardCheck className="size-4" />
@@ -249,7 +252,7 @@ export const EvaluativeActivityTable: React.FC<
             <button
               type="button"
               onClick={() => onView(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
               title="Ver"
             >
               <Eye className="size-4" />
@@ -258,7 +261,7 @@ export const EvaluativeActivityTable: React.FC<
               <button
                 type="button"
                 onClick={() => onEdit(s)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -268,7 +271,7 @@ export const EvaluativeActivityTable: React.FC<
               <button
                 type="button"
                 onClick={() => onDelete(s)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

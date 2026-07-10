@@ -14,6 +14,7 @@ export interface CustomInputProps {
   className?: CustomInputClassNameProps;
   disabled?: boolean;
   error?: string;
+  success?: boolean;
   helperText?: string;
   id?: string;
   label?: string;

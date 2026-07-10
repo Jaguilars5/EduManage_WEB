@@ -1,20 +1,15 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
+
 import { qualitativeScaleService } from "../qualitative-scales.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
-  mutationError,
-  selectQualitativeScales,
-  selectTotalCount,
-  selectQualitativeScalesStatus,
-  selectQualitativeScalesError,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectQualitativeScales, selectQualitativeScalesError, selectQualitativeScalesStatus,
+    selectTotalCount
 } from "../qualitative-scales.slice";
+
 import type {
   QualitativeScaleCreateParamsT,
   QualitativeScaleDeleteParamsT,

@@ -1,5 +1,6 @@
-import { PROTECTED_ROUTES } from "@app/routes";
 import { Link } from "react-router-dom";
+
+import { PROTECTED_ROUTES } from "@app/routes";
 
 export default function NotFoundPage() {
   return (

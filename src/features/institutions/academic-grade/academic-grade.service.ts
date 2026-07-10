@@ -1,10 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ACADEMIC_GRADE_ENDPOINTS } from "./academic-grade.constants";
+
 import type {
   PaginatedData,
   ResponseApi,
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { ACADEMIC_GRADE_ENDPOINTS } from "./academic-grade.constants";
 import type {
   AcademicGradeCreateParamsT,
   AcademicGradeDeleteParamsT,
@@ -39,6 +41,7 @@ class AcademicGradeService implements AcademicGradeServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

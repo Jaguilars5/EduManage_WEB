@@ -3,10 +3,10 @@ import { lazy } from "react";
 
 import { UserRoleEnum } from "@features/auth";
 
+import { IAM_ROUTES } from "./iam.routes";
 import { PERMISSION_PERMISSIONS } from "./permission";
 import { ROLE_PERMISSIONS } from "./roles";
 import { USER_PERMISSIONS } from "./users";
-import { IAM_ROUTES } from "./iam.routes";
 
 import type { RoutesConfigItem } from "@app/routes.config";
 

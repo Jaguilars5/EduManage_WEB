@@ -1,15 +1,14 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
+
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
   SectionListParamsT,
@@ -180,7 +179,11 @@ export const SectionTable: React.FC<SectionTableProps> = ({
 
   const hasNextPage = sections.length >= pageSize;
   const columns: TableColumnProps<SectionT>[] = [
-    { key: "parallel", label: "Paralelo", className: tableFirstColumnClassname },
+    {
+      key: "parallel",
+      label: "Paralelo",
+      className: tableFirstColumnClassname,
+    },
     {
       key: "school_year_name",
       label: "Año Escolar",
@@ -204,22 +207,22 @@ export const SectionTable: React.FC<SectionTableProps> = ({
     },
   ];
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
           onChange={handleSearch}
           value={search}
           className="relative min-w-50 flex-1"
-          placeholder="Filtrar secciones..."
+          placeholder="Filtrar paralelos..."
         />
         <CustomSelect
           name="school_year"
           label=""
           placeholder="Año escolar"
           value={schoolYear ? String(schoolYear) : ""}
-          options={schoolYearOptions}
+          options={[{ label: "Todos", value: "" }, ...schoolYearOptions]}
           onChange={(option) =>
             handleSchoolYearChange(
               option.value ? Number(option.value) : undefined,
@@ -232,12 +235,25 @@ export const SectionTable: React.FC<SectionTableProps> = ({
           label=""
           placeholder="Grado"
           value={academicGrade ? String(academicGrade) : ""}
-          options={academicGradeOptions}
+          options={[{ label: "Todos", value: "" }, ...academicGradeOptions]}
           onChange={(option) =>
             handleAcademicGradeChange(
               option.value ? Number(option.value) : undefined,
             )
           }
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
         <CustomSelect
@@ -249,18 +265,6 @@ export const SectionTable: React.FC<SectionTableProps> = ({
           onChange={(option) =>
             handleOrdering(option.value as SectionOrderingT)
           }
-          className={filterSelectClassname}
-        />
-        <CustomSelect
-          name="is_active"
-          label=""
-          placeholder="Estado"
-          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
-          options={[
-            { label: "Activos", value: "true" },
-            { label: "Inactivos", value: "false" },
-          ]}
-          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
       </div>
@@ -281,7 +285,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
             <button
               type="button"
               onClick={() => onView(section)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted transition-colors"
               title="Ver"
             >
               <Eye className="size-4" />
@@ -290,7 +294,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(section)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted transition-colors"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -300,7 +304,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
               <button
                 type="button"
                 onClick={() => onDelete(section)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg transition-colors"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

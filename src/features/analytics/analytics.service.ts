@@ -1,9 +1,15 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ANALYTICS_ENDPOINTS, RISK_SCORE_ENDPOINTS } from "./analytics.constants";
+
 import type {
   BatchCalcResultT,
   CalculateRiskParamsT,
+  CumulativeEnrollmentPointT,
   DashboardOverviewParamsT,
   DashboardOverviewT,
+  DirectorDashboardParamsT,
+  DirectorDashboardResponseT,
   EarlyAlertListParamsT,
   EarlyAlertT,
   EnrollmentTrendParamsT,
@@ -12,15 +18,16 @@ import type {
   RecalculatePeriodParamsT,
   RiskDistributionByGradeT,
   RiskScoreListParamsT,
+  SchoolYearEnrollmentT,
   SectionSummaryParamsT,
   SectionSummaryT,
   StudentAtRiskT,
   StudentFeatureSnapshotT,
   StudentRiskScoreT,
   StudentsAtRiskParamsT,
+  TeacherDashboardParamsT,
+  TeacherDashboardResponseT,
 } from "./analytics.types";
-import { ANALYTICS_ENDPOINTS, RISK_SCORE_ENDPOINTS } from "./analytics.constants";
-
 import type { PaginatedResponseApi, ResponseApi } from "@shared/types/api.response.types";
 
 class AnalyticsService {
@@ -72,6 +79,50 @@ class AnalyticsService {
     try {
       const { data } = await apiClient.get<ResponseApi<EnrollmentTrendPointT[]>>(
         ANALYTICS_ENDPOINTS.DASHBOARD_ENROLLMENT_TREND(params?.school_year_id),
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async getEnrollmentComparison(): Promise<SchoolYearEnrollmentT[]> {
+    try {
+      const { data } = await apiClient.get<ResponseApi<SchoolYearEnrollmentT[]>>(
+        ANALYTICS_ENDPOINTS.DASHBOARD_ENROLLMENT_COMPARISON(),
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async getEnrollmentCumulative(schoolYearId: number): Promise<CumulativeEnrollmentPointT[]> {
+    try {
+      const { data } = await apiClient.get<ResponseApi<CumulativeEnrollmentPointT[]>>(
+        ANALYTICS_ENDPOINTS.DASHBOARD_ENROLLMENT_CUMULATIVE(schoolYearId),
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async getDirectorDashboard(params: DirectorDashboardParamsT): Promise<DirectorDashboardResponseT> {
+    try {
+      const { data } = await apiClient.get<ResponseApi<DirectorDashboardResponseT>>(
+        ANALYTICS_ENDPOINTS.DASHBOARD_DIRECTOR(params),
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async getTeacherDashboard(params: TeacherDashboardParamsT): Promise<TeacherDashboardResponseT> {
+    try {
+      const { data } = await apiClient.get<ResponseApi<TeacherDashboardResponseT>>(
+        ANALYTICS_ENDPOINTS.DASHBOARD_TEACHER(params),
       );
       return data.data;
     } catch (error) {

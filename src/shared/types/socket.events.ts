@@ -14,9 +14,16 @@ export interface NotificationEvent {
   data: Record<string, unknown>;
 }
 
+export interface EarlyAlertsGeneratedEvent {
+  period_id: number;
+  total_processed: number;
+  alerts_created: number;
+}
+
 export interface SocketEventMap {
   task_completed: TaskCompletedEvent;
   notification: NotificationEvent;
+  early_alerts_generated: EarlyAlertsGeneratedEvent;
 }
 
 export type SocketEventName = keyof SocketEventMap;

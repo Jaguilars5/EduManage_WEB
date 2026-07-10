@@ -1,5 +1,6 @@
-import { sectionService } from "@features/institutions/section/section.service";
 import { useEffect, useReducer } from "react";
+
+import { sectionService } from "@features/institutions/section/section.service";
 
 type Option = { label: string; value: string };
 

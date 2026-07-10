@@ -6,14 +6,14 @@ import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
 import { ACADEMIC_PERIOD_PERMISSIONS } from "./academic-period.constants";
-import { useAcademicPeriodController } from "./hooks/useAcademicPeriodController";
-import { useAcademicPeriodForm } from "./hooks/useAcademicPeriodForm";
-import { usePeriodTypeOptions } from "./hooks/usePeriodTypeOptions";
-import { useSchoolYearOptions } from "./hooks/useSchoolYearOptions";
 import { AcademicPeriodDeleteModal } from "./components/AcademicPeriodDeleteModal";
 import { AcademicPeriodFormModal } from "./components/AcademicPeriodFormModal";
 import { AcademicPeriodTable } from "./components/AcademicPeriodTable";
 import { AcademicPeriodViewModal } from "./components/AcademicPeriodViewModal";
+import { useAcademicPeriodController } from "./hooks/useAcademicPeriodController";
+import { useAcademicPeriodForm } from "./hooks/useAcademicPeriodForm";
+import { usePeriodTypeOptions } from "./hooks/usePeriodTypeOptions";
+import { useSchoolYearOptions } from "./hooks/useSchoolYearOptions";
 
 import type { AcademicPeriodT } from "./academic-period.types";
 
@@ -91,10 +91,10 @@ export default function AcademicPeriodsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Periodos Academicos
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona los periodos de evaluacion del ano lectivo
           </p>
         </div>

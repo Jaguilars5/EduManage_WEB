@@ -1,4 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { PeriodGradeSummaryT } from "./period-grade-summaries.types";
@@ -25,7 +27,10 @@ const periodGradeSummariesSlice = createSlice({
       state.status = "loading";
       state.error = null;
     },
-    loadSuccess(state, action: PayloadAction<{ items: PeriodGradeSummaryT[]; count: number }>) {
+    loadSuccess(
+      state,
+      action: PayloadAction<{ items: PeriodGradeSummaryT[]; count: number }>,
+    ) {
       state.periodGradeSummaries = action.payload.items;
       state.totalCount = action.payload.count;
       state.status = "succeeded";
@@ -72,17 +77,21 @@ export const {
   clearPeriodGradeSummariesError,
 } = periodGradeSummariesSlice.actions;
 
-export const selectPeriodGradeSummaries = (state: RootState): PeriodGradeSummaryT[] =>
+export const selectPeriodGradeSummaries = (
+  state: RootState,
+): PeriodGradeSummaryT[] =>
   state.grading.periodGradeSummaries.periodGradeSummaries;
 
 export const selectTotalCount = (state: RootState): number =>
   state.grading.periodGradeSummaries.totalCount;
 
-export const selectPeriodGradeSummariesStatus = (state: RootState): RequestStatusT =>
-  state.grading.periodGradeSummaries.status;
+export const selectPeriodGradeSummariesStatus = (
+  state: RootState,
+): RequestStatusT => state.grading.periodGradeSummaries.status;
 
-export const selectPeriodGradeSummariesError = (state: RootState): string | null =>
-  state.grading.periodGradeSummaries.error;
+export const selectPeriodGradeSummariesError = (
+  state: RootState,
+): string | null => state.grading.periodGradeSummaries.error;
 
 export const periodGradeSummariesReducer = periodGradeSummariesSlice.reducer;
 export default periodGradeSummariesSlice.reducer;

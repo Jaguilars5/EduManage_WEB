@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { SearchInput } from "@shared/components/Form";
 import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
@@ -11,10 +9,8 @@ import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
 import {
-  attendedOptions,
-  urgencyOptions,
-  alertTypeOptions,
-  useEarlyAlertFilterCatalogs,
+    alertTypeLabels, alertTypeOptions, attendedOptions, orderingOptions, urgencyLabels,
+    urgencyOptions, useEarlyAlertFilterCatalogs
 } from "../early-alerts.options";
 
 import type { TableColumnProps } from "@shared/components/Table";
@@ -28,57 +24,50 @@ import type {
   UrgencyLevelT,
 } from "../early-alerts.types";
 
-const OrderingOptions: { label: string; value: EarlyAlertOrderingT }[] = [
-  { label: "Detectado (reciente)", value: "-detected_at" },
-  { label: "Detectado (antiguo)", value: "detected_at" },
-  { label: "Urgencia (asc)", value: "urgency_level" },
-  { label: "Urgencia (desc)", value: "-urgency_level" },
-];
-
 const selectClassNames = {
   container: "min-w-40",
-  label: "mb-1 block text-xs font-medium text-slate-600",
+  label: "mb-1 block text-xs font-medium text-text-secondary",
   select:
-    "block w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 shadow-sm transition focus:border-primary focus:ring-1 focus:ring-primary",
+    "block w-full rounded-md border border-border bg-surface px-2.5 py-1.5 text-sm text-text shadow-sm transition focus:border-primary focus:ring-1 focus:ring-primary",
 };
 
 type EarlyAlertTableProps = {
   data: EarlyAlertT[];
   isLoading: boolean;
   loadData: (params?: EarlyAlertListParamsT) => void;
-  onEdit: (entity: EarlyAlertT) => void;
-  onView: (entity: EarlyAlertT) => void;
-  onDelete: (entity: EarlyAlertT) => void;
-  onMarkAttended: (entity: EarlyAlertT) => void;
-  canEdit?: boolean;
+  onView?: (entity: EarlyAlertT) => void;
+  onDelete?: (entity: EarlyAlertT) => void;
+  onMarkAttended?: (entity: EarlyAlertT) => void;
   canDelete?: boolean;
 };
 
 const urgencyColor = (level: string | null): string => {
   const colors: Record<string, string> = {
-    low: "bg-blue-50 text-blue-700",
-    medium: "bg-amber-50 text-amber-700",
-    high: "bg-orange-50 text-orange-700",
-    critical: "bg-red-50 text-red-700",
+    low: "bg-info-bg text-info",
+    medium: "bg-warning-bg text-warning",
+    high: "bg-urgency-high-bg text-urgency-high",
+    critical: "bg-danger-bg text-danger",
   };
-  return colors[level ?? ""] || "bg-slate-100 text-slate-600";
+  return colors[level ?? ""] || "bg-muted text-text-secondary";
 };
 
 export const EarlyAlertTable = ({
   data,
   isLoading,
   loadData,
-  onEdit: _onEdit,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   onView: _onView,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   onDelete: _onDelete,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   onMarkAttended: _onMarkAttended,
-  canEdit: _canEdit,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   canDelete: _canDelete,
 }: EarlyAlertTableProps) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [ordering, setOrdering] = useState<EarlyAlertOrderingT>("-detected_at");
+  const [ordering, setOrdering] = useState<string>("-detected_at");
   const [hasSearched, setHasSearched] = useState(false);
   const [attendedFilter, setAttendedFilter] = useState<string>("");
   const [urgencyFilter, setUrgencyFilter] = useState<string>("");
@@ -111,7 +100,7 @@ export const EarlyAlertTable = ({
           overrides?.search !== undefined
             ? overrides.search
             : search || undefined,
-        ordering: overrides?.ordering ?? ordering,
+        ordering: overrides?.ordering ?? (ordering ? (ordering as EarlyAlertOrderingT) : undefined),
         filters: overrides?.filters ?? buildFilters(),
       });
     },
@@ -137,11 +126,11 @@ export const EarlyAlertTable = ({
   );
 
   const handleOrderingChange = useCallback(
-    (e: React.ChangeEvent<HTMLSelectElement>) => {
-      const newOrdering = e.target.value as EarlyAlertOrderingT;
+    (opt: SelectOptionT) => {
+      const newOrdering = opt.value as string;
       setOrdering(newOrdering);
       setPage(1);
-      fetchData({ page: 1, ordering: newOrdering });
+      fetchData({ page: 1, ordering: newOrdering ? (newOrdering as EarlyAlertOrderingT) : undefined });
     },
     [fetchData],
   );
@@ -174,7 +163,7 @@ export const EarlyAlertTable = ({
       key: "alert_type",
       label: "Tipo",
       className: tableColumnsClassname,
-      render: (p) => <span>{p.alert_type ?? "—"}</span>,
+      render: (p) => <span>{alertTypeLabels[p.alert_type ?? ""] ?? p.alert_type ?? "—"}</span>,
     },
     {
       key: "urgency_level",
@@ -184,7 +173,7 @@ export const EarlyAlertTable = ({
         <span
           className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${urgencyColor(p.urgency_level)}`}
         >
-          {p.urgency_level ?? "—"}
+          {urgencyLabels[p.urgency_level ?? ""] ?? p.urgency_level ?? "—"}
         </span>
       ),
     },
@@ -199,10 +188,10 @@ export const EarlyAlertTable = ({
       className: tableColumnsClassname,
       render: (p) => (
         <span
-          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${p.attended ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}
+          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${p.attended ? "bg-success-bg text-success" : "bg-warning-bg text-warning"}`}
         >
           <span
-            className={`size-1.5 rounded-full ${p.attended ? "bg-emerald-500" : "bg-amber-500"}`}
+            className={`size-1.5 rounded-full ${p.attended ? "bg-success" : "bg-warning"}`}
           />
           {p.attended ? "Atendida" : "Pendiente"}
         </span>
@@ -211,8 +200,8 @@ export const EarlyAlertTable = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-end gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -222,53 +211,45 @@ export const EarlyAlertTable = ({
           placeholder="Filtrar alertas..."
         />
         <CustomSelect
-          name="filter-attended"
-          label="Estado"
-          placeholder="Todos"
-          value={attendedFilter}
-          options={attendedOptions}
-          onChange={makeSelectHandler(setAttendedFilter)}
-          className={selectClassNames}
-        />
-        <CustomSelect
-          name="filter-urgency"
-          label="Urgencia"
-          placeholder="Todas"
-          value={urgencyFilter}
-          options={urgencyOptions}
-          onChange={makeSelectHandler(setUrgencyFilter)}
+          name="filter-period"
+          placeholder="Período"
+          value={periodFilter}
+          options={academicPeriodOptions}
+          onChange={makeNumberHandler(setPeriodFilter)}
           className={selectClassNames}
         />
         <CustomSelect
           name="filter-type"
-          label="Tipo"
-          placeholder="Todos"
+          placeholder="Tipo"
           value={alertTypeFilter}
           options={alertTypeOptions}
           onChange={makeSelectHandler(setAlertTypeFilter)}
           className={selectClassNames}
         />
         <CustomSelect
-          name="filter-period"
-          label="Período"
-          placeholder="Todos"
-          value={periodFilter}
-          options={academicPeriodOptions}
-          onChange={makeNumberHandler(setPeriodFilter)}
+          name="filter-urgency"
+          placeholder="Urgencia"
+          value={urgencyFilter}
+          options={urgencyOptions}
+          onChange={makeSelectHandler(setUrgencyFilter)}
           className={selectClassNames}
         />
-        <select
+        <CustomSelect
+          name="filter-attended"
+          placeholder="Estado"
+          value={attendedFilter}
+          options={attendedOptions}
+          onChange={makeSelectHandler(setAttendedFilter)}
+          className={selectClassNames}
+        />
+        <CustomSelect
+          name="filter-ordering"
+          placeholder="Ordenar por"
           value={ordering}
+          options={orderingOptions}
           onChange={handleOrderingChange}
-          className="block w-auto rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          aria-label="Ordenar por"
-        >
-          {OrderingOptions.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          className={selectClassNames}
+        />
       </div>
 
       <CustomTable<EarlyAlertT>

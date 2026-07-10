@@ -1,8 +1,13 @@
-import { enrollmentService } from "@features/students/enrollments/enrollments.service";
-import { academicPeriodService } from "@features/academic/academic-period";
-import { subjectOfferingService } from "@features/academic/subject-offering/subject-offering.service";
-import { qualitativeScaleService } from "@features/grading/qualitative-scales/qualitative-scales.service";
 import { useEffect, useReducer } from "react";
+
+import { academicPeriodService } from "@features/academic/academic-period";
+import {
+    subjectOfferingService
+} from "@features/academic/subject-offering/subject-offering.service";
+import {
+    qualitativeScaleService
+} from "@features/grading/qualitative-scales/qualitative-scales.service";
+import { enrollmentService } from "@features/students/enrollments/enrollments.service";
 
 interface Option {
   label: string;
@@ -70,7 +75,7 @@ export const usePeriodGradeSummaryOptions = () => {
       academicPeriodService.list({ page: 1, pageSize: 100 }),
       qualitativeScaleService.list({ page: 1, pageSize: 100 }),
     ])
-      .then(([enrollments, { items: subjectOfferings }, { items: academicPeriods }, { items: qualitativeScales }]) => {
+      .then(([{ items: enrollments }, { items: subjectOfferings }, { items: academicPeriods }, { items: qualitativeScales }]) => {
         if (cancelled) return;
         dispatch({
           type: "success",

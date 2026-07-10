@@ -1,20 +1,22 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
+import { X } from "lucide-react";
+
 import { inputClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput } from "@shared/components/Form";
+
 import { academicLevelSchema } from "../academic-level.utils";
+
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type {
   AcademicLevelFormValues,
   AcademicLevelT,
 } from "../academic-level.types";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import { X } from "lucide-react";
-
 const getFieldLabel = (f: string): string =>
   ({
-    code: "Código",
+    code: "Codigo",
     name: "Nombre",
-    description: "Descripción",
+    description: "Descripcion",
     non_field_errors: "Error general",
   })[f] || f;
 
@@ -55,34 +57,34 @@ export const AcademicLevelFormModal: React.FC<AcademicLevelFormModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nuevo"} Nivel
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Configure el nivel académico
+            <p className="mt-0.5 text-sm text-text-secondary">
+              Configure el nivel academico
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted transition-colors"
           >
             <X className="size-5" />
           </button>
         </div>
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
         )}
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <CustomInput
-            label="Código"
+            label="Codigo"
             name="code"
             placeholder="Ej: BASICA, BGU"
             value={formik.values.code}
@@ -95,7 +97,7 @@ export const AcademicLevelFormModal: React.FC<AcademicLevelFormModalProps> = ({
           <CustomInput
             label="Nombre"
             name="name"
-            placeholder="Ej: Educación Básica"
+            placeholder="Ej: Educacion Bi¡sica"
             value={formik.values.name}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -104,9 +106,9 @@ export const AcademicLevelFormModal: React.FC<AcademicLevelFormModalProps> = ({
             className={inputClassname}
           />
           <CustomInput
-            label="Descripción"
+            label="Descripcion"
             name="description"
-            placeholder="Descripción opcional"
+            placeholder="Descripcion opcional"
             value={formik.values.description}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -117,18 +119,18 @@ export const AcademicLevelFormModal: React.FC<AcademicLevelFormModalProps> = ({
             className={inputClassname}
           />
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-60"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-60 transition-colors"
             >
               {formik.isSubmitting ? "Guardando..." : "Guardar"}
             </button>

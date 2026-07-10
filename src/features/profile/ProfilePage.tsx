@@ -7,10 +7,10 @@ export default function ProfilePage() {
         <p className="text-xs font-bold uppercase tracking-widest text-primary">
           Cuenta
         </p>
-        <h2 className="mt-2 text-xl font-extrabold text-slate-900 md:text-2xl">
+        <h2 className="mt-2 text-xl font-extrabold text-text md:text-2xl">
           Perfil del usuario
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-text-secondary">
           Actualiza tus datos personales
         </p>
       </div>

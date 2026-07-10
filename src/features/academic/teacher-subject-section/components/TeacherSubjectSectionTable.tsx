@@ -1,11 +1,8 @@
-import { ChevronDown, ChevronRight, Eye, Pencil, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
@@ -13,6 +10,7 @@ import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
 import { useTeacherAssignmentFilters } from "../hooks/useTeacherAssignmentFilters";
+
 import type {
   GradeFilterValue,
   SchoolYearFilterValue,
@@ -21,7 +19,6 @@ import type {
   SubjectFilterValue,
   TeacherFilterValue,
 } from "../hooks/useTeacherAssignmentFilters";
-
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -30,7 +27,6 @@ import type {
   TeacherSubjectSectionOrderingT,
   TeacherSubjectSectionT,
 } from "../teacher-subject-section.types";
-
 
 const ORDERING_OPTIONS: {
   label: string;
@@ -46,43 +42,14 @@ type TeacherSubjectSectionTableProps = {
   teacherSubjectSections: TeacherSubjectSectionT[];
   totalCount: number;
   isLoading: boolean;
-  loadTeacherSubjectSections: (params?: TeacherSubjectSectionListParamsT) => void;
+  loadTeacherSubjectSections: (
+    params?: TeacherSubjectSectionListParamsT,
+  ) => void;
   onEdit: (assignment: TeacherSubjectSectionT) => void;
   onView: (assignment: TeacherSubjectSectionT) => void;
   onDelete: (assignment: TeacherSubjectSectionT) => void;
   canEdit?: boolean;
   canDelete?: boolean;
-};
-
-type GroupedRow = {
-  id: number;
-  userName: string;
-  total: number;
-  active: number;
-  assignments: TeacherSubjectSectionT[];
-};
-
-const groupByUser = (rows: TeacherSubjectSectionT[]): GroupedRow[] => {
-  const map = new Map<number, GroupedRow>();
-  for (const row of rows) {
-    const existing = map.get(row.user);
-    if (existing) {
-      existing.assignments.push(row);
-      existing.total += 1;
-      if (row.is_active) existing.active += 1;
-    } else {
-      map.set(row.user, {
-        id: row.user,
-        userName: row.user_name,
-        total: 1,
-        active: row.is_active ? 1 : 0,
-        assignments: [row],
-      });
-    }
-  }
-  return Array.from(map.values()).sort((a, b) =>
-    a.userName.localeCompare(b.userName),
-  );
 };
 
 export const TeacherSubjectSectionTable = ({
@@ -102,39 +69,34 @@ export const TeacherSubjectSectionTable = ({
   const [ordering, setOrdering] =
     useState<TeacherSubjectSectionOrderingT>("-id");
   const [hasSearched, setHasSearched] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<Record<number, boolean>>(
-    {},
-  );
 
   const [gradeFilter, setGradeFilter] = useState<GradeFilterValue>(0);
-  const [schoolYearFilter, setSchoolYearFilter] =
-    useState<SchoolYearFilterValue>(0);
-  const [sectionFilter, setSectionFilter] =
-    useState<SectionFilterValue>(0);
-  const [subjectFilter, setSubjectFilter] =
-    useState<SubjectFilterValue>(0);
-  const [teacherFilter, setTeacherFilter] =
-    useState<TeacherFilterValue>(0);
+  const [sectionFilter, setSectionFilter] = useState<SectionFilterValue>(0);
+  const [subjectFilter, setSubjectFilter] = useState<SubjectFilterValue>(0);
+  const [teacherFilter, setTeacherFilter] = useState<TeacherFilterValue>(0);
   const [statusFilter, setStatusFilter] = useState<StatusFilterValue>("");
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const {
-    gradeOptions,
-    schoolYearOptions,
-    sectionOptions,
-    subjectOptions,
-    teacherOptions,
-    statusOptions,
-  } = useTeacherAssignmentFilters();
-
-  const groupedRows = useMemo(() => groupByUser(teacherSubjectSections), [teacherSubjectSections]);
+  const { gradeOptions, sectionOptions, subjectOptions, teacherOptions } =
+    useTeacherAssignmentFilters();
 
   const buildFilters = useCallback(
-    (overrides?: Partial<Record<string, GradeFilterValue | SchoolYearFilterValue | SectionFilterValue | SubjectFilterValue | TeacherFilterValue | StatusFilterValue>>): TeacherSubjectSectionFiltersT | undefined => {
+    (
+      overrides?: Partial<
+        Record<
+          string,
+          | GradeFilterValue
+          | SchoolYearFilterValue
+          | SectionFilterValue
+          | SubjectFilterValue
+          | TeacherFilterValue
+          | StatusFilterValue
+        >
+      >,
+    ): TeacherSubjectSectionFiltersT | undefined => {
       const f = {
         academic_grade: overrides?.academic_grade ?? gradeFilter,
-        school_year: overrides?.school_year ?? schoolYearFilter,
         section: overrides?.section ?? sectionFilter,
         subject: overrides?.subject ?? subjectFilter,
         user: overrides?.user ?? teacherFilter,
@@ -143,7 +105,7 @@ export const TeacherSubjectSectionTable = ({
       const cleaned: Record<string, number | boolean> = {};
       for (const [key, value] of Object.entries(f)) {
         if (value === 0 || value === "") continue;
-        if ((key === "is_active") && typeof value === "string") {
+        if (key === "is_active" && typeof value === "string") {
           cleaned[key] = value === "active";
           continue;
         }
@@ -151,7 +113,7 @@ export const TeacherSubjectSectionTable = ({
       }
       return Object.keys(cleaned).length > 0 ? cleaned : undefined;
     },
-    [gradeFilter, schoolYearFilter, sectionFilter, subjectFilter, teacherFilter, statusFilter],
+    [gradeFilter, sectionFilter, subjectFilter, teacherFilter, statusFilter],
   );
 
   const fetchData = useCallback(
@@ -173,7 +135,14 @@ export const TeacherSubjectSectionTable = ({
         filters: overrides?.filters ?? buildFilters(),
       });
     },
-    [loadTeacherSubjectSections, page, pageSize, search, ordering, buildFilters],
+    [
+      loadTeacherSubjectSections,
+      page,
+      pageSize,
+      search,
+      ordering,
+      buildFilters,
+    ],
   );
 
   useEffect(() => {
@@ -197,7 +166,9 @@ export const TeacherSubjectSectionTable = ({
 
   const handleOrderingChange = useCallback(
     (option: SelectOptionT) => {
-      const newOrdering = String(option.value) as TeacherSubjectSectionOrderingT;
+      const newOrdering = String(
+        option.value,
+      ) as TeacherSubjectSectionOrderingT;
       setOrdering(newOrdering);
       setPage(1);
       fetchData({ page: 1, ordering: newOrdering });
@@ -205,150 +176,60 @@ export const TeacherSubjectSectionTable = ({
     [fetchData],
   );
 
-  const makeFilterHandler = (key: string) =>
-    (option: SelectOptionT) => {
-      const val = Number(option.value);
-      const rawVal = String(option.value);
-      if (key === "academic_grade") setGradeFilter(val);
-      else if (key === "school_year") setSchoolYearFilter(val);
-      else if (key === "section") setSectionFilter(val);
-      else if (key === "subject") setSubjectFilter(val);
-      else if (key === "user") setTeacherFilter(val);
-      else if (key === "is_active") setStatusFilter(rawVal as StatusFilterValue);
-      setPage(1);
-    };
+  const makeFilterHandler = (key: string) => (option: SelectOptionT) => {
+    const val = Number(option.value);
+    const rawVal = String(option.value);
+    if (key === "academic_grade") setGradeFilter(val);
+    else if (key === "section") setSectionFilter(val);
+    else if (key === "subject") setSubjectFilter(val);
+    else if (key === "user") setTeacherFilter(val);
+    else if (key === "is_active") setStatusFilter(rawVal as StatusFilterValue);
+    setPage(1);
+  };
 
   useEffect(() => {
     fetchData({ page: 1 });
-  }, [gradeFilter, schoolYearFilter, sectionFilter, subjectFilter, teacherFilter, statusFilter]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const toggleGroup = useCallback((id: number) => {
-    setExpandedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
-  }, []);
+  }, [gradeFilter, sectionFilter, subjectFilter, teacherFilter, statusFilter]);
 
   const hasNextPage = totalCount > page * pageSize;
 
-  const groupColumns: TableColumnProps<GroupedRow>[] = useMemo(
-    () => [
-      {
-        key: "user",
-        label: "Docente",
-        className: {
-          th: tableFirstColumnClassname.th,
-          td: "py-3 pl-4 pr-3 text-sm",
-        },
-        render: (group) => (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
-              onClick={() => toggleGroup(group.id)}
-              aria-expanded={!!expandedGroups[group.id]}
-              aria-label={
-                expandedGroups[group.id]
-                  ? "Contraer asignaciones"
-                  : "Expandir asignaciones"
-              }
-            >
-              {expandedGroups[group.id] ? (
-                <ChevronDown className="size-4" />
-              ) : (
-                <ChevronRight className="size-4" />
-              )}
-            </button>
-            <span className="font-semibold text-slate-900">
-              {group.userName || `Docente #${group.id}`}
-            </span>
-          </div>
+  const columns: TableColumnProps<TeacherSubjectSectionT>[] = [
+    {
+      key: "user_name",
+      label: "Docente",
+      className: tableFirstColumnClassname,
+      render: (row) => (
+        <span className="font-semibold text-text">{row.user_name}</span>
+      ),
+    },
+    {
+      key: "subject_offering_subject_name",
+      label: "Materia",
+      className: tableColumnsClassname,
+      render: (row) => <span>{row.subject_offering_subject_name ?? "—"}</span>,
+    },
+    {
+      key: "subject_offering_section_name",
+      label: "Paralelo",
+      className: tableColumnsClassname,
+      render: (row) => <span>{row.subject_offering_section_name ?? "—"}</span>,
+    },
+    {
+      key: "is_active",
+      label: "Estado",
+      className: tableColumnsClassname,
+      render: (row) =>
+        row.is_active ? (
+          <Badge variant="default">Activo</Badge>
+        ) : (
+          <Badge variant="outline">Inactivo</Badge>
         ),
-      },
-      {
-        key: "total",
-        label: "Asignaturas",
-        className: {
-          th: tableColumnsClassname.th,
-          td: "px-3 py-3 text-sm text-slate-600",
-        },
-        render: (group) => (
-          <div className="flex items-center gap-2">
-            <Badge variant="default">{group.total}</Badge>
-            {group.active < group.total && (
-              <span className="text-xs text-slate-500">
-                ({group.active} activa{group.active === 1 ? "" : "s"})
-              </span>
-            )}
-          </div>
-        ),
-      },
-    ],
-    [expandedGroups, toggleGroup],
-  );
-
-  const assignmentColumns: TableColumnProps<TeacherSubjectSectionT>[] = useMemo(
-    () => [
-      {
-        key: "subject_offering_subject_name",
-        label: "Materia",
-        className: {
-          th: "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-slate-500",
-          td: "whitespace-nowrap px-3 py-2 text-sm font-medium text-slate-900",
-        },
-        render: (row) => (
-          <span>{row.subject_offering_subject_name ?? "—"}</span>
-        ),
-      },
-      {
-        key: "subject_offering_config_name",
-        label: "Curso",
-        className: {
-          th: "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-slate-500",
-          td: "whitespace-nowrap px-3 py-2 text-sm text-slate-600",
-        },
-        render: (row) => <span>{row.subject_offering_config_name ?? "—"}</span>,
-      },
-      {
-        key: "subject_offering_section_name",
-        label: "Sección",
-        className: {
-          th: "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-slate-500",
-          td: "whitespace-nowrap px-3 py-2 text-sm text-slate-600",
-        },
-        render: (row) => (
-          <span>{row.subject_offering_section_name ?? "—"}</span>
-        ),
-      },
-      {
-        key: "subject_offering_school_year_name",
-        label: "Año lectivo",
-        className: {
-          th: "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-slate-500",
-          td: "whitespace-nowrap px-3 py-2 text-sm text-slate-600",
-        },
-        render: (row) => (
-          <span>{row.subject_offering_school_year_name ?? "—"}</span>
-        ),
-      },
-      {
-        key: "is_active",
-        label: "Estado",
-        className: {
-          th: "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-slate-500",
-          td: "whitespace-nowrap px-3 py-2 text-sm",
-        },
-        render: (row) =>
-          row.is_active ? (
-            <Badge variant="default">Activo</Badge>
-          ) : (
-            <Badge variant="outline">Inactivo</Badge>
-          ),
-      },
-    ],
-    [],
-  );
+    },
+  ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -356,6 +237,72 @@ export const TeacherSubjectSectionTable = ({
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar por nombre, materia, sección..."
+        />
+
+        <CustomSelect
+          name="filter-grade"
+          label=""
+          placeholder="Grado"
+          value={gradeFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...gradeOptions,
+          ]}
+          onChange={makeFilterHandler("academic_grade")}
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="filter-section"
+          label=""
+          placeholder="Paralelo"
+          value={sectionFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...sectionOptions,
+          ]}
+          onChange={makeFilterHandler("section")}
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="filter-subject"
+          label=""
+          placeholder="Materia"
+          value={subjectFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...subjectOptions,
+          ]}
+          onChange={makeFilterHandler("subject")}
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="filter-teacher"
+          label=""
+          placeholder="Docente"
+          value={teacherFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...teacherOptions,
+          ]}
+          onChange={makeFilterHandler("user")}
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="filter-status"
+          label=""
+          placeholder="Estado"
+          value={statusFilter}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activo", value: "active" },
+            { label: "Inactivo", value: "inactive" },
+          ]}
+          onChange={makeFilterHandler("is_active")}
+          className={filterSelectClassname}
         />
 
         <CustomSelect
@@ -367,149 +314,58 @@ export const TeacherSubjectSectionTable = ({
           onChange={handleOrderingChange}
           className={filterSelectClassname}
         />
-
-        <CustomSelect
-          name="filter-school-year"
-          label=""
-          placeholder="Año lectivo"
-          value={schoolYearFilter as string | number}
-          options={schoolYearOptions}
-          onChange={makeFilterHandler("school_year")}
-          className={filterSelectClassname}
-        />
-
-        <CustomSelect
-          name="filter-grade"
-          label=""
-          placeholder="Grado"
-          value={gradeFilter as string | number}
-          options={gradeOptions}
-          onChange={makeFilterHandler("academic_grade")}
-          className={filterSelectClassname}
-        />
-
-        <CustomSelect
-          name="filter-section"
-          label=""
-          placeholder="Sección"
-          value={sectionFilter as string | number}
-          options={sectionOptions}
-          onChange={makeFilterHandler("section")}
-          className={filterSelectClassname}
-        />
-
-        <CustomSelect
-          name="filter-subject"
-          label=""
-          placeholder="Materia"
-          value={subjectFilter as string | number}
-          options={subjectOptions}
-          onChange={makeFilterHandler("subject")}
-          className={filterSelectClassname}
-        />
-
-        <CustomSelect
-          name="filter-teacher"
-          label=""
-          placeholder="Docente"
-          value={teacherFilter as string | number}
-          options={teacherOptions}
-          onChange={makeFilterHandler("user")}
-          className={filterSelectClassname}
-        />
-
-        <CustomSelect
-          name="filter-status"
-          label=""
-          placeholder="Estado"
-          value={statusFilter as string}
-          options={statusOptions}
-          onChange={makeFilterHandler("is_active")}
-          className={filterSelectClassname}
-        />
       </div>
 
-      <CustomTable<GroupedRow>
-        data={groupedRows}
-        columns={groupColumns}
-        isLoading={isLoading && groupedRows.length === 0}
+      <CustomTable<TeacherSubjectSectionT>
+        data={teacherSubjectSections}
+        columns={columns}
+        isLoading={isLoading && teacherSubjectSections.length === 0}
         emptyMessage={
           hasSearched ||
           gradeFilter !== 0 ||
-          schoolYearFilter !== 0 ||
           sectionFilter !== 0 ||
           subjectFilter !== 0 ||
           teacherFilter !== 0 ||
           statusFilter !== ""
-            ? "No se encontraron docentes con los filtros aplicados"
+            ? "No se encontraron asignaciones con los filtros aplicados"
             : "No se encontraron asignaciones docente-materia"
         }
+        actionsTitle="Acciones"
         className={tableClassname}
         loadingMessage="Cargando asignaciones..."
+        rowActions={(row) => (
+          <div className="flex items-center justify-end gap-1">
+            <button
+              type="button"
+              onClick={() => onView(row)}
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text"
+              title="Ver detalle"
+            >
+              <Eye className="size-4" />
+            </button>
+            {canEdit && (
+              <button
+                type="button"
+                onClick={() => onEdit(row)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text"
+                title="Editar"
+              >
+                <Pencil className="size-4" />
+              </button>
+            )}
+            {canDelete && (
+              <button
+                type="button"
+                onClick={() => onDelete(row)}
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 transition-colors hover:bg-danger-bg hover:text-danger"
+                title="Desactivar"
+              >
+                <Trash2 className="size-4" />
+              </button>
+            )}
+          </div>
+        )}
       />
-
-      {groupedRows.length === 0 || isLoading ? null : (
-        <div className="divide-y divide-slate-100">
-          {groupedRows
-            .filter((group) => expandedGroups[group.id])
-            .map((group) => (
-              <div key={group.id} className="bg-slate-50/40 px-4 py-3">
-                <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Asignaciones de {group.userName}
-                  </h3>
-                  <span className="text-xs text-slate-400">
-                    {group.assignments.length} resultado
-                    {group.assignments.length === 1 ? "" : "s"}
-                  </span>
-                </div>
-                <CustomTable<TeacherSubjectSectionT>
-                  data={group.assignments}
-                  columns={assignmentColumns}
-                  isLoading={false}
-                  emptyMessage="Sin asignaciones"
-                  actionsTitle="Acciones"
-                  className={{
-                    ...tableClassname,
-                    container: "border border-slate-200 bg-white",
-                  }}
-                  rowActions={(row) => (
-                    <div className="flex items-center justify-end gap-1">
-                      <button
-                        type="button"
-                        onClick={() => onView(row)}
-                        className="inline-flex items-center justify-center rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
-                        title="Ver detalle"
-                      >
-                        <Eye className="size-4" />
-                      </button>
-                      {canEdit && (
-                        <button
-                          type="button"
-                          onClick={() => onEdit(row)}
-                          className="inline-flex items-center justify-center rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
-                          title="Editar"
-                        >
-                          <Pencil className="size-4" />
-                        </button>
-                      )}
-                      {canDelete && (
-                        <button
-                          type="button"
-                          onClick={() => onDelete(row)}
-                          className="inline-flex items-center justify-center rounded-md p-1.5 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
-                          title="Desactivar"
-                        >
-                          <Trash2 className="size-4" />
-                        </button>
-                      )}
-                    </div>
-                  )}
-                />
-              </div>
-            ))}
-        </div>
-      )}
 
       <Pagination
         page={page}

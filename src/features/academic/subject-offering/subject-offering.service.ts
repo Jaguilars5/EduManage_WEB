@@ -1,4 +1,7 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { SUBJECT_OFFERING_ENDPOINTS } from "./subject-offering.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
@@ -7,7 +10,6 @@ import type {
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { SUBJECT_OFFERING_ENDPOINTS } from "./subject-offering.constants";
 import type {
   SubjectOfferingCreateParamsT,
   SubjectOfferingDeleteParamsT,
@@ -33,7 +35,7 @@ class SubjectOfferingService implements SubjectOfferingServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

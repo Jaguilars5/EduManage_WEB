@@ -1,4 +1,5 @@
 import { useEffect, useReducer } from "react";
+
 import { academicLevelService } from "@features/institutions/academic-level/academic-level.service";
 
 export const useAcademicLevelOptions = () => {

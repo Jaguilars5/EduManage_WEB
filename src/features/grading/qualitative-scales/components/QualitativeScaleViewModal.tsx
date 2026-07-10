@@ -1,7 +1,10 @@
 import { BookOpen, FileText, Percent, X } from "lucide-react";
 import { useEffect, useReducer } from "react";
+
 import { DetailRow } from "@shared/components/DetailRow";
+
 import { qualitativeScaleService } from "../qualitative-scales.service";
+
 import type { QualitativeScaleT } from "../qualitative-scales.types";
 
 interface State {
@@ -62,20 +65,20 @@ export const QualitativeScaleViewModal: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               Detalle de Escala
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               Información de la escala cualitativa
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
             <X className="size-5" />
           </button>
@@ -86,10 +89,10 @@ export const QualitativeScaleViewModal: React.FC<Props> = ({
             <div className="flex animate-pulse flex-col gap-4 py-4">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <div className="size-9 rounded-lg bg-slate-100" />
+                  <div className="size-9 rounded-lg bg-muted" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-3 w-20 rounded bg-slate-100" />
-                    <div className="h-4 w-48 rounded bg-slate-100" />
+                    <div className="h-3 w-20 rounded bg-muted" />
+                    <div className="h-4 w-48 rounded bg-muted" />
                   </div>
                 </div>
               ))}
@@ -97,7 +100,7 @@ export const QualitativeScaleViewModal: React.FC<Props> = ({
           )}
 
           {state.error && (
-            <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+            <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
               <X className="size-4 shrink-0" />
               {state.error}
             </div>

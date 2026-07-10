@@ -6,9 +6,9 @@ import { ENROLLMENT_PERMISSIONS } from "@features/students/enrollments";
 import { REPRESENTATIVE_PERMISSIONS } from "@features/students/representative";
 import { STUDENT_PERMISSIONS } from "@features/students/student";
 
-import type { RoutesConfigItem } from "@app/routes.config";
 import { STUDENTS_ROUTES } from "./students.routes";
 
+import type { RoutesConfigItem } from "@app/routes.config";
 export const studentsRoutes: RoutesConfigItem[] = [
   {
     key: "students",
@@ -22,10 +22,7 @@ export const studentsRoutes: RoutesConfigItem[] = [
       {
         key: "students",
         path: STUDENTS_ROUTES.STUDENTS,
-        element: lazy(
-          () =>
-            import("@features/students/student/StudentPage"),
-        ),
+        element: lazy(() => import("@features/students/student/StudentPage")),
         permission: [STUDENT_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
         title: "Estudiantes",
@@ -37,8 +34,7 @@ export const studentsRoutes: RoutesConfigItem[] = [
         key: "students-create",
         path: STUDENTS_ROUTES.STUDENT_CREATE,
         element: lazy(
-          () =>
-            import("@features/students/student/StudentCreateWizard"),
+          () => import("@features/students/student/StudentCreateWizard"),
         ),
         permission: [STUDENT_PERMISSIONS.CREATE],
         roles: [UserRoleEnum.DIRECTOR],
@@ -51,8 +47,7 @@ export const studentsRoutes: RoutesConfigItem[] = [
         key: "student-representatives",
         path: STUDENTS_ROUTES.STUDENT_REPRESENTATIVES,
         element: lazy(
-          () =>
-            import("@features/students/representative/RepresentativePage"),
+          () => import("@features/students/representative/RepresentativePage"),
         ),
         permission: [REPRESENTATIVE_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
@@ -65,8 +60,7 @@ export const studentsRoutes: RoutesConfigItem[] = [
         key: "enrollments",
         path: STUDENTS_ROUTES.ENROLLMENTS,
         element: lazy(
-          () =>
-            import("@features/students/enrollments/EnrollmentsPage"),
+          () => import("@features/students/enrollments/EnrollmentsPage"),
         ),
         permission: [ENROLLMENT_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
@@ -79,8 +73,7 @@ export const studentsRoutes: RoutesConfigItem[] = [
         key: "enrollments-new",
         path: STUDENTS_ROUTES.ENROLLMENT_NEW,
         element: lazy(
-          () =>
-            import("@features/students/enrollments/EnrollmentWizardPage"),
+          () => import("@features/students/enrollments/EnrollmentWizardPage"),
         ),
         permission: [ENROLLMENT_PERMISSIONS.CREATE],
         roles: [UserRoleEnum.DIRECTOR],
@@ -93,8 +86,7 @@ export const studentsRoutes: RoutesConfigItem[] = [
         key: "enrollments-edit",
         path: STUDENTS_ROUTES.ENROLLMENT_EDIT,
         element: lazy(
-          () =>
-            import("@features/students/enrollments/EnrollmentEditPage"),
+          () => import("@features/students/enrollments/EnrollmentEditPage"),
         ),
         permission: [ENROLLMENT_PERMISSIONS.UPDATE],
         roles: [UserRoleEnum.DIRECTOR],

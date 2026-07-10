@@ -1,4 +1,5 @@
 import * as Yup from "yup";
+
 export const academicSubLevelSchema = Yup.object({
   code: Yup.string().required("El código es obligatorio"),
   name: Yup.string().required("El nombre es obligatorio"),

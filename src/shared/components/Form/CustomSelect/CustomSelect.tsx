@@ -236,7 +236,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       return (
         <div
           className={
-            className.error || "mt-1 flex items-center text-sm text-red-500"
+            className.error || "mt-1 flex items-center text-sm text-danger"
           }
         >
           <span id={`${selectId}-error`}>{error}</span>
@@ -245,8 +245,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     }
     if (helperText) {
       return (
-        <p
-          className="mt-1 text-sm text-gray-500"
+          <p
+            className="mt-1 text-sm text-text-muted"
           id={`${selectId}-description`}
         >
           {helperText}
@@ -261,7 +261,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       {label && (
         <label className={className.label} htmlFor={selectId}>
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-danger">*</span>}
         </label>
       )}
       <div className="relative">
@@ -369,7 +369,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                   searchTerm && (
                     <>
                       {
-                        <li className="p-2 text-center text-gray-500">
+                        <li className="p-2 text-center text-text-muted">
                           No hay resultados
                         </li>
                       }

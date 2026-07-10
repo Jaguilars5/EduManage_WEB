@@ -1,6 +1,8 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import { AUTH_ENDPOINTS } from "./auth.constants";
+
 import { tokenManager } from "./auth-token.manager";
+import { AUTH_ENDPOINTS } from "./auth.constants";
+
 import type {
   AuthResponseT,
   AuthResultT,
@@ -53,8 +55,6 @@ class AuthService {
   async logout(): Promise<void> {
     try {
       await apiClient.post(AUTH_ENDPOINTS.LOGOUT);
-      tokenManager.clearTokens();
-      window.location.href = "/login";
     } finally {
       tokenManager.clearTokens();
     }

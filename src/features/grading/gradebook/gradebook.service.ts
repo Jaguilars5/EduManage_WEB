@@ -1,6 +1,8 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
+
 import { GRADEBOOK_ENDPOINTS } from "./gradebook.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
 import type {
   GradebookServiceT,
   TakeByActivityResponseT,

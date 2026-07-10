@@ -1,9 +1,12 @@
-import { selectAuthUser } from "@features/auth/auth.slice";
-import { academicPeriodService } from "@features/academic/academic-period";
-import { studentApiService } from "./student.service";
-import { useAppSelector } from "@shared/redux/hooks";
 import { useEffect, useReducer } from "react";
+
+import { academicPeriodService } from "@features/academic/academic-period";
+import { selectAuthUser } from "@features/auth/auth.slice";
+import { useAppSelector } from "@shared/redux/hooks";
+
+import { studentApiService } from "./student.service";
 import { mapGradeActivities } from "./student.utils";
+
 import type { AttendanceRecord } from "./student.types";
 interface DashboardData {
   enrollment: { id: number; section_name: string };
@@ -19,7 +22,7 @@ interface DashboardData {
   recoverySubjects: number;
   subjects: {
     name: string;
-    average: number;
+    average: number | null;
     qualitativeScale: string | null;
     isFailing: boolean;
   }[];

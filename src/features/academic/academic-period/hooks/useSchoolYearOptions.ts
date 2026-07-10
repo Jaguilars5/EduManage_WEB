@@ -1,5 +1,6 @@
-import { schoolYearService } from "@features/institutions/school-year/school-year.service";
 import { useEffect, useReducer } from "react";
+
+import { schoolYearService } from "@features/institutions/school-year/school-year.service";
 
 interface Option {
   label: string;

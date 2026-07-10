@@ -1,20 +1,15 @@
-import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { useCallback } from "react";
+
+import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { academicLevelService } from "../academic-level.service";
 import {
-  selectAcademicLevels,
-  selectAcademicLevelsStatus,
-  selectAcademicLevelError,
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  mutationError,
-  entityUpdated,
-  entityDeleted,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectAcademicLevelError, selectAcademicLevels, selectAcademicLevelsStatus
 } from "../academic-level.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   AcademicLevelListParamsT,
   AcademicLevelCreateParamsT,

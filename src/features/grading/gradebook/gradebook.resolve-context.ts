@@ -1,6 +1,8 @@
 import { academicPeriodService } from "@features/academic/academic-period/academic-period.service";
 import { blockComponentService } from "@features/grading/block-components/block-components.service";
-import { evaluationBlockService } from "@features/grading/evaluation-blocks/evaluation-blocks.service";
+import {
+    evaluationBlockService
+} from "@features/grading/evaluation-blocks/evaluation-blocks.service";
 
 import { evaluativeActivityService } from "../evaluative-activities/evaluative-activities.service";
 

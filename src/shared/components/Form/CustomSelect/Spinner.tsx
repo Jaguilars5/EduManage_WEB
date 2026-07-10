@@ -17,7 +17,7 @@ export const Spinner: React.FC<Props> = ({
     >
       <svg
         className={`animate-spin ${
-          textColor === "" ? "text-blue-600" : textColor
+          textColor === "" ? "text-primary" : textColor
         } ${textSize === "" ? "h-8 w-8" : textSize}
          `}
         fill="none"

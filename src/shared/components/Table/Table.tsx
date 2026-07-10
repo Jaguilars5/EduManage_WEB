@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import React, { useState, type JSX } from "react";
+import React, { useState } from "react";
 
+import type { JSX } from "react";
 import type { TableColumnProps, TableProps } from "./tableProps";
 
 export const CustomTable = <T,>({
@@ -13,6 +14,7 @@ export const CustomTable = <T,>({
   onToggleRow,
   emptyMessage = "No hay datos disponibles",
   loadingMessage = "Cargando...",
+  errorMessage,
   rowActions,
   actionsTitle,
 }: TableProps<T>): JSX.Element => {
@@ -68,7 +70,7 @@ export const CustomTable = <T,>({
   const resolveClass = (
     base: string | ((row: T, arg?: any) => string) | undefined,
     row: T,
-    arg?: any
+    arg?: any,
   ): string => (typeof base === "function" ? base(row, arg) : base || "");
 
   return (
@@ -93,6 +95,19 @@ export const CustomTable = <T,>({
             <tr className={resolveClass(trBody, {} as T)}>
               <td className="text-center" colSpan={visibleColumns.length + 1}>
                 {loadingMessage}
+              </td>
+            </tr>
+          ) : data.length === 0 && errorMessage ? (
+            <tr>
+              <td
+                className={className?.error || "px-6 py-12 text-center text-sm text-danger bg-danger-bg"}
+                colSpan={
+                  visibleColumns.length +
+                  (getHiddenColumns().length > 0 ? 1 : 0) +
+                  (rowActions ? 1 : 0)
+                }
+              >
+                {errorMessage}
               </td>
             </tr>
           ) : data.length === 0 ? (

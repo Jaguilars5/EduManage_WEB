@@ -1,5 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { SubjectOfferingT } from "./subject-offering.types";
@@ -83,8 +84,9 @@ export const {
 export const selectSubjectOfferings = (state: RootState): SubjectOfferingT[] =>
   state.academic.subjectOfferings.subjectOfferings;
 
-export const selectSubjectOfferingsStatus = (state: RootState): RequestStatusT =>
-  state.academic.subjectOfferings.status;
+export const selectSubjectOfferingsStatus = (
+  state: RootState,
+): RequestStatusT => state.academic.subjectOfferings.status;
 
 export const selectSubjectOfferingError = (state: RootState): string | null =>
   state.academic.subjectOfferings.error;

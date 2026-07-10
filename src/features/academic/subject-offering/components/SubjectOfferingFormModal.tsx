@@ -1,12 +1,13 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
 
 import { checkboxClassname, selectClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomCheckbox, CustomSelect } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
 import { subjectOfferingSchema } from "../subject-offering.utils";
+
+import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
 import type {
   SubjectOfferingFormValues,
@@ -16,8 +17,8 @@ import type {
 const getFieldLabel = (field: string): string => {
   const labels: Record<string, string> = {
     school_year: "Año escolar",
-    section: "Sección",
-    subject_academic_config: "Configuración académica",
+    section: "Seccion",
+    subject_academic_config: "Configuracion academica",
     non_field_errors: "Error general",
   };
   return labels[field] || field;
@@ -80,27 +81,27 @@ export const SubjectOfferingFormModal: React.FC<
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar Oferta" : "Nueva Oferta"}
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               Gestione las ofertas curriculares de materias en aulas
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-muted hover:text-text"
           >
             <X className="size-5" />
           </button>
         </div>
 
         {hasSubmitErrors && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
@@ -122,7 +123,7 @@ export const SubjectOfferingFormModal: React.FC<
           />
 
           <CustomSelect
-            label="Sección"
+            label="Seccion"
             name="section"
             value={String(formik.values.section)}
             onChange={(option) =>
@@ -134,7 +135,7 @@ export const SubjectOfferingFormModal: React.FC<
           />
 
           <CustomSelect
-            label="Configuración Académica"
+            label="Configuracion Academica"
             name="subject_academic_config"
             value={String(formik.values.subject_academic_config)}
             onChange={(option) =>
@@ -166,18 +167,18 @@ export const SubjectOfferingFormModal: React.FC<
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {formik.isSubmitting ? (
                 <>

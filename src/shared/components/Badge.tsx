@@ -2,15 +2,18 @@ import type { ReactNode } from "react";
 
 interface BadgeProps {
   children: ReactNode;
-  variant?: "default" | "secondary" | "destructive" | "outline";
+  variant?: "default" | "secondary" | "destructive" | "success" | "warning" | "info" | "outline";
   className?: string;
 }
 
 const variants = {
-  default: "bg-primary text-white",
-  secondary: "bg-slate-100 text-slate-700",
-  destructive: "bg-red-600 text-white",
-  outline: "border border-slate-300 text-slate-700",
+  default: "bg-primary text-primary-fg",
+  secondary: "bg-muted text-text",
+  destructive: "bg-danger text-primary-fg",
+  success: "bg-success-bg text-success",
+  warning: "bg-warning-bg text-warning",
+  info: "bg-info-bg text-info",
+  outline: "border border-border text-text",
 };
 
 export function Badge({ children, variant = "default", className = "" }: BadgeProps) {

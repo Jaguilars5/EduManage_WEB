@@ -16,6 +16,19 @@ export interface StudentT {
   is_active: boolean;
   created_at: string;
   primary_representative: PrimaryRepresentativeT | null;
+  document_number?: string;
+  names?: string;
+  last_names?: string;
+  birth_date?: string;
+  email?: string;
+  phone?: string;
+  city_id?: number | null;
+  city_name?: string | null;
+  parish_id?: number | null;
+  parish_name?: string | null;
+  document_type_id?: number | null;
+  document_type_name?: string | null;
+  representatives?: PrimaryRepresentativeT[];
 }
 export type StudentOrderingT =
   | "user__person__last_names"
@@ -33,6 +46,10 @@ export interface StudentListParamsT {
   document_number?: string;
   student_code?: string;
   is_active?: boolean;
+  city?: number;
+  parish?: number;
+  has_special_needs?: boolean;
+  current_academic_year?: boolean;
 }
 export type StudentCreateDataT = {
   document_number: string;
@@ -41,7 +58,7 @@ export type StudentCreateDataT = {
   birth_date?: string;
   email?: string;
   phone?: string;
-  city?: number;
+  parish?: number;
   document_type?: number;
   has_special_needs?: boolean;
   special_needs_type?: number;
@@ -52,13 +69,23 @@ export type StudentUpdateDataT = Partial<
     StudentT,
     "student_code" | "is_active" | "special_needs_type" | "has_special_needs"
   >
->;
+> & {
+  parish?: number;
+  document_number?: string;
+  names?: string;
+  last_names?: string;
+  birth_date?: string;
+  email?: string;
+  phone?: string;
+  document_type?: number;
+};
 export interface StudentUpdateParamsT {
   id: number;
   data: StudentUpdateDataT;
 }
 export type StudentGetParamsT = number;
-export type StudentDeleteParamsT = number;
+import type { SoftDeleteParamsT } from "@shared/types/soft-delete.types";
+export type StudentDeleteParamsT = SoftDeleteParamsT;
 export interface AssignRepresentativeParamsT {
   user_id?: number;
   document_number?: string;
@@ -67,18 +94,24 @@ export interface AssignRepresentativeParamsT {
   email?: string;
   phone?: string;
   birth_date?: string;
-  document_type?: number | string;
-  city?: number | null;
+  document_type?: number | null;
+  parish?: number | null;
   kinship?: string;
 }
 
+import type { PaginatedResult } from "@shared/types/api.response.types";
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 export interface StudentServiceT {
-  list(p?: StudentListParamsT): Promise<StudentT[]>;
+  list(p?: StudentListParamsT): Promise<PaginatedResult<StudentT>>;
   get(id: StudentGetParamsT): Promise<StudentT>;
   create(d: StudentCreateDataT): Promise<StudentT>;
   update(p: StudentUpdateParamsT): Promise<StudentT>;
-  softDelete(id: StudentDeleteParamsT): Promise<{ id: number }>;
-  assignRepresentative(studentId: number, data: AssignRepresentativeParamsT): Promise<unknown>;
+  softDelete(params: StudentDeleteParamsT): Promise<SoftDeleteResponseT>;
+  assignRepresentative(
+    studentId: number,
+    data: AssignRepresentativeParamsT,
+  ): Promise<unknown>;
 }
 export interface StudentFormValues {
   document_number: string;
@@ -87,7 +120,7 @@ export interface StudentFormValues {
   birth_date: string;
   email: string;
   phone: string;
-  city: number | null;
+  parish: number | null;
   document_type: number | null;
   student_code: string;
   is_active: boolean;

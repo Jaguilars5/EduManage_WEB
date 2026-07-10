@@ -14,6 +14,62 @@
   --color-sidebar-accent-foreground: #030213;
   --color-sidebar-border: #e2e8f0;
 
+  --color-success: #0f973d;
+  --color-success-bg: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-info: #1e40af;
+  --color-info-bg: #eff6ff;
+
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-soft: #f1f5f9;
+  --color-muted: #f1f5f9;
+  --color-text: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+
+  --color-risk-high: #dc2626;
+  --color-risk-high-bg: #fef2f2;
+  --color-risk-high-soft: #fee2e2;
+  --color-risk-moderate: #f59e0b;
+  --color-risk-moderate-bg: #fffbeb;
+  --color-risk-moderate-soft: #fef3c7;
+  --color-risk-low: #10b981;
+  --color-risk-low-bg: #ecfdf5;
+  --color-risk-low-soft: #d1fae5;
+
+  --color-urgency-critical: #dc2626;
+  --color-urgency-high: #ea580c;
+  --color-urgency-medium: #f59e0b;
+  --color-urgency-low: #e2e8f0;
+
+  --color-attendance-present: #16a34a;
+  --color-attendance-present-bg: #f0fdf4;
+  --color-attendance-absent: #dc2626;
+  --color-attendance-absent-bg: #fef2f2;
+  --color-attendance-late: #d97706;
+  --color-attendance-late-bg: #fffbeb;
+  --color-attendance-justified: #9333ea;
+  --color-attendance-justified-bg: #faf5ff;
+
+  --color-grade-high: #059669;
+  --color-grade-high-bg: #d1fae5;
+  --color-grade-medium: #d97706;
+  --color-grade-medium-bg: #fef3c7;
+  --color-grade-low: #dc2626;
+  --color-grade-low-bg: #fee2e2;
+
+  --color-chart-1: #2563eb;
+  --color-chart-2: #10b981;
+  --color-chart-3: #f59e0b;
+  --color-chart-4: #a855f7;
+  --color-chart-5: #f43f5e;
+  --color-chart-6: #06b6d4;
+
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
@@ -53,7 +109,7 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
-    @apply m-0 min-w-[320px] min-h-screen text-slate-800 bg-[#f5f6fa] text-base;
+    @apply m-0 min-w-[320px] min-h-screen text-text bg-surface-secondary text-base;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

@@ -1,5 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { TeacherSubjectSectionT } from "./teacher-subject-section.types";
@@ -80,17 +81,22 @@ export const {
   clearTeacherSubjectSectionError,
 } = teacherSubjectSectionSlice.actions;
 
-export const selectTeacherSubjectSections = (state: RootState): TeacherSubjectSectionT[] =>
+export const selectTeacherSubjectSections = (
+  state: RootState,
+): TeacherSubjectSectionT[] =>
   state.academic.teacherSubjectSections.teacherSubjectSections;
 
-export const selectTeacherSubjectSectionsStatus = (state: RootState): RequestStatusT =>
-  state.academic.teacherSubjectSections.status;
+export const selectTeacherSubjectSectionsStatus = (
+  state: RootState,
+): RequestStatusT => state.academic.teacherSubjectSections.status;
 
-export const selectTeacherSubjectSectionError = (state: RootState): string | null =>
-  state.academic.teacherSubjectSections.error;
+export const selectTeacherSubjectSectionError = (
+  state: RootState,
+): string | null => state.academic.teacherSubjectSections.error;
 
-export const selectTeacherSubjectSectionTotalCount = (state: RootState): number =>
-  state.academic.teacherSubjectSections.totalCount;
+export const selectTeacherSubjectSectionTotalCount = (
+  state: RootState,
+): number => state.academic.teacherSubjectSections.totalCount;
 
 export const teacherSubjectSectionReducer = teacherSubjectSectionSlice.reducer;
 

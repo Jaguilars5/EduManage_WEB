@@ -1,21 +1,15 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { absenceTypeService } from "../absence-type.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
-  mutationError,
-  selectItems,
-  selectTotalCount,
-  selectStatus,
-  selectError,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectError, selectItems, selectStatus, selectTotalCount
 } from "../absence-type.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   AbsenceTypeListParamsT,
   AbsenceTypeCreateParamsT,

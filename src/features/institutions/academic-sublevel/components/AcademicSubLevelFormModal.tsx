@@ -1,26 +1,22 @@
-import { useFormik } from "formik";
-import {
-  inputClassname,
-  selectClassname,
-} from "@app/styles/styles";
-import {
-  CustomInput,
-  CustomSelect,
-} from "@shared/components/Form";
+﻿import { useFormik } from "formik";
+import { X } from "lucide-react";
+
+import { inputClassname, selectClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
+import { CustomInput, CustomSelect } from "@shared/components/Form";
+
 import { academicSubLevelSchema } from "../academic-sublevel.utils";
+
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type {
   AcademicSubLevelFormValues,
   AcademicSubLevelT,
 } from "../academic-sublevel.types";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import { X } from "lucide-react";
-
 const getFieldLabel = (f: string): string =>
   ({
-    code: "Código",
+    code: "Codigo",
     name: "Nombre",
-    description: "Descripción",
+    description: "Descripcion",
     academic_level: "Nivel",
     non_field_errors: "Error general",
   })[f] || f;
@@ -73,34 +69,34 @@ export const AcademicSubLevelFormModal: React.FC<
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nuevo"} Subnivel
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Configure el subnivel académico
+            <p className="mt-0.5 text-sm text-text-secondary">
+              Configure el subnivel academico
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted transition-colors"
           >
             <X className="size-5" />
           </button>
         </div>
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
         )}
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <CustomInput
-            label="Código"
+            label="Codigo"
             name="code"
             placeholder="Ej: BASICA-MEDIA"
             value={formik.values.code}
@@ -113,7 +109,7 @@ export const AcademicSubLevelFormModal: React.FC<
           <CustomInput
             label="Nombre"
             name="name"
-            placeholder="Ej: Básica Media"
+            placeholder="Ej: Bi¡sica Media"
             value={formik.values.name}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -122,9 +118,9 @@ export const AcademicSubLevelFormModal: React.FC<
             className={inputClassname}
           />
           <CustomInput
-            label="Descripción"
+            label="Descripcion"
             name="description"
-            placeholder="Descripción opcional"
+            placeholder="Descripcion opcional"
             value={formik.values.description}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -135,7 +131,7 @@ export const AcademicSubLevelFormModal: React.FC<
             className={inputClassname}
           />
           <CustomSelect
-            label="Nivel Académico"
+            label="Nivel Academico"
             name="academic_level"
             value={String(formik.values.academic_level)}
             onChange={(o) =>
@@ -149,18 +145,18 @@ export const AcademicSubLevelFormModal: React.FC<
                 : undefined
             }
           />
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-60"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-60 transition-colors"
             >
               {formik.isSubmitting ? "Guardando..." : "Guardar"}
             </button>

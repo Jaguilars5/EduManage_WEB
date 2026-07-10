@@ -10,10 +10,10 @@ interface ToastItemProps {
 }
 
 const VARIANT_STYLES: Record<ToastVariantT, { container: string; icon: typeof Info }> = {
-  success: { container: "border-green-200 bg-green-50 text-green-800", icon: CheckCircle2 },
-  error: { container: "border-red-200 bg-red-50 text-red-800", icon: XCircle },
-  info: { container: "border-blue-200 bg-blue-50 text-blue-800", icon: Info },
-  warning: { container: "border-yellow-200 bg-yellow-50 text-yellow-800", icon: AlertCircle },
+  success: { container: "border-success/30 bg-success-bg text-success", icon: CheckCircle2 },
+  error: { container: "border-danger/30 bg-danger-bg text-danger", icon: XCircle },
+  info: { container: "border-info/30 bg-info-bg text-info", icon: Info },
+  warning: { container: "border-warning/30 bg-warning-bg text-warning", icon: AlertCircle },
 };
 
 function ToastItem({ message, variant, onDismiss }: ToastItemProps) {

@@ -42,9 +42,13 @@ export interface AttendanceStatusDeleteParamsT {
 }
 
 export interface AttendanceStatusServiceT {
-  list(params?: AttendanceStatusListParamsT): Promise<PaginatedResult<AttendanceStatusT>>;
+  list(
+    params?: AttendanceStatusListParamsT,
+  ): Promise<PaginatedResult<AttendanceStatusT>>;
   get(params: AttendanceStatusGetParamsT): Promise<AttendanceStatusT>;
   create(params: AttendanceStatusCreateParamsT): Promise<AttendanceStatusT>;
   update(params: AttendanceStatusUpdateParamsT): Promise<AttendanceStatusT>;
-  softDelete(params: AttendanceStatusDeleteParamsT): Promise<SoftDeleteResponseT>;
+  softDelete(
+    params: AttendanceStatusDeleteParamsT,
+  ): Promise<SoftDeleteResponseT>;
 }

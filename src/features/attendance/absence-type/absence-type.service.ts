@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ABSENCE_TYPE_ENDPOINTS } from "./absence-type.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { ABSENCE_TYPE_ENDPOINTS } from "./absence-type.constants";
 import type {
   AbsenceTypeCreateParamsT,
   AbsenceTypeDeleteParamsT,

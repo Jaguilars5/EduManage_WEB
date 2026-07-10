@@ -2,7 +2,7 @@ export interface TableSkeletonClassNameProps {
   table: string;
   tbody: string;
   td: string | ((data: { rowIndex: number; colIndex: number }) => string);
-  contend: string;
+  content: string;
 }
 
 export interface TableSkeletonProps {
@@ -29,7 +29,7 @@ export const TableSkeleton: React.FC<TableSkeletonProps> = ({
 
               return (
                 <td key={colIndex} className={tdClassName}>
-                  <div className={className.contend}></div>
+                  <div className={className.content}></div>
                 </td>
               );
             })}

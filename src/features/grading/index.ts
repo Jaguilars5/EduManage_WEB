@@ -17,9 +17,6 @@ export type { PeriodGradeSummaryT, PeriodGradeSummaryFormValues, PeriodGradeSumm
 export { PERIOD_GRADE_SUMMARIES_ENDPOINTS, PERIOD_GRADE_SUMMARIES_PERMISSIONS } from "./period-grade-summaries/period-grade-summaries.constants";
 export { periodGradeSummaryService, periodGradeSummariesReducer, PeriodGradeSummariesPage, usePeriodGradeSummariesController, usePeriodGradeSummariesForm } from "./period-grade-summaries";
 
-export type { QualitativeScaleSublevelT, QualitativeScaleSublevelFormValues, QualitativeScaleSublevelOrderingT, QualitativeScaleSublevelListParamsT, QualitativeScaleSublevelCreateDataT, QualitativeScaleSublevelCreateParamsT, QualitativeScaleSublevelUpdateDataT, QualitativeScaleSublevelUpdateParamsT, QualitativeScaleSublevelGetParamsT, QualitativeScaleSublevelDeleteParamsT, QualitativeScaleSublevelServiceT } from "./qualitative-scale-sublevels/qualitative-scale-sublevels.types";
-export { QUALITATIVE_SCALE_SUBLEVEL_ENDPOINTS, QUALITATIVE_SCALE_SUBLEVEL_PERMISSIONS } from "./qualitative-scale-sublevels/qualitative-scale-sublevels.constants";
-export { qualitativeScaleSublevelService, qualitativeScaleSublevelReducer, QualitativeScaleSublevelsPage, useQualitativeScaleSublevelsController, useQualitativeScaleSublevelsForm } from "./qualitative-scale-sublevels";
 export type { QualitativeScaleT, QualitativeScaleFormValues, QualitativeScaleOrderingT, QualitativeScaleListParamsT, QualitativeScaleCreateDataT, QualitativeScaleCreateParamsT, QualitativeScaleUpdateDataT, QualitativeScaleUpdateParamsT, QualitativeScaleGetParamsT, QualitativeScaleDeleteParamsT, QualitativeScaleServiceT } from "./qualitative-scales/qualitative-scales.types";
 export { QUALITATIVE_SCALES_ENDPOINTS, QUALITATIVE_SCALES_PERMISSIONS } from "./qualitative-scales/qualitative-scales.constants";
 export { qualitativeScaleService, qualitativeScalesReducer, QualitativeScalesPage, useQualitativeScalesController, useQualitativeScalesForm } from "./qualitative-scales";

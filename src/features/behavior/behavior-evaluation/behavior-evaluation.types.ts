@@ -1,9 +1,22 @@
 // Used in getRelatedIncidents
 export interface RelatedConductIncidentT {
-  id: number; incident_type: number; incident_type_name: string; severity: number; severity_name: string;
-  academic_period: number; academic_period_name: string; enrollment: number; enrollment_name: string;
-  incident_date: string; description: string; actions_taken: string; family_notified: boolean;
-  uuid: string; sync_version: number; created_at: string; updated_at: string;
+  id: number;
+  incident_type: number;
+  incident_type_name: string;
+  severity: number;
+  severity_name: string;
+  academic_period: number;
+  academic_period_name: string;
+  enrollment: number;
+  enrollment_name: string;
+  incident_date: string;
+  description: string;
+  actions_taken: string;
+  family_notified: boolean;
+  uuid: string;
+  sync_version: number;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface BehaviorEvaluationT {
@@ -57,7 +70,8 @@ export interface BehaviorEvaluationFormValues {
 }
 
 export type BehaviorEvaluationCreateParamsT = BehaviorEvaluationFormValues;
-export type BehaviorEvaluationUpdateDataT = Partial<BehaviorEvaluationFormValues>;
+export type BehaviorEvaluationUpdateDataT =
+  Partial<BehaviorEvaluationFormValues>;
 export interface BehaviorEvaluationUpdateParamsT {
   id: number;
   data: BehaviorEvaluationUpdateDataT;
@@ -76,11 +90,17 @@ export interface BehaviorEvaluationCalculateDataT {
 import type { PaginatedResult } from "@shared/types/api.response.types";
 
 export interface BehaviorEvaluationServiceT {
-  list(params?: BehaviorEvaluationListParamsT): Promise<PaginatedResult<BehaviorEvaluationT>>;
+  list(
+    params?: BehaviorEvaluationListParamsT,
+  ): Promise<PaginatedResult<BehaviorEvaluationT>>;
   get(params: BehaviorEvaluationGetParamsT): Promise<BehaviorEvaluationT>;
   update(params: BehaviorEvaluationUpdateParamsT): Promise<BehaviorEvaluationT>;
-  calculate(data: BehaviorEvaluationCalculateDataT): Promise<BehaviorEvaluationT>;
-  getRelatedIncidents(params: BehaviorEvaluationGetRelatedIncidentsParamsT): Promise<RelatedConductIncidentT[]>;
+  calculate(
+    data: BehaviorEvaluationCalculateDataT,
+  ): Promise<BehaviorEvaluationT>;
+  getRelatedIncidents(
+    params: BehaviorEvaluationGetRelatedIncidentsParamsT,
+  ): Promise<RelatedConductIncidentT[]>;
 }
 
 export interface BehaviorEvaluationCalculateFormValues {

@@ -1,8 +1,8 @@
 import { useEffect, useReducer } from "react";
 
-import { selectAuthUser } from "@features/auth/auth.slice";
-import { UserRoleEnum } from "@features/auth";
 import { teacherSubjectSectionService } from "@features/academic/teacher-subject-section";
+import { UserRoleEnum } from "@features/auth";
+import { selectAuthUser } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 
 import type { TeacherSubjectSectionListParamsT } from "@features/academic/teacher-subject-section";

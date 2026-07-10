@@ -1,4 +1,7 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ACADEMIC_PERIOD_ENDPOINTS } from "./academic-period.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
@@ -6,7 +9,6 @@ import type {
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { ACADEMIC_PERIOD_ENDPOINTS } from "./academic-period.constants";
 import type {
   AcademicPeriodCreateParamsT,
   AcademicPeriodDeleteParamsT,
@@ -33,7 +35,7 @@ class AcademicPeriodService implements AcademicPeriodServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

@@ -1,19 +1,14 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
+
 import { userService } from "../users.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
-  mutationError,
-  selectUsers,
-  selectUsersStatus,
-  selectUsersError,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectUsers, selectUsersError, selectUsersStatus
 } from "../users.slice";
+
 import type {
   UserCreateParamsT,
   UserDeleteParamsT,

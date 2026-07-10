@@ -1,4 +1,5 @@
 import StudentConductPage from "@features/student/StudentConductPage";
+
 import { RepresentadoSelector } from "./components/RepresentadoSelector";
 import { useRepresentados } from "./useRepresentados";
 

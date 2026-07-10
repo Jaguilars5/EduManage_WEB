@@ -1,7 +1,13 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { ATTENDANCE_STATUS_ENDPOINTS } from "./attendance-status.constants";
+
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   AttendanceStatusCreateParamsT,
   AttendanceStatusDeleteParamsT,
@@ -47,7 +53,9 @@ class AttendanceStatusService implements AttendanceStatusServiceT {
     }
   }
 
-  async create(payload: AttendanceStatusCreateParamsT): Promise<AttendanceStatusT> {
+  async create(
+    payload: AttendanceStatusCreateParamsT,
+  ): Promise<AttendanceStatusT> {
     try {
       const { data } = await apiClient.post<ResponseApi<AttendanceStatusT>>(
         ATTENDANCE_STATUS_ENDPOINTS.CREATE,
@@ -59,7 +67,9 @@ class AttendanceStatusService implements AttendanceStatusServiceT {
     }
   }
 
-  async update(params: AttendanceStatusUpdateParamsT): Promise<AttendanceStatusT> {
+  async update(
+    params: AttendanceStatusUpdateParamsT,
+  ): Promise<AttendanceStatusT> {
     try {
       const { data } = await apiClient.patch<ResponseApi<AttendanceStatusT>>(
         ATTENDANCE_STATUS_ENDPOINTS.UPDATE(params.id),
@@ -76,9 +86,10 @@ class AttendanceStatusService implements AttendanceStatusServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(ATTENDANCE_STATUS_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        ATTENDANCE_STATUS_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

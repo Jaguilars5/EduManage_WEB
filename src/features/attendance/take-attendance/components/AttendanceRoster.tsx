@@ -1,17 +1,31 @@
 import React from "react";
-import { tableClassname, tableColumnsClassname, tableFirstColumnClassname, inputClassname, selectClassname } from "@app/styles/styles";
-import { CustomTable } from "@shared/components/Table";
+
+import {
+  inputClassname,
+  selectClassname,
+  tableClassname,
+  tableColumnsClassname,
+  tableFirstColumnClassname,
+} from "@app/styles/styles";
 import { CustomInput, CustomSelect } from "@shared/components/Form";
-import type { TableColumnProps } from "@shared/components/Table";
-import type { RosterEntryT, ScheduleWindowContextT } from "../take-attendance.types";
+import { CustomTable } from "@shared/components/Table";
+
 import { canEditAttendanceStatus } from "../take-attendance.utils";
 
+import type { TableColumnProps } from "@shared/components/Table";
+import type {
+  RosterEntryT,
+  ScheduleWindowContextT,
+} from "../take-attendance.types";
 interface AttendanceRosterProps {
   roster: RosterEntryT[];
   scheduleWindow: ScheduleWindowContextT | null;
   attendanceStatusOptions: { label: string; value: string }[];
   absenceTypeOptions: { label: string; value: string }[];
-  updateRosterEntry: (enrollmentId: number, updates: Partial<Omit<RosterEntryT, "enrollmentId" | "studentName">>) => void;
+  updateRosterEntry: (
+    enrollmentId: number,
+    updates: Partial<Omit<RosterEntryT, "enrollmentId" | "studentName">>,
+  ) => void;
 }
 
 export const AttendanceRoster: React.FC<AttendanceRosterProps> = ({
@@ -21,15 +35,37 @@ export const AttendanceRoster: React.FC<AttendanceRosterProps> = ({
   absenceTypeOptions,
   updateRosterEntry,
 }) => {
-  const presentValue = attendanceStatusOptions.find((o) => o.label === "Presente")?.value;
+  const presentValue = attendanceStatusOptions.find(
+    (o) => o.label === "Presente",
+  )?.value;
 
   const columns: TableColumnProps<RosterEntryT>[] = [
-    { key: "index", label: "#", className: { th: `w-12 ${tableFirstColumnClassname.th}`, td: "w-12 py-3 pl-4 pr-3 text-sm text-slate-500" }, render: (_, index) => index + 1 },
-    { key: "studentName", label: "Estudiante", className: tableColumnsClassname, render: (entry) => <span className="font-semibold text-slate-800">{entry.studentName}</span> },
     {
-      key: "status", label: "Estado", className: tableColumnsClassname,
+      key: "index",
+      label: "#",
+      className: {
+        th: `w-12 ${tableFirstColumnClassname.th}`,
+        td: "w-12 py-3 pl-4 pr-3 text-sm text-text-secondary",
+      },
+      render: (_, index) => index + 1,
+    },
+    {
+      key: "studentName",
+      label: "Estudiante",
+      className: tableColumnsClassname,
+      render: (entry) => (
+        <span className="font-semibold text-text">{entry.studentName}</span>
+      ),
+    },
+    {
+      key: "status",
+      label: "Estado",
+      className: tableColumnsClassname,
       render: (entry) => {
-        const { allowed, reason } = canEditAttendanceStatus(entry, scheduleWindow);
+        const { allowed, reason } = canEditAttendanceStatus(
+          entry,
+          scheduleWindow,
+        );
         return (
           <div>
             <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -54,24 +90,31 @@ export const AttendanceRoster: React.FC<AttendanceRosterProps> = ({
                           opt.label === "Presente" ? null : entry.absenceTypeId,
                       })
                     }
-                    className="size-4 border-slate-300 text-primary focus:ring-primary disabled:cursor-not-allowed"
+                    className="size-4 border-border text-primary focus:ring-primary disabled:cursor-not-allowed"
                   />
-                  <span className="text-slate-700">{opt.label}</span>
+                  <span className="text-text-secondary">{opt.label}</span>
                 </label>
               ))}
             </div>
             {!allowed && reason && (
-              <p className="mt-1 text-xs text-amber-700">{reason}</p>
+              <p className="mt-1 text-xs text-warning">{reason}</p>
             )}
           </div>
         );
       },
     },
     {
-      key: "absenceType", label: "Tipo de Ausencia", className: { th: `w-48 ${tableColumnsClassname.th}`, td: "w-48 px-3 py-2" },
+      key: "absenceType",
+      label: "Tipo de Ausencia",
+      className: {
+        th: `w-48 ${tableColumnsClassname.th}`,
+        td: "w-48 px-3 py-2",
+      },
       render: (entry) => {
         const { allowed } = canEditAttendanceStatus(entry, scheduleWindow);
-        const showAbsenceType = entry.attendanceStatusId !== null && entry.attendanceStatusId !== Number(presentValue);
+        const showAbsenceType =
+          entry.attendanceStatusId !== null &&
+          entry.attendanceStatusId !== Number(presentValue);
         return showAbsenceType ? (
           <CustomSelect
             name={`absence-type-${entry.enrollmentId}`}
@@ -87,17 +130,28 @@ export const AttendanceRoster: React.FC<AttendanceRosterProps> = ({
             placeholder="Sin tipo"
             className={selectClassname}
           />
-        ) : <span className="text-sm text-slate-400">—</span>;
+        ) : (
+          <span className="text-sm text-text-muted">—</span>
+        );
       },
     },
     {
-      key: "observation", label: "Observaciones", className: { th: `w-48 ${tableColumnsClassname.th}`, td: "w-48 px-3 py-2" },
+      key: "observation",
+      label: "Observaciones",
+      className: {
+        th: `w-48 ${tableColumnsClassname.th}`,
+        td: "w-48 px-3 py-2",
+      },
       render: (entry) => (
         <CustomInput
           name={`observation-${entry.enrollmentId}`}
           type="text"
           value={entry.observation ?? ""}
-          onChange={(e) => updateRosterEntry(entry.enrollmentId, { observation: e.target.value })}
+          onChange={(e) =>
+            updateRosterEntry(entry.enrollmentId, {
+              observation: e.target.value,
+            })
+          }
           placeholder="Opcional"
           className={inputClassname}
         />
@@ -106,8 +160,12 @@ export const AttendanceRoster: React.FC<AttendanceRosterProps> = ({
   ];
 
   return (
-    <CustomTable<RosterEntryT> data={roster} columns={columns} isLoading={false}
+    <CustomTable<RosterEntryT>
+      data={roster}
+      columns={columns}
+      isLoading={false}
       emptyMessage="No hay estudiantes en esta clase."
-      className={{ ...tableClassname, container: "" }} />
+      className={{ ...tableClassname, container: "" }}
+    />
   );
 };

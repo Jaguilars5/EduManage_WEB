@@ -1,18 +1,14 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
+
 import { permissionService } from "../permission.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  mutationError,
-  selectPermissions,
-  selectPermissionsStatus,
-  selectPermissionsError,
+    entityCreated, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectPermissions, selectPermissionsError, selectPermissionsStatus
 } from "../permission.slice";
+
 import type {
   PermissionCreateParamsT,
   PermissionListParamsT,

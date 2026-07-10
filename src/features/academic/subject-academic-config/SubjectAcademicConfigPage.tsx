@@ -5,15 +5,15 @@ import { selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
-import { SUBJECT_ACADEMIC_CONFIG_PERMISSIONS } from "./subject-academic-config.constants";
-import { useAcademicGradeOptions } from "./hooks/useAcademicGradeOptions";
-import { useSubjectAcademicConfigController } from "./hooks/useSubjectAcademicConfigController";
-import { useSubjectAcademicConfigForm } from "./hooks/useSubjectAcademicConfigForm";
-import { useSubjectOptions } from "./hooks/useSubjectOptions";
 import { SubjectAcademicConfigDeleteModal } from "./components/SubjectAcademicConfigDeleteModal";
 import { SubjectAcademicConfigFormModal } from "./components/SubjectAcademicConfigFormModal";
 import { SubjectAcademicConfigTable } from "./components/SubjectAcademicConfigTable";
 import { SubjectAcademicConfigViewModal } from "./components/SubjectAcademicConfigViewModal";
+import { useAcademicGradeOptions } from "./hooks/useAcademicGradeOptions";
+import { useSubjectAcademicConfigController } from "./hooks/useSubjectAcademicConfigController";
+import { useSubjectAcademicConfigForm } from "./hooks/useSubjectAcademicConfigForm";
+import { useSubjectOptions } from "./hooks/useSubjectOptions";
+import { SUBJECT_ACADEMIC_CONFIG_PERMISSIONS } from "./subject-academic-config.constants";
 
 import type { SubjectAcademicConfigT } from "./subject-academic-config.types";
 
@@ -89,10 +89,10 @@ export default function SubjectAcademicConfigsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Configuracion de Materias por Grado
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona las horas semanales y materias por grado academico
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function SubjectAcademicConfigsPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Plus className="size-4" />
             Nueva Configuracion

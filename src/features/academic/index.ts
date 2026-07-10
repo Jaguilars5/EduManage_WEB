@@ -123,3 +123,30 @@ export {
   useTeacherSubjectSectionOptions,
 } from "./class-schedule";
 export type { ClassScheduleControllerT } from "./class-schedule/hooks/useClassScheduleController";
+
+export type {
+  TeacherT,
+  TeacherCreateDataT,
+  TeacherCreateFormValues,
+  TeacherEditFormValues,
+  TeacherListParamsT,
+  TeacherOrderingT,
+  TeacherCreateParamsT,
+  TeacherUpdateDataT,
+  TeacherUpdateParamsT,
+  TeacherGetParamsT,
+  TeacherDeleteParamsT,
+  TeacherServiceT,
+} from "./teachers/teachers.types";
+export {
+  TEACHERS_ENDPOINTS,
+  TEACHERS_PERMISSIONS,
+} from "./teachers/teachers.constants";
+export {
+  teacherService,
+  teacherReducer,
+  TeachersPage,
+  useTeachersController,
+  useTeachersForm,
+} from "./teachers";
+export type { TeachersControllerT } from "./teachers/hooks/useTeachersController";

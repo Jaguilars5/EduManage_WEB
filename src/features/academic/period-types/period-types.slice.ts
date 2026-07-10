@@ -1,5 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { PeriodTypeT } from "./period-types.types";
@@ -26,7 +27,10 @@ const periodTypeSlice = createSlice({
       state.status = "loading";
       state.error = null;
     },
-    loadSuccess(state, action: PayloadAction<{ items: PeriodTypeT[]; count: number }>) {
+    loadSuccess(
+      state,
+      action: PayloadAction<{ items: PeriodTypeT[]; count: number }>,
+    ) {
       state.periodTypes = action.payload.items;
       state.totalCount = action.payload.count;
       state.status = "succeeded";

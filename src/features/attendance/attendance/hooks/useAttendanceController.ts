@@ -1,21 +1,14 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
+
 import { attendanceService } from "../attendance.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  currentAttendanceLoaded,
-  entityCreated,
-  entityUpdated,
-  mutationError,
-  selectItems,
-  selectTotalCount,
-  selectCurrentAttendance,
-  selectStatus,
-  selectError,
+    currentAttendanceLoaded, entityCreated, entityUpdated, loadError, loadPending, loadSuccess,
+    mutationError, selectCurrentAttendance, selectError, selectItems, selectStatus, selectTotalCount
 } from "../attendance.slice";
+
 import type {
   AttendanceListParamsT,
   AttendanceCreateParamsT,

@@ -26,7 +26,7 @@ export const simulateSchema = Yup.object({
   tardiness_count: Yup.number().min(0).integer().default(0),
   justified_absences: Yup.number().min(0).integer().default(0),
   unjustified_absences: Yup.number().min(0).integer().default(0),
-  grade_trend_slope: Yup.number().default(0),
+  grade_trend_slope: Yup.number().min(-10).max(10).default(0),
   family_notified_ratio: Yup.number().min(0).max(1).default(0),
   prev_period_avg_grade: Yup.number().min(0).max(10).default(0),
   age_grade_gap: Yup.number().min(0).integer().default(0),

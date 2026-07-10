@@ -1,11 +1,11 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
 
-import { getTodayLocal } from "@features/academic/academic-period/academic-period.utils";
 import { inputClassname, selectClassname } from "@app/styles/styles";
-import { CustomInput, CustomSelect } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
+import { getTodayLocal } from "@features/academic/academic-period/academic-period.utils";
 import { useBlockComponentOptions } from "@features/grading/block-components/hooks/useBlockComponentOptions";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
+import { CustomInput, CustomSelect } from "@shared/components/Form";
 
 import { evaluativeActivitySchema } from "../evaluative-activities.utils";
 
@@ -17,13 +17,13 @@ import type {
 
 const getFieldLabel = (field: string): string => {
   const labels: Record<string, string> = {
-    title: "Título",
+    title: "Ti­tulo",
     teacher_subject_section: "Docente-Materia",
     activity_type: "Tipo",
-    max_score: "Punt. Máx.",
+    max_score: "Punt. Mi¡x.",
     due_date: "Vencimiento",
     block_component: "Bloque",
-    internal_weight: "Ponderación",
+    internal_weight: "Ponderacion",
     non_field_errors: "Error general",
   };
   return labels[field] || field;
@@ -125,20 +125,20 @@ export const EvaluativeActivityFormModal: React.FC<
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nueva"} Actividad
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               Configure la actividad evaluativa
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
             <X className="size-5" />
           </button>
@@ -146,7 +146,7 @@ export const EvaluativeActivityFormModal: React.FC<
 
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
@@ -154,7 +154,7 @@ export const EvaluativeActivityFormModal: React.FC<
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <CustomInput
-            label="Título"
+            label="Ti­tulo"
             name="title"
             value={formik.values.title}
             onBlur={formik.handleBlur}
@@ -193,23 +193,23 @@ export const EvaluativeActivityFormModal: React.FC<
                 }
               />
               {!canLoadBlocks && (
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-text-muted">
                   Seleccione Docente-Materia para ver los bloques disponibles.
                 </p>
               )}
               {canLoadBlocks && academicPeriodName && (
-                <p className="mt-1 text-xs text-slate-500">
-                  Período: <strong>{academicPeriodName}</strong>
+                <p className="mt-1 text-xs text-text-secondary">
+                  Periodo: <strong>{academicPeriodName}</strong>
                   {!formik.values.due_date && " (fecha actual)"}
                 </p>
               )}
               {canLoadBlocks && blockComponentsLoading && (
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-text-muted">
                   Cargando bloques...
                 </p>
               )}
               {!blockComponentsLoading && blockComponentsError && (
-                <p className="mt-1 text-xs text-red-600">
+                <p className="mt-1 text-xs text-danger">
                   {blockComponentsError}
                 </p>
               )}
@@ -217,14 +217,14 @@ export const EvaluativeActivityFormModal: React.FC<
                 !blockComponentsLoading &&
                 !blockComponentsError &&
                 blockComponentOptions.length === 0 && (
-                  <p className="mt-1 text-xs text-amber-600">
-                    No hay bloques configurados para este período.
+                  <p className="mt-1 text-xs text-warning">
+                    No hay bloques configurados para este periodo.
                   </p>
                 )}
               {formik.values.internal_weight &&
                 Number(formik.values.internal_weight) > 0 && (
-                  <p className="mt-1 text-xs text-slate-500">
-                    Ponderación:{" "}
+                  <p className="mt-1 text-xs text-text-secondary">
+                    Ponderacion:{" "}
                     <strong>{formik.values.internal_weight}%</strong>
                   </p>
                 )}
@@ -250,7 +250,7 @@ export const EvaluativeActivityFormModal: React.FC<
           />
           <div className="grid grid-cols-2 gap-4">
             <CustomInput
-              label="Punt. Máx."
+              label="Punt. Mi¡x."
               name="max_score"
               type="number"
               value={formik.values.max_score}
@@ -275,18 +275,18 @@ export const EvaluativeActivityFormModal: React.FC<
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {formik.isSubmitting ? (
                 <>

@@ -1,5 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { SubjectT } from "./subject.types";
@@ -26,7 +27,10 @@ const subjectSlice = createSlice({
       state.status = "loading";
       state.error = null;
     },
-    loadSuccess(state, action: PayloadAction<{ items: SubjectT[]; count: number }>) {
+    loadSuccess(
+      state,
+      action: PayloadAction<{ items: SubjectT[]; count: number }>,
+    ) {
       state.subjects = action.payload.items;
       state.totalCount = action.payload.count;
       state.status = "succeeded";

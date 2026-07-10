@@ -1,4 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { AcademicSubLevelT } from "./academic-sublevel.types";
@@ -69,11 +71,13 @@ export const {
   clearAcademicSubLevelError,
 } = slice.actions;
 
-export const selectAcademicSubLevels = (state: RootState): AcademicSubLevelT[] =>
-  state.institutions.academicSubLevel.academicSubLevels;
+export const selectAcademicSubLevels = (
+  state: RootState,
+): AcademicSubLevelT[] => state.institutions.academicSubLevel.academicSubLevels;
 
-export const selectAcademicSubLevelsStatus = (state: RootState): RequestStatusT =>
-  state.institutions.academicSubLevel.status;
+export const selectAcademicSubLevelsStatus = (
+  state: RootState,
+): RequestStatusT => state.institutions.academicSubLevel.status;
 
 export const selectAcademicSubLevelError = (state: RootState): string | null =>
   state.institutions.academicSubLevel.error;

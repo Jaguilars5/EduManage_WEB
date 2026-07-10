@@ -1,6 +1,8 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+
 import { GRADE_HISTORY_ENDPOINTS } from "./grade-history.constants";
+
+import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type {
   GradeChangeHistoryGetParamsT,
   GradeChangeHistoryListParamsT,

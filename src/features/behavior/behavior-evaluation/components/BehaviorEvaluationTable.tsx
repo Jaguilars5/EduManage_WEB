@@ -13,8 +13,8 @@ import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
 import {
-  useEnrollmentOptions,
   useAcademicPeriodOptions,
+  useEnrollmentOptions,
 } from "../../conduct-incident/hooks/useConductIncidentOptions";
 
 import type { TableColumnProps } from "@shared/components/Table";
@@ -44,7 +44,9 @@ interface BehaviorEvaluationTableProps {
   canEdit?: boolean;
 }
 
-export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = ({
+export const BehaviorEvaluationTable: React.FC<
+  BehaviorEvaluationTableProps
+> = ({
   behaviorEvaluations,
   totalCount,
   isLoading,
@@ -79,7 +81,13 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
   );
 
   useEffect(() => {
-    fetchData({ page: 1, pageSize, ordering, search: search || undefined, filters: buildFilters() });
+    fetchData({
+      page: 1,
+      pageSize,
+      ordering,
+      search: search || undefined,
+      filters: buildFilters(),
+    });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearch = useCallback(
@@ -90,7 +98,13 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
       setHasSearched(true);
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
-        fetchData({ page: 1, pageSize, search: v || undefined, ordering, filters: buildFilters() });
+        fetchData({
+          page: 1,
+          pageSize,
+          search: v || undefined,
+          ordering,
+          filters: buildFilters(),
+        });
       }, 400);
     },
     [fetchData, pageSize, ordering, buildFilters],
@@ -100,7 +114,13 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
     (value: BehaviorEvaluationOrderingT) => {
       setOrdering(value);
       setPage(1);
-      fetchData({ page: 1, pageSize, ordering: value, search: search || undefined, filters: buildFilters() });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering: value,
+        search: search || undefined,
+        filters: buildFilters(),
+      });
     },
     [fetchData, pageSize, search, buildFilters],
   );
@@ -109,7 +129,16 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
     (value: number) => {
       setEnrollmentFilter(value);
       setPage(1);
-      fetchData({ page: 1, pageSize, ordering, search: search || undefined, filters: { enrollment: value || undefined, academic_period: periodFilter || undefined } });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          enrollment: value || undefined,
+          academic_period: periodFilter || undefined,
+        },
+      });
     },
     [fetchData, pageSize, ordering, search, periodFilter],
   );
@@ -118,7 +147,16 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
     (value: number) => {
       setPeriodFilter(value);
       setPage(1);
-      fetchData({ page: 1, pageSize, ordering, search: search || undefined, filters: { enrollment: enrollmentFilter || undefined, academic_period: value || undefined } });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          enrollment: enrollmentFilter || undefined,
+          academic_period: value || undefined,
+        },
+      });
     },
     [fetchData, pageSize, ordering, search, enrollmentFilter],
   );
@@ -152,7 +190,7 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
         e.final_scale_name ? (
           <Badge variant="default">{e.final_scale_name}</Badge>
         ) : (
-          <span className="text-slate-400">—</span>
+          <span className="text-text-muted">—</span>
         ),
     },
     {
@@ -175,8 +213,8 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/50 px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -238,7 +276,7 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
             <button
               type="button"
               onClick={() => onView(e)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
               title="Ver detalle"
             >
               <Eye className="size-4" />
@@ -247,7 +285,7 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
               <button
                 type="button"
                 onClick={() => onEdit(e)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
                 title="Anular"
               >
                 <Pencil className="size-4" />
@@ -264,12 +302,24 @@ export const BehaviorEvaluationTable: React.FC<BehaviorEvaluationTableProps> = (
         hasNextPage={hasNextPage}
         onPageChange={(np) => {
           setPage(np);
-          fetchData({ page: np, pageSize, ordering, search: search || undefined, filters: buildFilters() });
+          fetchData({
+            page: np,
+            pageSize,
+            ordering,
+            search: search || undefined,
+            filters: buildFilters(),
+          });
         }}
         onPageSizeChange={(ns) => {
           setPageSize(ns);
           setPage(1);
-          fetchData({ page: 1, pageSize: ns, ordering, search: search || undefined, filters: buildFilters() });
+          fetchData({
+            page: 1,
+            pageSize: ns,
+            ordering,
+            search: search || undefined,
+            filters: buildFilters(),
+          });
         }}
       />
     </div>

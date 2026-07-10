@@ -69,6 +69,9 @@ export interface TableClassNameProps<T> {
 
   /** Clases para el contenedor principal de la tabla */
   container?: string;
+
+  /** Mensaje o clases para el estado de error */
+  error?: string;
 }
 
 export interface TableProps<T> {
@@ -84,6 +87,9 @@ export interface TableProps<T> {
   emptyMessage?: React.ReactNode;
   /** Mensaje o componente a mostrar mientras `isLoading` es `true`. */
   loadingMessage?: React.ReactNode;
+
+  /** Mensaje o componente a mostrar cuando hay un error */
+  errorMessage?: React.ReactNode;
   /** Opciones para configurar el comportamiento de las filas expandibles. */
   expandOptions?: {
     /**

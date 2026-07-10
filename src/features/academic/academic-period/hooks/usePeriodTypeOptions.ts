@@ -1,7 +1,8 @@
-import { periodTypeService } from "@features/academic/period-types/period-types.service";
-import type { PeriodTypeT } from "@features/academic/period-types/period-types.types";
 import { useEffect, useReducer } from "react";
 
+import { periodTypeService } from "@features/academic/period-types/period-types.service";
+
+import type { PeriodTypeT } from "@features/academic/period-types/period-types.types";
 interface Option {
   label: string;
   value: string;

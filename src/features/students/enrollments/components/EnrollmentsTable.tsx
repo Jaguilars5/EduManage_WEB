@@ -1,5 +1,6 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
   filterSelectClassname,
   tableClassname,
@@ -7,12 +8,14 @@ import {
   tableFirstColumnClassname,
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
-import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { SearchInput } from "@shared/components/Form";
+import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
+
 import { useEnrollmentFilterCatalogs } from "../enrollments.options";
-import { getStatusConfig, formatDate } from "../enrollments.utils";
+import { formatDate, getStatusConfig } from "../enrollments.utils";
+
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -21,7 +24,7 @@ import type {
   EnrollmentT,
 } from "../enrollments.types";
 
-const O: { label: string; value: EnrollmentOrderingT }[] = [
+const ORDERING_OPTIONS: { label: string; value: EnrollmentOrderingT }[] = [
   { label: "Estudiante (A-Z)", value: "student_name" },
   { label: "Estudiante (Z-A)", value: "-student_name" },
   { label: "Curso (A-Z)", value: "section_name" },
@@ -34,6 +37,7 @@ const O: { label: string; value: EnrollmentOrderingT }[] = [
 
 type Props = {
   enrollments: EnrollmentT[];
+  totalCount: number;
   isLoading: boolean;
   loadEnrollments: (p?: EnrollmentListParamsT) => void;
   onEdit: (e: EnrollmentT) => void;
@@ -43,6 +47,7 @@ type Props = {
 
 export const EnrollmentsTable = ({
   enrollments,
+  totalCount,
   isLoading,
   loadEnrollments,
   onEdit,
@@ -59,7 +64,7 @@ export const EnrollmentsTable = ({
   const [studentFilter, setStudentFilter] = useState<number | 0>(0);
   const { sectionOptions, studentOptions, statusOptions } =
     useEnrollmentFilterCatalogs();
-  const dr = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const buildFilters = useCallback(() => {
     const f: Record<string, string | number | boolean> = {};
     if (sectionFilter) f.section = sectionFilter;
@@ -88,20 +93,20 @@ export const EnrollmentsTable = ({
   useEffect(() => {
     fetchData();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const hSearch = useCallback(
+  const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const v = e.target.value;
       setSearch(v);
       setPage(1);
       setHasSearched(true);
-      if (dr.current) clearTimeout(dr.current);
-      dr.current = setTimeout(() => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      debounceRef.current = setTimeout(() => {
         fetchData({ page: 1, search: v || undefined });
       }, 400);
     },
     [fetchData],
   );
-  const hOrder = useCallback(
+  const handleOrdering = useCallback(
     (e: React.ChangeEvent<HTMLSelectElement>) => {
       const n = e.target.value as EnrollmentOrderingT;
       setOrdering(n);
@@ -110,22 +115,22 @@ export const EnrollmentsTable = ({
     },
     [fetchData],
   );
-  const hSection = useCallback((o: SelectOptionT) => {
+  const handleSectionChange = useCallback((o: SelectOptionT) => {
     setSectionFilter(Number(o.value) || 0);
     setPage(1);
   }, []);
-  const hStatus = useCallback((o: SelectOptionT) => {
+  const handleStatusChange = useCallback((o: SelectOptionT) => {
     setStatusFilter(o.value as string);
     setPage(1);
   }, []);
-  const hStudent = useCallback((o: SelectOptionT) => {
+  const handleStudentChange = useCallback((o: SelectOptionT) => {
     setStudentFilter(Number(o.value) || 0);
     setPage(1);
   }, []);
   useEffect(() => {
     fetchData({ page: 1 });
   }, [sectionFilter, statusFilter, studentFilter]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hnp = enrollments.length >= pageSize;
+  const hasNextPage = totalCount > page * pageSize;
   const cols: TableColumnProps<EnrollmentT>[] = [
     {
       key: "student_name",
@@ -154,12 +159,12 @@ export const EnrollmentsTable = ({
     },
   ];
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
-          onChange={hSearch}
+          onChange={handleSearch}
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar matrículas..."
@@ -170,7 +175,7 @@ export const EnrollmentsTable = ({
           placeholder="Todos los cursos"
           value={sectionFilter}
           options={sectionOptions}
-          onChange={hSection}
+          onChange={handleSectionChange}
           className={filterSelectClassname}
         />
         <CustomSelect
@@ -179,7 +184,7 @@ export const EnrollmentsTable = ({
           placeholder="Todos los estados"
           value={statusFilter}
           options={statusOptions}
-          onChange={hStatus}
+          onChange={handleStatusChange}
           className={filterSelectClassname}
         />
         <CustomSelect
@@ -188,15 +193,15 @@ export const EnrollmentsTable = ({
           placeholder="Todos los estudiantes"
           value={studentFilter}
           options={studentOptions}
-          onChange={hStudent}
+          onChange={handleStudentChange}
           className={filterSelectClassname}
         />
         <select
           value={ordering}
-          onChange={hOrder}
+          onChange={handleOrdering}
           className="block w-auto rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
         >
-          {O.map((o) => (
+          {ORDERING_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
@@ -220,7 +225,7 @@ export const EnrollmentsTable = ({
             <button
               type="button"
               onClick={() => onView(e)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
               title="Ver"
             >
               <Eye className="size-4" />
@@ -228,7 +233,7 @@ export const EnrollmentsTable = ({
             <button
               type="button"
               onClick={() => onEdit(e)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
               title="Editar"
             >
               <Pencil className="size-4" />
@@ -247,9 +252,9 @@ export const EnrollmentsTable = ({
       <Pagination
         page={page}
         pageSize={pageSize}
-        totalItems={enrollments.length}
+        totalItems={totalCount}
         isLoading={isLoading}
-        hasNextPage={hnp}
+        hasNextPage={hasNextPage}
         onPageChange={(np) => {
           setPage(np);
           fetchData({ page: np });

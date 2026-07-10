@@ -1,19 +1,18 @@
-import { Eye, Pencil, Trash2 } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
-import { Badge } from "@shared/components/Badge";
-import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { SearchInput } from "@shared/components/Form";
+import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
+
+import { useStudentNoteFilterOptions } from "../hooks/useStudentNoteFilterOptions";
+
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
-import { useStudentNoteFilterOptions } from "../hooks/useStudentNoteFilterOptions";
 import type {
   StudentNoteListParamsT,
   StudentNoteOrderingT,
@@ -35,22 +34,15 @@ interface Props {
   studentNotes: StudentNoteT[];
   isLoading: boolean;
   loadStudentNotes: (params?: StudentNoteListParamsT) => void;
-  onEdit: (entity: StudentNoteT) => void;
   onView: (entity: StudentNoteT) => void;
   onDelete: (entity: StudentNoteT) => void;
-  canEdit?: boolean;
-  canDelete?: boolean;
 }
 
 export const StudentNotesTable: React.FC<Props> = ({
   studentNotes,
   isLoading,
   loadStudentNotes,
-  onEdit,
   onView,
-  onDelete,
-  canEdit = true,
-  canDelete = true,
 }) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -91,7 +83,8 @@ export const StudentNotesTable: React.FC<Props> = ({
       loadStudentNotes({
         page: options?.page ?? page,
         pageSize: options?.pageSize ?? pageSize,
-        search: options?.search !== undefined ? options.search : search || undefined,
+        search:
+          options?.search !== undefined ? options.search : search || undefined,
         ordering: options?.ordering ?? ordering,
         filters: options?.filters ?? buildFilters(),
       });
@@ -153,43 +146,43 @@ export const StudentNotesTable: React.FC<Props> = ({
   const hasNextPage = studentNotes.length >= pageSize;
 
   const columns: TableColumnProps<StudentNoteT>[] = [
-    { key: "enrollment_name", label: "Matrícula", className: tableFirstColumnClassname },
-    { key: "evaluative_activity_title", label: "Actividad", className: tableColumnsClassname },
-    { key: "numeric_score", label: "Puntaje", className: tableColumnsClassname },
-    { key: "grading_mode", label: "Tipo", className: tableColumnsClassname },
     {
-      key: "sync_status",
-      label: "Sinc.",
+      key: "enrollment_name",
+      label: "Estudiante",
+      className: tableFirstColumnClassname,
+    },
+    {
+      key: "evaluative_activity_title",
+      label: "Actividad",
       className: tableColumnsClassname,
-      render: (entity) => {
-        const variant =
-          entity.sync_status === "SINCRONIZADO"
-            ? "default"
-            : entity.sync_status === "ERROR"
-              ? "outline"
-              : "secondary";
-        return <Badge variant={variant}>{entity.sync_status}</Badge>;
-      },
+    },
+    {
+      key: "numeric_score",
+      label: "Calificación",
+      className: tableColumnsClassname,
     },
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
           onChange={handleSearch}
           value={search}
           className="relative min-w-50 flex-1"
-          placeholder="Filtrar notas..."
+          placeholder="Filtrar estudiantes..."
         />
         <CustomSelect
           name="filter-course"
           label=""
           placeholder={loadingCourses ? "Cargando..." : "Todos los cursos"}
-          value={courseFilter}
-          options={courseOptions}
+          value={courseFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...courseOptions,
+          ]}
           onChange={handleCourseFilterChange}
           disabled={loadingCourses}
           className={filterSelectClassname}
@@ -204,8 +197,11 @@ export const StudentNotesTable: React.FC<Props> = ({
                 ? "Todas las actividades"
                 : "Seleccione un curso"
           }
-          value={activityFilter}
-          options={activityOptions}
+          value={activityFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...activityOptions,
+          ]}
           onChange={handleActivityFilterChange}
           disabled={!courseFilter || loadingActivities}
           className={filterSelectClassname}
@@ -241,31 +237,11 @@ export const StudentNotesTable: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => onView(entity)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
               title="Ver"
             >
               <Eye className="size-4" />
             </button>
-            {canEdit && (
-              <button
-                type="button"
-                onClick={() => onEdit(entity)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
-                title="Editar"
-              >
-                <Pencil className="size-4" />
-              </button>
-            )}
-            {canDelete && (
-              <button
-                type="button"
-                onClick={() => onDelete(entity)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
-                title="Desactivar"
-              >
-                <Trash2 className="size-4" />
-              </button>
-            )}
           </div>
         )}
       />

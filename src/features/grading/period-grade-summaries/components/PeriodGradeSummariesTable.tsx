@@ -1,17 +1,16 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
-import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { SearchInput } from "@shared/components/Form";
+import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -163,8 +162,8 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -177,8 +176,11 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
           name="filter-period"
           label=""
           placeholder="Todos los períodos"
-          value={periodFilter}
-          options={academicPeriodOptions}
+          value={periodFilter || ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...academicPeriodOptions,
+          ]}
           onChange={handlePeriodChange}
           className={filterSelectClassname}
         />
@@ -213,7 +215,7 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => onView(entity)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
               title="Ver"
             >
               <Eye className="size-4" />
@@ -222,7 +224,7 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onEdit(entity)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -232,7 +234,7 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onDelete(entity)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

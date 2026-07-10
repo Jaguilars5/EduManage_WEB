@@ -1,8 +1,9 @@
-import { Suspense } from 'react'
-import { AppRoutes } from './app/routes/AppRoutes'
-import { useTokenRefresh } from './shared/hooks/useTokenRefresh'
-import { ToastContainer } from './shared/components/Toast'
-import { SocketProvider } from './shared/contexts/SocketContext'
+import { Suspense } from "react";
+
+import { AppRoutes } from "./app/routes/AppRoutes";
+import { ToastContainer } from "./shared/components/Toast";
+import { SocketProvider } from "./shared/contexts/SocketContext";
+import { useTokenRefresh } from "./shared/hooks/useTokenRefresh";
 
 function App() {
   useTokenRefresh()

@@ -47,6 +47,7 @@ export interface AttendanceListParamsT {
     academic_period?: number;
     attendance_status?: number;
     absence_type?: number;
+    day_of_week?: number;
   };
 }
 
@@ -60,14 +61,70 @@ export interface AttendanceFormValues {
   observation: string;
 }
 
-export type AttendanceCreateParamsT = Omit<AttendanceT, "id" | "enrollment_name" | "teacher_subject_section_name" | "academic_period_name" | "attendance_status_name" | "absence_type_name" | "class_schedule" | "class_schedule_name" | "uuid" | "sync_status" | "sync_version" | "synced_at" | "device_origin" | "conflict_resolved" | "conflict_notes" | "created_at" | "updated_at">;
-export type AttendanceUpdateDataT = Partial<Omit<AttendanceT, "id" | "uuid" | "sync_status" | "sync_version" | "synced_at" | "device_origin" | "conflict_resolved" | "conflict_notes" | "created_at" | "updated_at">>;
-export interface AttendanceUpdateParamsT { id: number; data: AttendanceUpdateDataT; }
-export interface AttendanceGetParamsT { id: number; }
+export type AttendanceCreateParamsT = Omit<
+  AttendanceT,
+  | "id"
+  | "enrollment_name"
+  | "teacher_subject_section_name"
+  | "academic_period_name"
+  | "attendance_status_name"
+  | "absence_type_name"
+  | "class_schedule"
+  | "class_schedule_name"
+  | "uuid"
+  | "sync_status"
+  | "sync_version"
+  | "synced_at"
+  | "device_origin"
+  | "conflict_resolved"
+  | "conflict_notes"
+  | "created_at"
+  | "updated_at"
+>;
+export type AttendanceUpdateDataT = Partial<
+  Omit<
+    AttendanceT,
+    | "id"
+    | "uuid"
+    | "sync_status"
+    | "sync_version"
+    | "synced_at"
+    | "device_origin"
+    | "conflict_resolved"
+    | "conflict_notes"
+    | "created_at"
+    | "updated_at"
+  >
+>;
+export interface AttendanceUpdateParamsT {
+  id: number;
+  data: AttendanceUpdateDataT;
+}
+export interface AttendanceGetParamsT {
+  id: number;
+}
+
+export interface AttendanceSummaryT {
+  total: number;
+  present: number;
+  absent: number;
+  late: number;
+  justified: number;
+}
+
+export interface AttendanceSummaryParamsT {
+  academic_period?: number;
+  teacher_subject_section?: number;
+  day_of_week?: number;
+  attendance_date?: string;
+  attendance_date_after?: string;
+  attendance_date_before?: string;
+}
 
 export interface AttendanceServiceT {
   list(params?: AttendanceListParamsT): Promise<PaginatedResult<AttendanceT>>;
   get(params: AttendanceGetParamsT): Promise<AttendanceT>;
   create(params: AttendanceCreateParamsT): Promise<AttendanceT>;
   update(params: AttendanceUpdateParamsT): Promise<AttendanceT>;
+  getSummary(params?: AttendanceSummaryParamsT): Promise<AttendanceSummaryT>;
 }

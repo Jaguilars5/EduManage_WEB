@@ -1,6 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+
 import { BEHAVIOR_EVALUATION_ENDPOINTS } from "./behavior-evaluation.constants";
+
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
 import type {
   BehaviorEvaluationCalculateDataT,
   BehaviorEvaluationGetParamsT,
@@ -9,8 +15,8 @@ import type {
   BehaviorEvaluationServiceT,
   BehaviorEvaluationT,
   BehaviorEvaluationUpdateParamsT,
+  RelatedConductIncidentT,
 } from "./behavior-evaluation.types";
-import type { RelatedConductIncidentT } from "./behavior-evaluation.types";
 
 class BehaviorEvaluationService implements BehaviorEvaluationServiceT {
   async list(
@@ -27,8 +33,13 @@ class BehaviorEvaluationService implements BehaviorEvaluationServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
-            .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
+            .map(
+              ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
+            )
             .join("&")}`
         : "";
       const { data } = await apiClient.get<
@@ -42,7 +53,9 @@ class BehaviorEvaluationService implements BehaviorEvaluationServiceT {
     }
   }
 
-  async get(params: BehaviorEvaluationGetParamsT): Promise<BehaviorEvaluationT> {
+  async get(
+    params: BehaviorEvaluationGetParamsT,
+  ): Promise<BehaviorEvaluationT> {
     try {
       const { data } = await apiClient.get<ResponseApi<BehaviorEvaluationT>>(
         BEHAVIOR_EVALUATION_ENDPOINTS.GET(params.id),
@@ -53,7 +66,9 @@ class BehaviorEvaluationService implements BehaviorEvaluationServiceT {
     }
   }
 
-  async update(params: BehaviorEvaluationUpdateParamsT): Promise<BehaviorEvaluationT> {
+  async update(
+    params: BehaviorEvaluationUpdateParamsT,
+  ): Promise<BehaviorEvaluationT> {
     try {
       const { data } = await apiClient.patch<ResponseApi<BehaviorEvaluationT>>(
         BEHAVIOR_EVALUATION_ENDPOINTS.UPDATE(params.id),
@@ -65,12 +80,16 @@ class BehaviorEvaluationService implements BehaviorEvaluationServiceT {
     }
   }
 
-  async calculate(data: BehaviorEvaluationCalculateDataT): Promise<BehaviorEvaluationT> {
+  async calculate(
+    data: BehaviorEvaluationCalculateDataT,
+  ): Promise<BehaviorEvaluationT> {
     try {
-      const { data: res } = await apiClient.post<ResponseApi<BehaviorEvaluationT>>(
-        BEHAVIOR_EVALUATION_ENDPOINTS.CALCULATE,
-        { enrollment_id: data.enrollment_id, academic_period_id: data.academic_period_id },
-      );
+      const { data: res } = await apiClient.post<
+        ResponseApi<BehaviorEvaluationT>
+      >(BEHAVIOR_EVALUATION_ENDPOINTS.CALCULATE, {
+        enrollment_id: data.enrollment_id,
+        academic_period_id: data.academic_period_id,
+      });
       return res.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

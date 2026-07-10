@@ -14,7 +14,8 @@ export interface KinshipListParamsT {
   ordering?: KinshipOrderingT;
 }
 export type KinshipGetParamsT = number;
+import type { PaginatedResult } from "@shared/types/api.response.types";
 export interface KinshipServiceT {
-  list(p?: KinshipListParamsT): Promise<KinshipT[]>;
+  list(p?: KinshipListParamsT): Promise<PaginatedResult<KinshipT>>;
   get(id: KinshipGetParamsT): Promise<KinshipT>;
 }

@@ -1,10 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { SECTION_ENDPOINTS } from "./section.constants";
+
 import type {
   PaginatedData,
   ResponseApi,
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { SECTION_ENDPOINTS } from "./section.constants";
 import type {
   SectionCreateParamsT,
   SectionDeleteParamsT,
@@ -28,15 +30,18 @@ class SectionService implements SectionServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )
             .join("&")}`
         : "";
-      const { data } = await apiClient.get<ResponseApi<PaginatedData<SectionT>>>(
+      const { data } = await apiClient.get<
+        ResponseApi<PaginatedData<SectionT>>
+      >(
         `${SECTION_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}${filtersQuery}`,
       );
+      console.log("SectionService.list: data", data);
       return data.data.results;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
@@ -78,9 +83,7 @@ class SectionService implements SectionServiceT {
     }
   }
 
-  async softDelete(
-    params: SectionDeleteParamsT,
-  ): Promise<SoftDeleteResponseT> {
+  async softDelete(params: SectionDeleteParamsT): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
       const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(

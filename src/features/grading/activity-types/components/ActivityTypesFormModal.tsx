@@ -1,9 +1,9 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
 
 import { inputClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
 
 import { activityTypeSchema } from "../activity-types.utils";
 
@@ -15,9 +15,9 @@ import type {
 
 const getFieldLabel = (field: string): string => {
   const labels: Record<string, string> = {
-    code: "Código",
+    code: "Codigo",
     name: "Nombre",
-    description: "Descripción",
+    description: "Descripcion",
     non_field_errors: "Error general",
   };
   return labels[field] || field;
@@ -62,20 +62,20 @@ export const ActivityTypesFormModal: React.FC<ActivityTypesFormModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nuevo"} Tipo de Actividad
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Configure el tipo de actividad académica
+            <p className="mt-0.5 text-sm text-text-secondary">
+              Configure el tipo de actividad academica
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary"
           >
             <X className="size-5" />
           </button>
@@ -83,7 +83,7 @@ export const ActivityTypesFormModal: React.FC<ActivityTypesFormModalProps> = ({
 
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
@@ -91,7 +91,7 @@ export const ActivityTypesFormModal: React.FC<ActivityTypesFormModalProps> = ({
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <CustomInput
-            label="Código"
+            label="Codigo"
             name="code"
             placeholder="Ej: TAL, TAR, INV..."
             value={formik.values.code}
@@ -104,7 +104,7 @@ export const ActivityTypesFormModal: React.FC<ActivityTypesFormModalProps> = ({
           <CustomInput
             label="Nombre"
             name="name"
-            placeholder="Ej: Taller, Tarea, Investigación..."
+            placeholder="Ej: Taller, Tarea, Investigacion..."
             value={formik.values.name}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -113,9 +113,9 @@ export const ActivityTypesFormModal: React.FC<ActivityTypesFormModalProps> = ({
             className={inputClassname}
           />
           <CustomInput
-            label="Descripción"
+            label="Descripcion"
             name="description"
-            placeholder="Descripción opcional..."
+            placeholder="Descripcion opcional..."
             value={formik.values.description ?? ""}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -125,18 +125,18 @@ export const ActivityTypesFormModal: React.FC<ActivityTypesFormModalProps> = ({
             }
             className={inputClassname}
           />
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-secondary shadow-sm transition hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {formik.isSubmitting ? (
                 <>

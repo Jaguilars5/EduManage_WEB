@@ -1,13 +1,14 @@
 import { Save } from "lucide-react";
 import { useCallback } from "react";
 
-import { profileSchema } from "../profile.utils";
-import { profileService } from "../profile.service";
-import { selectAuthUser, userUpdated } from "@features/auth/auth.slice";
 import { inputClassname } from "@app/styles/styles";
+import { selectAuthUser, userUpdated } from "@features/auth/auth.slice";
 import { CustomInput } from "@shared/components/Form";
-import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { useCustomFormik } from "@shared/hooks/useCustomFormik";
+import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
+
+import { profileService } from "../profile.service";
+import { profileSchema } from "../profile.utils";
 
 import type { ProfileFormValues } from "../profile.types";
 
@@ -78,7 +79,7 @@ export function ProfileForm() {
       <button
         type="submit"
         disabled={formik.isSubmitting}
-        className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {formik.isSubmitting ? (
           <>

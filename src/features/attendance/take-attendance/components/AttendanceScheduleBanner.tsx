@@ -1,11 +1,14 @@
 import { AlertTriangle, Clock } from "lucide-react";
 
-import type { RosterEntryT, ScheduleWindowContextT } from "../take-attendance.types";
 import {
   getScheduleWindowLockReason,
   getScheduleWindowMessage,
 } from "../take-attendance.utils";
 
+import type {
+  RosterEntryT,
+  ScheduleWindowContextT,
+} from "../take-attendance.types";
 interface AttendanceScheduleBannerProps {
   scheduleWindow: ScheduleWindowContextT | null;
   roster: RosterEntryT[];
@@ -28,10 +31,10 @@ export const AttendanceScheduleBanner: React.FC<
     <div
       className={`flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm ${
         isError
-          ? "border-red-200 bg-red-50 text-red-800"
+          ? "border-danger/30 bg-danger-bg text-danger"
           : isWarning
-            ? "border-amber-200 bg-amber-50 text-amber-900"
-            : "border-slate-200 bg-slate-50 text-slate-700"
+            ? "border-warning/30 bg-warning-bg text-warning"
+            : "border-border bg-muted text-text-secondary"
       }`}
     >
       {isError || isWarning ? (

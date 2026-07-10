@@ -1,15 +1,18 @@
 import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
+
 import { selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
-import { useSchoolYearController } from "./hooks/useSchoolYearController";
-import { useSchoolYearForm } from "./hooks/useSchoolYearForm";
+
 import { SchoolYearDeleteModal } from "./components/SchoolYearDeleteModal";
 import { SchoolYearFormModal } from "./components/SchoolYearFormModal";
 import { SchoolYearTable } from "./components/SchoolYearTable";
 import { SchoolYearViewModal } from "./components/SchoolYearViewModal";
+import { useSchoolYearController } from "./hooks/useSchoolYearController";
+import { useSchoolYearForm } from "./hooks/useSchoolYearForm";
 import { SCHOOL_YEAR_PERMISSIONS } from "./school-year.constants";
+
 import type { SchoolYearT } from "./school-year.types";
 
 export default function SchoolYearsPage() {
@@ -65,10 +68,10 @@ export default function SchoolYearsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Años Escolares
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona los años escolares
           </p>
         </div>
@@ -76,7 +79,7 @@ export default function SchoolYearsPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg hover:bg-primary-hover transition-colors"
           >
             <Plus className="size-4" />
             Nuevo Año

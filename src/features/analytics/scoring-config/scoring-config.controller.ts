@@ -1,18 +1,13 @@
-import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { useCallback } from "react";
+
+import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 
 import { scoringConfigService } from "./scoring-config.service";
 import {
-  clearError,
-  configSaved,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectScoringConfig,
-  selectScoringConfigError,
-  selectScoringConfigStatus,
+    clearError, configSaved, loadError, loadPending, loadSuccess, mutationError,
+    selectScoringConfig, selectScoringConfigError, selectScoringConfigStatus
 } from "./scoring-config.slice";
+
 import type {
   RiskScoringConfigT,
   ScoringConfigUpdateDataT,

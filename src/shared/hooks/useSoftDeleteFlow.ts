@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
-  requiresConfirmation,
   isSoftDeleteSuccessful,
-  type SoftDeleteResponseT,
-  type SoftDeleteParamsT,
+  requiresConfirmation,
+} from "@shared/types/soft-delete.types";
+
+import type {
+  SoftDeleteParamsT,
+  SoftDeleteResponseT,
 } from "@shared/types/soft-delete.types";
 
 export type SoftDeletePhase =
@@ -17,9 +21,7 @@ export type SoftDeletePhase =
 interface UseSoftDeleteFlowArgs {
   isOpen: boolean;
   id: number | null;
-  softDelete: (
-    params: SoftDeleteParamsT,
-  ) => Promise<SoftDeleteResponseT>;
+  softDelete: (params: SoftDeleteParamsT) => Promise<SoftDeleteResponseT>;
 }
 
 interface UseSoftDeleteFlowResult {

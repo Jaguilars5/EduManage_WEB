@@ -1,30 +1,23 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type {
-  DashboardOverviewT,
-  EarlyAlertT,
-  EnrollmentTrendPointT,
-  RiskDistributionByGradeT,
-  StudentAtRiskT,
+  DirectorDashboardResponseT,
+  TeacherDashboardResponseT,
 } from "./analytics.types";
 
 export interface AnalyticsStateT {
-  overview: DashboardOverviewT | null;
-  riskDistribution: RiskDistributionByGradeT | null;
-  studentsAtRisk: StudentAtRiskT[];
-  enrollmentTrend: EnrollmentTrendPointT[];
-  earlyAlerts: EarlyAlertT[];
+  directorDashboard: DirectorDashboardResponseT | null;
+  teacherDashboard: TeacherDashboardResponseT | null;
   status: RequestStatusT;
   error: string | null;
 }
 
 const initialState: AnalyticsStateT = {
-  overview: null,
-  riskDistribution: null,
-  studentsAtRisk: [],
-  enrollmentTrend: [],
-  earlyAlerts: [],
+  directorDashboard: null,
+  teacherDashboard: null,
   status: "idle",
   error: null,
 };
@@ -41,24 +34,18 @@ const analyticsSlice = createSlice({
       state.status = "failed";
       state.error = action.payload;
     },
-    overviewLoaded(state, action: PayloadAction<DashboardOverviewT>) {
-      state.overview = action.payload;
+    directorDashboardLoaded(
+      state,
+      action: PayloadAction<DirectorDashboardResponseT>,
+    ) {
+      state.directorDashboard = action.payload;
       state.status = "succeeded";
     },
-    riskDistributionLoaded(state, action: PayloadAction<RiskDistributionByGradeT>) {
-      state.riskDistribution = action.payload;
-      state.status = "succeeded";
-    },
-    studentsAtRiskLoaded(state, action: PayloadAction<StudentAtRiskT[]>) {
-      state.studentsAtRisk = action.payload;
-      state.status = "succeeded";
-    },
-    enrollmentTrendLoaded(state, action: PayloadAction<EnrollmentTrendPointT[]>) {
-      state.enrollmentTrend = action.payload;
-      state.status = "succeeded";
-    },
-    earlyAlertsLoaded(state, action: PayloadAction<EarlyAlertT[]>) {
-      state.earlyAlerts = action.payload;
+    teacherDashboardLoaded(
+      state,
+      action: PayloadAction<TeacherDashboardResponseT>,
+    ) {
+      state.teacherDashboard = action.payload;
       state.status = "succeeded";
     },
     clearAnalyticsError(state) {
@@ -73,29 +60,21 @@ const analyticsSlice = createSlice({
 export const {
   loadPending,
   loadError,
-  overviewLoaded,
-  riskDistributionLoaded,
-  studentsAtRiskLoaded,
-  enrollmentTrendLoaded,
-  earlyAlertsLoaded,
+  directorDashboardLoaded,
+  teacherDashboardLoaded,
   clearAnalyticsError,
   resetAnalyticsState,
 } = analyticsSlice.actions;
 
-export const selectOverview = (state: RootState): DashboardOverviewT | null =>
-  state.analytics.dashboard.overview;
+export const selectDirectorDashboard = (
+  state: RootState,
+): DirectorDashboardResponseT | null =>
+  state.analytics.dashboard.directorDashboard;
 
-export const selectRiskDistribution = (state: RootState): RiskDistributionByGradeT | null =>
-  state.analytics.dashboard.riskDistribution;
-
-export const selectStudentsAtRisk = (state: RootState): StudentAtRiskT[] =>
-  state.analytics.dashboard.studentsAtRisk;
-
-export const selectEnrollmentTrend = (state: RootState): EnrollmentTrendPointT[] =>
-  state.analytics.dashboard.enrollmentTrend;
-
-export const selectEarlyAlerts = (state: RootState): EarlyAlertT[] =>
-  state.analytics.dashboard.earlyAlerts;
+export const selectTeacherDashboard = (
+  state: RootState,
+): TeacherDashboardResponseT | null =>
+  state.analytics.dashboard.teacherDashboard;
 
 export const selectAnalyticsStatus = (state: RootState): RequestStatusT =>
   state.analytics.dashboard.status;

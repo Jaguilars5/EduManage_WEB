@@ -1,27 +1,30 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { incidentTypeService } from "../incident-type.service";
 import {
+  entityCreated,
+  entityDeleted,
+  entityUpdated,
+  loadError,
   loadPending,
   loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
   mutationError,
+  selectError,
   selectItems,
   selectStatus,
-  selectError,
   selectTotalCount,
 } from "../incident-type.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
-  IncidentTypeListParamsT,
   IncidentTypeCreateParamsT,
+  IncidentTypeDeleteParamsT,
+  IncidentTypeListParamsT,
   IncidentTypeT,
   IncidentTypeUpdateParamsT,
-  IncidentTypeDeleteParamsT,
 } from "../incident-type.types";
 
 export const useIncidentTypeController = () => {
@@ -42,7 +45,9 @@ export const useIncidentTypeController = () => {
       } catch (err) {
         dispatch(
           loadError(
-            err instanceof Error ? err.message : "Error al cargar tipos de incidente",
+            err instanceof Error
+              ? err.message
+              : "Error al cargar tipos de incidente",
           ),
         );
       }
@@ -109,4 +114,6 @@ export const useIncidentTypeController = () => {
   };
 };
 
-export type IncidentTypeControllerT = ReturnType<typeof useIncidentTypeController>;
+export type IncidentTypeControllerT = ReturnType<
+  typeof useIncidentTypeController
+>;

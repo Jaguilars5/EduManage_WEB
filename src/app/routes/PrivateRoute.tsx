@@ -2,9 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 import { tokenManager } from "@features/auth/auth-token.manager";
 import {
-  selectIsAuthenticated,
-  selectIsInitializing,
-  selectMustChangePassword,
+    selectIsAuthenticated, selectIsInitializing, selectMustChangePassword
 } from "@features/auth/auth.slice";
 
 import { useAppSelector } from "../../shared/redux/hooks";

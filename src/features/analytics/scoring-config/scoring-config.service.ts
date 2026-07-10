@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
 
 import { SCORING_CONFIG_ENDPOINTS } from "./scoring-config.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
+
 import type {
   RiskScoringConfigT,
   ScoringConfigServiceT,
@@ -17,10 +19,14 @@ const NUMERIC_FIELDS: (keyof RiskScoringConfigT)[] = [
   "weight_calificaciones",
   "attendance_red_max",
   "attendance_yellow_max",
+  "attendance_green_min",
   "average_red_max",
   "average_yellow_max",
+  "average_green_min",
   "severe_red_min",
   "mild_yellow_min",
+  "severe_green_max",
+  "mild_green_max",
 ];
 
 const normalize = (raw: RiskScoringConfigT): RiskScoringConfigT => {

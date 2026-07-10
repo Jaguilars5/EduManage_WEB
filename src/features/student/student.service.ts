@@ -1,12 +1,18 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import {
+    ACADEMIC_API, ATTENDANCE_API, BEHAVIOR_API, GRADING_API, STUDENT_API
+} from "./student.constants";
+
 import type { ResponseApi } from "@shared/types/api.response.types";
-import { ATTENDANCE_API, BEHAVIOR_API, GRADING_API, STUDENT_API } from "./student.constants";
 import type {
   AttendanceRecord,
   BehaviorEvaluationRaw,
   ConductIncidentRaw,
   EnrollmentInfo,
   PeriodGradeSummaryRaw,
+  ScheduleEntryRaw,
+  ScheduleEntryT,
   StudentNoteRaw,
 } from "./student.types";
 class StudentService {
@@ -77,6 +83,48 @@ class StudentService {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }
+  async getSchedule(): Promise<ScheduleEntryT[]> {
+    try {
+      const { data } = await apiClient.get<ResponseApi<ScheduleEntryRaw[]>>(
+        `${ACADEMIC_API.BASE}class-schedules/my-schedule/`,
+      );
+      const items = Array.isArray(data.data) ? data.data : [];
+      return items
+        .filter((entry) => entry.is_active)
+        .map((entry) => ({
+          id: entry.id,
+          dayOfWeek: entry.day_of_week,
+          dayName: entry.day_of_week_name,
+          startTime: entry.start_time,
+          endTime: entry.end_time,
+          subjectOfferingName: entry.subject_offering_name,
+        }));
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async getScheduleBySection(sectionId: number): Promise<ScheduleEntryT[]> {
+    try {
+      const { data } = await apiClient.get<ResponseApi<ScheduleEntryRaw[]>>(
+        `${ACADEMIC_API.BASE}class-schedules/by-section/?section_id=${sectionId}`,
+      );
+      const items = Array.isArray(data.data) ? data.data : [];
+      return items
+        .filter((entry) => entry.is_active)
+        .map((entry) => ({
+          id: entry.id,
+          dayOfWeek: entry.day_of_week,
+          dayName: entry.day_of_week_name,
+          startTime: entry.start_time,
+          endTime: entry.end_time,
+          subjectOfferingName: entry.subject_offering_name,
+        }));
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
   async getGrades(): Promise<PeriodGradeSummaryRaw[]> {
     try {
       const { data } = await apiClient.get<

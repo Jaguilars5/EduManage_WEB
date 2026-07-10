@@ -1,5 +1,8 @@
-import { teacherSubjectSectionService } from "@features/academic/teacher-subject-section/teacher-subject-section.service";
 import { useEffect, useReducer } from "react";
+
+import {
+    teacherSubjectSectionService
+} from "@features/academic/teacher-subject-section/teacher-subject-section.service";
 
 interface Option {
   label: string;

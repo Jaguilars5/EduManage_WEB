@@ -43,11 +43,6 @@ export interface EarlyAlertListParamsT {
   urgency_level?: UrgencyLevelT;
 }
 
-export type EarlyAlertCreateDataT = Omit<EarlyAlertT, "id" | "enrollment_name" | "academic_period_name" | "attended_by_user_name" | "attended" | "attended_by_user" | "attended_at" | "detected_at" | "created_at" | "updated_at">;
-export type EarlyAlertCreateParamsT = EarlyAlertCreateDataT;
-export type EarlyAlertUpdateDataT = Partial<Omit<EarlyAlertT, "id" | "enrollment_name" | "academic_period_name" | "attended_by_user_name" | "attended_at" | "detected_at" | "created_at" | "updated_at">>;
-export interface EarlyAlertUpdateParamsT { id: number; data: EarlyAlertUpdateDataT; }
-
 export interface EarlyAlertGetParamsT {
   id: number;
 }
@@ -62,17 +57,6 @@ export interface EarlyAlertMarkAttendedParamsT {
 export interface EarlyAlertServiceT {
   list(params?: EarlyAlertListParamsT): Promise<EarlyAlertT[]>;
   get(params: EarlyAlertGetParamsT): Promise<EarlyAlertT>;
-  create(data: EarlyAlertCreateDataT): Promise<EarlyAlertT>;
-  update(params: EarlyAlertUpdateParamsT): Promise<EarlyAlertT>;
   softDelete(params: EarlyAlertDeleteParamsT): Promise<SoftDeleteResponseT>;
   markAttended(params: EarlyAlertMarkAttendedParamsT): Promise<EarlyAlertT>;
-}
-
-export interface EarlyAlertFormValues {
-  enrollment: number;
-  academic_period: number;
-  alert_type: AlertTypeT | "";
-  description: string;
-  urgency_level: UrgencyLevelT | "";
-  response_actions: string;
 }

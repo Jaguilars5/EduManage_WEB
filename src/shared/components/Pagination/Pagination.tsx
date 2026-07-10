@@ -37,13 +37,13 @@ export const Pagination = ({
   );
 
   const {
-    wrapper = "flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3",
-    info = "flex items-center gap-2 text-sm text-slate-600",
+    wrapper = "flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3",
+    info = "flex items-center gap-2 text-sm text-text-secondary",
     controls = "flex items-center gap-1",
-    select = "rounded border border-gray-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500",
-    button = "inline-flex items-center justify-center rounded-md p-2 text-sm text-slate-600 hover:bg-slate-100 transition-colors",
-    buttonDisabled = "inline-flex items-center justify-center rounded-md p-2 text-sm cursor-not-allowed text-slate-300 transition-colors",
-    pageIndicator = "min-w-[4rem] text-center text-sm text-slate-600",
+    select = "rounded border border-border bg-surface px-2 py-1 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary",
+    button = "inline-flex items-center justify-center rounded-md p-2 text-sm text-text-secondary hover:bg-muted transition-colors",
+    buttonDisabled = "inline-flex items-center justify-center rounded-md p-2 text-sm cursor-not-allowed text-text-muted transition-colors",
+    pageIndicator = "min-w-[4rem] text-center text-sm text-text-secondary",
   } = className;
 
   return (

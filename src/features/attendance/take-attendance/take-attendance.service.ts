@@ -1,6 +1,8 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
+
 import { TAKE_ATTENDANCE_ENDPOINTS } from "./take-attendance.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
 import type {
   TakeByScheduleResponseT,
   TakeByScheduleSavePayloadT,

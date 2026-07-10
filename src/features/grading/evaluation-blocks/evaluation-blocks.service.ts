@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { EVALUATION_BLOCKS_ENDPOINTS } from "./evaluation-blocks.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { EVALUATION_BLOCKS_ENDPOINTS } from "./evaluation-blocks.constants";
 import type {
   EvaluationBlockCreateParamsT,
   EvaluationBlockDeleteParamsT,
@@ -25,7 +27,7 @@ class EvaluationBlockService implements EvaluationBlockServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
             .join("&")}`
         : "";

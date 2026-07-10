@@ -1,10 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { EVALUATIVE_ACTIVITY_ENDPOINTS } from "./evaluative-activities.constants";
+
 import type {
   PaginatedData,
   ResponseApi,
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { EVALUATIVE_ACTIVITY_ENDPOINTS } from "./evaluative-activities.constants";
 import type {
   EvaluativeActivityCreateParamsT,
   EvaluativeActivityDeleteParamsT,
@@ -30,7 +32,7 @@ class EvaluativeActivityService implements EvaluativeActivityServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

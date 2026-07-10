@@ -42,6 +42,8 @@ export const PROTECTED_ROUTES = {
   STUDENT_GRADES: "/student/grades",
   STUDENT_ATTENDANCE: "/student/attendance",
   STUDENT_CONDUCT: "/student/conduct",
+  STUDENT_SCHEDULE: "/student/schedule",
+  REPRESENTATIVE_SCHEDULE: "/representative/schedule",
   ANALYTICS_EARLY_ALERTS: "/analytics/early-alerts",
   ANALYTICS_RISK_SCORES: "/analytics/risk-scores",
   ANALYTICS_RISK_SCORE_DETAIL: "/analytics/risk-scores/:id",

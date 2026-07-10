@@ -1,4 +1,5 @@
 import { jwtDecode } from "jwt-decode";
+
 import type { AppJwtPayloadT } from "./auth.types";
 
 const REFRESH_TOKEN_KEY = "refresh_token";
@@ -21,13 +22,33 @@ function isTokenExpired(token: string): boolean {
 }
 
 export const tokenManager = {
-  getAccessToken() { return runtimeAccessToken; },
-  getRefreshToken() { return localStorage.getItem(REFRESH_TOKEN_KEY); },
-  setTokens(access: string, refresh: string) { runtimeAccessToken = access; localStorage.setItem(REFRESH_TOKEN_KEY, refresh); },
-  updateAccessToken(access: string) { runtimeAccessToken = access; },
-  clearTokens() { runtimeAccessToken = null; localStorage.removeItem(REFRESH_TOKEN_KEY); },
-  hasAccessToken() { return Boolean(runtimeAccessToken); },
-  hasRefreshToken() { return Boolean(this.getRefreshToken()); },
-  isAccessTokenNearExpiry() { return runtimeAccessToken ? isTokenNearExpiry(runtimeAccessToken) : false; },
-  isAccessTokenExpired() { return runtimeAccessToken ? isTokenExpired(runtimeAccessToken) : true; },
+  getAccessToken() {
+    return runtimeAccessToken;
+  },
+  getRefreshToken() {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
+  },
+  setTokens(access: string, refresh: string) {
+    runtimeAccessToken = access;
+    localStorage.setItem(REFRESH_TOKEN_KEY, refresh);
+  },
+  updateAccessToken(access: string) {
+    runtimeAccessToken = access;
+  },
+  clearTokens() {
+    runtimeAccessToken = null;
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
+  },
+  hasAccessToken() {
+    return Boolean(runtimeAccessToken);
+  },
+  hasRefreshToken() {
+    return Boolean(this.getRefreshToken());
+  },
+  isAccessTokenNearExpiry() {
+    return runtimeAccessToken ? isTokenNearExpiry(runtimeAccessToken) : false;
+  },
+  isAccessTokenExpired() {
+    return runtimeAccessToken ? isTokenExpired(runtimeAccessToken) : true;
+  },
 };

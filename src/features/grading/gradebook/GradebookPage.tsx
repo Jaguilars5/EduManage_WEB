@@ -49,18 +49,18 @@ export default function GradebookPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Libro de Calificaciones
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Seleccione la clase, el período y la actividad para registrar
             calificaciones
           </p>
         </div>
         {loaded && (
           <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-500">
-              <span className="font-semibold text-slate-700">
+            <span className="text-sm text-text-secondary">
+              <span className="font-semibold text-text">
                 {roster.length}
               </span>{" "}
               estudiantes
@@ -68,7 +68,7 @@ export default function GradebookPage() {
                 <>
                   {" "}
                   —{" "}
-                  <span className="font-semibold text-emerald-600">
+                  <span className="font-semibold text-success">
                     {gradedCount}
                   </span>{" "}
                   calificados
@@ -84,7 +84,7 @@ export default function GradebookPage() {
                   ? "No hay cambios válidos para guardar o el período no permite calificar"
                   : undefined
               }
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-success px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-success disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -98,20 +98,20 @@ export default function GradebookPage() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
           <Users className="size-4 shrink-0" />
           {error}
         </div>
       )}
       {success && (
-        <div className="flex items-center gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">
+        <div className="flex items-center gap-2.5 rounded-lg border border-success/30 bg-success-bg p-4 text-sm font-semibold text-success">
           <CheckCircle className="size-4 shrink-0" />
           ¡Calificaciones guardadas con éxito!
         </div>
       )}
 
-      <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+      <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+        <div className="flex flex-wrap items-end gap-3 border-b border-border bg-surface-secondary px-4 py-3">
           <div className="min-w-48 flex-1">
             <CustomSelect
               label="Clase"
@@ -177,7 +177,7 @@ export default function GradebookPage() {
             type="button"
             onClick={loadRoster}
             disabled={!canLoad || loadingRoster}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loadingRoster ? (
               <Loader2 className="size-4 animate-spin" />
@@ -189,7 +189,7 @@ export default function GradebookPage() {
         </div>
 
         {loaded && gradingContext && (
-          <div className="border-b border-slate-200 px-4 py-3">
+          <div className="border-b border-border px-4 py-3">
             <GradebookGradingBanner
               gradingContext={gradingContext}
               roster={roster}
@@ -207,7 +207,7 @@ export default function GradebookPage() {
             updateObservation={updateObservation}
           />
         ) : (
-          <div className="py-16 text-center text-sm text-slate-400">
+          <div className="py-16 text-center text-sm text-text-muted">
             Seleccione la clase, el período y la actividad, luego haga clic en
             &quot;Cargar&quot;
           </div>

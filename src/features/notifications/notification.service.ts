@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 
 import { NOTIFICATION_ENDPOINTS } from "./notification.constants";
+
+import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
+
 import type { NotificationT, UnreadCountResponseT } from "./notification.types";
 
 class NotificationService {

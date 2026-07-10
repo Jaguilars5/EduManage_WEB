@@ -1,22 +1,17 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
 import { classScheduleService } from "../class-schedule.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectClassScheduleError,
-  selectClassScheduleTotalCount,
-  selectClassSchedules,
-  selectClassSchedulesStatus,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectClassScheduleError, selectClassSchedules, selectClassSchedulesStatus,
+    selectClassScheduleTotalCount
 } from "../class-schedule.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import type {
   ClassScheduleCreateParamsT,
   ClassScheduleDeleteParamsT,

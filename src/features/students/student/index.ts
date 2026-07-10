@@ -1,1 +1,11 @@
-export * from "./student.types"; export * from "./student.constants"; export * from "./student.service"; export * from "./student.controller"; export * from "./student.slice"; export * from "./student.utils"; export { default as studentReducer } from "./student.slice"; export { default as StudentsPage } from "./StudentPage"; export { default as StudentCreateWizardPage } from "./StudentCreateWizard";
+export * from "./hooks/useStudentController";
+export * from "./hooks/useStudentForm";
+export * from "./hooks/useStudentOptions";
+export * from "./student.constants";
+export * from "./student.service";
+export * from "./student.slice";
+export { default as studentReducer } from "./student.slice";
+export * from "./student.types";
+export * from "./student.utils";
+export { default as StudentCreateWizardPage } from "./StudentCreateWizard";
+export { default as StudentsPage } from "./StudentPage";

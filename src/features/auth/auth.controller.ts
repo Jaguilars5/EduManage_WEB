@@ -1,19 +1,21 @@
 import { useNavigate } from "react-router-dom";
+
 import { PROTECTED_ROUTES } from "@app/routes";
 import { useCustomFormik } from "@shared/hooks/useCustomFormik";
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
+
+import { tokenManager } from "./auth-token.manager";
 import { authService } from "./auth.service";
 import {
+  loginError,
   loginPending,
   loginSuccess,
-  loginError,
-  refreshSuccess,
   refreshError,
+  refreshSuccess,
   selectAuthError,
   selectAuthStatus,
 } from "./auth.slice";
 import { loginSchema } from "./auth.utils";
-import { tokenManager } from "./auth-token.manager";
 
 interface AuthFormValues {
   username: string;

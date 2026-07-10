@@ -1,5 +1,6 @@
-import { useCatalogOptions } from "./useCatalogOptions";
 import { schoolYearService } from "@features/institutions/school-year/school-year.service";
+
+import { useCatalogOptions } from "./useCatalogOptions";
 
 export const useSchoolYearOptions = () => {
   const { options, loading } = useCatalogOptions(

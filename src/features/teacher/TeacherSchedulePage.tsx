@@ -81,12 +81,12 @@ export default function TeacherSchedulePage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">Mi Horario</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-extrabold text-text">Mi Horario</h1>
+          <p className="mt-1 text-sm text-text-secondary">
             Horario de clases semanal
           </p>
         </div>
-        <span className="text-sm text-slate-400">
+        <span className="text-sm text-text-muted">
           {state.entries.length} clase(s) programada(s)
         </span>
       </div>
@@ -98,7 +98,7 @@ export default function TeacherSchedulePage() {
       )}
 
       {!state.loading && state.error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-lg bg-danger-bg p-4 text-sm text-danger">
           {state.error}
         </div>
       )}
@@ -106,18 +106,18 @@ export default function TeacherSchedulePage() {
       {!state.loading && !state.error && (
         <>
           {timeSlots.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-400 shadow-sm">
+            <div className="rounded-xl border border-border bg-surface py-16 text-center text-sm text-text-muted shadow-sm">
               No hay clases programadas
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-sm">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead>
-                  <tr className="bg-slate-50">
+                  <tr className="bg-surface-secondary">
                     {["Hora", ...DAYS].map((d) => (
                       <th
                         key={d}
-                        className="px-3 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500"
+                        className="px-3 py-3 text-left text-xs font-bold uppercase tracking-wider text-text-secondary"
                       >
                         {d}
                       </th>
@@ -127,7 +127,7 @@ export default function TeacherSchedulePage() {
                 <tbody className="divide-y divide-slate-100">
                   {timeSlots.map((slot) => (
                     <tr key={slot} className="hover:bg-slate-50/50">
-                      <td className="whitespace-nowrap px-3 py-2 align-top text-xs font-medium text-slate-400">
+                      <td className="whitespace-nowrap px-3 py-2 align-top text-xs font-medium text-text-muted">
                         {formatTime(slot)}
                       </td>
                       {DAYS.map((_, i) => {
@@ -149,7 +149,7 @@ export default function TeacherSchedulePage() {
                                 <p className="mt-0.5 text-slate-600">
                                   {e.sectionName}
                                 </p>
-                                <p className="mt-0.5 text-slate-400">
+                                <p className="mt-0.5 text-text-muted">
                                   {formatTime(e.startTime)} –{" "}
                                   {formatTime(e.endTime)}
                                 </p>

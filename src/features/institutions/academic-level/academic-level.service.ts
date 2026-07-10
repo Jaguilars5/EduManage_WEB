@@ -1,10 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ACADEMIC_LEVEL_ENDPOINTS } from "./academic-level.constants";
+
 import type {
   PaginatedData,
   ResponseApi,
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { ACADEMIC_LEVEL_ENDPOINTS } from "./academic-level.constants";
 import type {
   AcademicLevelCreateParamsT,
   AcademicLevelDeleteParamsT,
@@ -37,6 +39,7 @@ class AcademicLevelService implements AcademicLevelServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
+            .filter(([, value]) => value !== undefined && value !== null)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

@@ -1,14 +1,14 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
+
 import { inputClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import type { SubmitErrorState } from "@shared/utils/validationErrors";
+
 import { permissionSchema } from "../permission.utils";
-import type {
-  PermissionFormValues,
-  PermissionT,
-} from "../permission.types";
+
+import type { SubmitErrorState } from "@shared/utils/validationErrors";
+import type { PermissionFormValues, PermissionT } from "../permission.types";
 
 interface Props {
   isOpen: boolean;
@@ -20,7 +20,8 @@ interface Props {
 }
 
 const getFieldLabel = (field: string): string =>
-  ({ code: "Código", description: "Descripción", module: "Módulo" }[field] || field);
+  ({ code: "Codigo", description: "Descripcion", module: "Modulo" })[field] ||
+  field;
 
 const buildInitialValues = (
   editing?: PermissionT | null,
@@ -58,13 +59,13 @@ export const PermissionFormModal: React.FC<Props> = ({
         className="absolute inset-0 bg-black/40"
         onClick={formik.isSubmitting ? undefined : onClose}
       />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar Permiso" : "Nuevo Permiso"}
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               {isEdit
                 ? "Modifique los datos del permiso"
                 : "Ingrese los datos del nuevo permiso"}
@@ -74,19 +75,23 @@ export const PermissionFormModal: React.FC<Props> = ({
             type="button"
             onClick={onClose}
             disabled={formik.isSubmitting}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary disabled:cursor-not-allowed disabled:opacity-50"
           >
             <X className="size-5" />
           </button>
         </div>
 
-        {(submitErrors.general.length > 0 || Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm submitErrors={submitErrors} getFieldLabel={getFieldLabel} />
+        {(submitErrors.general.length > 0 ||
+          Object.keys(submitErrors.validation).length > 0) && (
+          <ErrorsInForm
+            submitErrors={submitErrors}
+            getFieldLabel={getFieldLabel}
+          />
         )}
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <CustomInput
-            label="Código"
+            label="Codigo"
             name="code"
             value={formik.values.code}
             onBlur={formik.handleBlur}
@@ -97,7 +102,7 @@ export const PermissionFormModal: React.FC<Props> = ({
             disabled={formik.isSubmitting || isEdit}
           />
           <CustomInput
-            label="Descripción"
+            label="Descripcion"
             name="description"
             value={formik.values.description}
             onBlur={formik.handleBlur}
@@ -110,7 +115,7 @@ export const PermissionFormModal: React.FC<Props> = ({
             disabled={formik.isSubmitting}
           />
           <CustomInput
-            label="Módulo"
+            label="Modulo"
             name="module"
             value={formik.values.module}
             onBlur={formik.handleBlur}
@@ -121,19 +126,19 @@ export const PermissionFormModal: React.FC<Props> = ({
             disabled={formik.isSubmitting || isEdit}
           />
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
               disabled={formik.isSubmitting}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {formik.isSubmitting ? (
                 <>

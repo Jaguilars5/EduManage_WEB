@@ -1,4 +1,5 @@
-import { forwardRef, useEffect, type JSX } from "react";
+import type { JSX } from "react";
+import { forwardRef, useEffect } from "react";
 
 import type { CustomCheckboxProps } from "./CustomCheckboxProps";
 
@@ -19,7 +20,7 @@ export const CustomCheckbox = forwardRef<HTMLInputElement, CustomCheckboxProps>(
       indeterminate = false,
       ...props
     },
-    ref
+    ref,
   ) => {
     const checkboxId = id || `checkbox-${name}`;
 
@@ -70,8 +71,8 @@ export const CustomCheckbox = forwardRef<HTMLInputElement, CustomCheckboxProps>(
               error
                 ? `${checkboxId}-error`
                 : helperText
-                ? `${checkboxId}-description`
-                : undefined
+                  ? `${checkboxId}-description`
+                  : undefined
             }
             onBlur={onBlur}
             aria-invalid={error ? "true" : "false"}
@@ -89,7 +90,7 @@ export const CustomCheckbox = forwardRef<HTMLInputElement, CustomCheckboxProps>(
         {renderHelperText()}
       </div>
     );
-  }
+  },
 );
 
 CustomCheckbox.displayName = "CustomCheckbox";

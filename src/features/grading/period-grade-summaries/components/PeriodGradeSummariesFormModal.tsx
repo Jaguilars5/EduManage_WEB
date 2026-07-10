@@ -1,11 +1,25 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
-import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
-import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import type { SubmitErrorState } from "@shared/utils/validationErrors";
+
+import {
+  checkboxClassname,
+  inputClassname,
+  selectClassname,
+} from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
+import {
+  CustomCheckbox,
+  CustomInput,
+  CustomSelect,
+} from "@shared/components/Form";
+
 import { periodGradeSummarySchema } from "../period-grade-summaries.utils";
-import type { PeriodGradeSummaryFormValues, PeriodGradeSummaryT } from "../period-grade-summaries.types";
+
+import type { SubmitErrorState } from "@shared/utils/validationErrors";
+import type {
+  PeriodGradeSummaryFormValues,
+  PeriodGradeSummaryT,
+} from "../period-grade-summaries.types";
 
 interface Props {
   isOpen: boolean;
@@ -26,11 +40,11 @@ const getFieldLabel = (field: string): string =>
     formative_avg: "Prom. formativo",
     summative_avg: "Prom. sumativo",
     final_avg_truncated: "Prom. final",
-    enrollment: "Matrícula",
+    enrollment: "Matricula",
     subject_offering: "Oferta",
-    academic_period: "Período",
+    academic_period: "Periodo",
     qualitative_scale: "Escala cualitativa",
-    promotion_status: "Estado promoción",
+    promotion_status: "Estado promocion",
     non_field_errors: "Error general",
   })[field] || field;
 
@@ -86,26 +100,29 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit ? "Editar" : "Nuevo"} Resumen
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               Configure el resumen de calificaciones
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
             <X className="size-5" />
           </button>
         </div>
 
-        <ErrrosInForm submitErrors={submitErrors} getFieldLabel={getFieldLabel} />
+        <ErrorsInForm
+          submitErrors={submitErrors}
+          getFieldLabel={getFieldLabel}
+        />
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
           <div className="grid grid-cols-3 gap-4">
@@ -164,7 +181,7 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
 
           <div className="grid grid-cols-2 gap-4">
             <CustomSelect
-              label="Matrícula"
+              label="Matricula"
               name="enrollment"
               value={formik.values.enrollment}
               onChange={(option) =>
@@ -173,9 +190,7 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
               options={enrollmentOptions}
               className={selectClassname}
               error={
-                formik.touched.enrollment
-                  ? formik.errors.enrollment
-                  : undefined
+                formik.touched.enrollment ? formik.errors.enrollment : undefined
               }
             />
             <CustomSelect
@@ -183,10 +198,7 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
               name="subject_offering"
               value={formik.values.subject_offering}
               onChange={(option) =>
-                formik.setFieldValue(
-                  "subject_offering",
-                  Number(option.value),
-                )
+                formik.setFieldValue("subject_offering", Number(option.value))
               }
               options={subjectOfferingOptions}
               className={selectClassname}
@@ -200,7 +212,7 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
 
           <div className="grid grid-cols-2 gap-4">
             <CustomSelect
-              label="Período"
+              label="Periodo"
               name="academic_period"
               value={formik.values.academic_period}
               onChange={(option) =>
@@ -236,7 +248,7 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
 
           <div className="grid grid-cols-2 gap-4">
             <CustomSelect
-              label="Estado Promoción"
+              label="Estado Promocion"
               name="promotion_status"
               value={formik.values.promotion_status}
               onChange={(option) =>
@@ -254,28 +266,25 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
               name="is_failing"
               checked={formik.values.is_failing}
               onChange={() =>
-                formik.setFieldValue(
-                  "is_failing",
-                  !formik.values.is_failing,
-                )
+                formik.setFieldValue("is_failing", !formik.values.is_failing)
               }
-              label="Está Reprobando"
+              label="Esti¡ Reprobando"
               className={checkboxClassname}
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg hover:bg-primary-hover"
             >
               {formik.isSubmitting && (
                 <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

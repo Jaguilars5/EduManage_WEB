@@ -50,6 +50,17 @@ export const representativeRoutes: RoutesConfigItem[] = [
         icon: null,
         order: 3,
       },
+      {
+        key: "representative-schedule",
+        path: REPRESENTATIVE_SELF_ROUTES.SCHEDULE,
+        element: lazy(() => import("./RepresentativeSchedulePage")),
+        permission: [],
+        roles: [UserRoleEnum.REPRESENTATIVE],
+        title: "Horario",
+        isVisibleInNavbar: true,
+        icon: null,
+        order: 4,
+      },
     ],
   },
 ];

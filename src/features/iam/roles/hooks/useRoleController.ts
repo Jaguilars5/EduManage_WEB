@@ -1,18 +1,14 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
+
 import { roleService } from "../roles.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  mutationError,
-  selectRoles,
-  selectRolesStatus,
-  selectRolesError,
+    entityCreated, entityUpdated, loadError, loadPending, loadSuccess, mutationError, selectRoles,
+    selectRolesError, selectRolesStatus
 } from "../roles.slice";
+
 import type {
   RoleAssignPermissionsDataT,
   RoleCreateParamsT,

@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronRight, GraduationCap, LogOut } from "lucide-react";
 import { useMemo, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { protectedRoutes } from "@app/routes.config";
 import { authService } from "@features/auth/auth.service";
@@ -52,6 +52,8 @@ export const Navbar = ({ onClose }: NavbarProps) => {
   const activeGroup =
     getGroupOfPath(activeKey ? `/${activeKey}` : "")?.key ?? "";
 
+  const navigate = useNavigate();
+
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => ({
     [activeGroup]: true,
   }));
@@ -99,8 +101,9 @@ export const Navbar = ({ onClose }: NavbarProps) => {
     setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const handleLogout = async () => {
-    await authService.logout();
     dispatch(logout());
+    await authService.logout();
+    navigate("/login");
   };
 
   const initials = (user?.names ?? "U")
@@ -111,16 +114,16 @@ export const Navbar = ({ onClose }: NavbarProps) => {
     .slice(0, 2);
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
-      <div className="flex items-center gap-3 border-b border-slate-200 p-4">
-        <div className="rounded-lg bg-primary p-2 text-white">
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-border bg-surface">
+      <div className="flex items-center gap-3 border-b border-border p-4">
+        <div className="rounded-lg bg-primary p-2 text-primary-fg">
           <GraduationCap className="size-5" />
         </div>
         <div>
           <span className="text-sm font-extrabold tracking-tight">
             EduManage
           </span>
-          <p className="text-[10px] font-medium text-slate-500">
+          <p className="text-[10px] font-medium text-text-secondary">
             Gestión académica
           </p>
         </div>
@@ -137,8 +140,8 @@ export const Navbar = ({ onClose }: NavbarProps) => {
                 onClick={onClose}
                 className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
                   isActive
-                    ? "bg-primary text-white"
-                    : "text-slate-700 hover:bg-slate-100"
+                    ? "bg-primary text-primary-fg"
+                    : "text-text hover:bg-muted"
                 }`}
               >
                 {entry.icon && <entry.icon className="size-4 shrink-0" />}
@@ -158,20 +161,20 @@ export const Navbar = ({ onClose }: NavbarProps) => {
                 onClick={() => toggle(entry.key)}
                 className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
                   hasActiveChild
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-700 hover:bg-slate-100"
+                    ? "bg-muted text-text"
+                    : "text-text hover:bg-muted"
                 }`}
               >
                 {entry.icon && <entry.icon className="size-4 shrink-0" />}
                 <span className="flex-1 text-left">{entry.title}</span>
                 {isOpen ? (
-                  <ChevronDown className="size-4 shrink-0 text-slate-400" />
+                  <ChevronDown className="size-4 shrink-0 text-text-muted" />
                 ) : (
-                  <ChevronRight className="size-4 shrink-0 text-slate-400" />
+                  <ChevronRight className="size-4 shrink-0 text-text-muted" />
                 )}
               </button>
               {isOpen && (
-                <div className="ml-4 mt-1 border-l border-slate-200 pl-2 space-y-1">
+                <div className="ml-4 mt-1 border-l border-border pl-2 space-y-1">
                   {entry.children.map((item) => {
                     const itemActive = item.key === activeKey;
                     return (
@@ -181,8 +184,8 @@ export const Navbar = ({ onClose }: NavbarProps) => {
                         onClick={onClose}
                         className={`block rounded-md px-3 py-1.5 text-sm transition-colors ${
                           itemActive
-                            ? "bg-primary text-white"
-                            : "text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                            ? "bg-primary text-primary-fg"
+                            : "text-text-secondary hover:bg-muted hover:text-text"
                         }`}
                       >
                         {item.title}
@@ -196,24 +199,24 @@ export const Navbar = ({ onClose }: NavbarProps) => {
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-3">
+      <div className="border-t border-border p-3">
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition hover:bg-slate-100"
+          className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition hover:bg-muted"
         >
-          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-white">
+          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-fg">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-slate-900">
+            <p className="truncate text-xs font-semibold text-text">
               {user?.names ?? "Usuario"}
             </p>
-            <p className="truncate text-[10px] text-slate-500">
+            <p className="truncate text-[10px] text-text-secondary">
               {user?.role ? roleLabels[user.role] : ""}
             </p>
           </div>
-          <LogOut className="size-4 shrink-0 text-slate-400" />
+          <LogOut className="size-4 shrink-0 text-text-muted" />
         </button>
       </div>
     </aside>

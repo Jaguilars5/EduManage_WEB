@@ -1,6 +1,8 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
+
 import { MODEL_EVALUATOR_ENDPOINTS } from "./model-evaluator.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
 import type { SimulateParamsT, SimulateResponseT } from "./model-evaluator.types";
 
 class ModelEvaluatorService {
@@ -10,7 +12,11 @@ class ModelEvaluatorService {
         MODEL_EVALUATOR_ENDPOINTS.SIMULATE,
         params,
       );
-      return data.data;
+      const raw = data.data;
+      if (!raw?.reglas) {
+        throw new Error("Respuesta inválida del simulador");
+      }
+      return raw;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }

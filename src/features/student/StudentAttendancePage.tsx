@@ -1,16 +1,16 @@
 import { CheckCircle2, Clock, XCircle } from "lucide-react";
 import { useCallback, useState } from "react";
+
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { CustomSelect } from "@shared/components/Form";
-import { CustomTable } from "@shared/components/Table";
 import { Pagination } from "@shared/components/Pagination";
-import { useStudentAttendance } from "./useStudentAttendance";
+import { CustomTable } from "@shared/components/Table";
+
 import { statusBadge } from "./student.utils";
+import { useStudentAttendance } from "./useStudentAttendance";
+
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table/tableProps";
 
@@ -68,6 +68,7 @@ export default function StudentAttendancePage({
     present: rows.filter((r) => r.status === "Presente").length,
     absent: rows.filter((r) => r.status === "Ausente").length,
     late: rows.filter((r) => r.status === "Tardanza").length,
+    justified: rows.filter((r) => r.status === "Justificado").length,
   };
 
   const cols: TableColumnProps<RecordRow>[] = [
@@ -103,8 +104,8 @@ export default function StudentAttendancePage({
       {!embedded && (
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-800">Mi Asistencia</h1>
-            <p className="mt-1 text-sm text-slate-500">Consulta tu registro de asistencia</p>
+            <h1 className="text-2xl font-extrabold text-text">Mi Asistencia</h1>
+            <p className="mt-1 text-sm text-text-secondary">Consulta tu registro de asistencia</p>
           </div>
         </div>
       )}
@@ -113,7 +114,7 @@ export default function StudentAttendancePage({
         <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">{error}</div>
       )}
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-4 gap-4">
         <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-center">
           <p className="text-2xl font-extrabold text-green-600">{stats.present}</p>
           <p className="text-xs font-medium text-green-700">Presentes</p>
@@ -126,10 +127,14 @@ export default function StudentAttendancePage({
           <p className="text-2xl font-extrabold text-amber-600">{stats.late}</p>
           <p className="text-xs font-medium text-amber-700">Atrasos</p>
         </div>
+        <div className="rounded-xl border border-purple-200 bg-purple-50 p-4 text-center">
+          <p className="text-2xl font-extrabold text-purple-600">{stats.justified}</p>
+          <p className="text-xs font-medium text-purple-700">Justificados</p>
+        </div>
       </div>
 
-      <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+      <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+        <div className="border-b border-border bg-surface-secondary px-4 py-3">
           <CustomSelect
             label=""
             name="status"

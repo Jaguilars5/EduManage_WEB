@@ -1,12 +1,10 @@
 import { AlertTriangle, CalendarClock, Lock } from "lucide-react";
 
-import type { GradingContextT } from "../gradebook.types";
 import {
-  getGlobalGradingLockReason,
-  getGradingStatusMessage,
-  isDueDatePassed,
+    getGlobalGradingLockReason, getGradingStatusMessage, isDueDatePassed
 } from "../gradebook.utils";
 
+import type { GradingContextT } from "../gradebook.types";
 import type { GradeRosterEntryT } from "../gradebook.types";
 
 interface GradebookGradingBannerProps {
@@ -41,10 +39,10 @@ export const GradebookGradingBanner: React.FC<GradebookGradingBannerProps> = ({
     <div
       className={`flex flex-col gap-3 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between ${
         isError
-          ? "border-red-200 bg-red-50 text-red-800"
+          ? "border-danger/30 bg-danger-bg text-danger"
           : isWarning
-            ? "border-amber-200 bg-amber-50 text-amber-900"
-            : "border-slate-200 bg-slate-50 text-slate-700"
+            ? "border-warning/30 bg-warning-bg text-warning"
+            : "border-border bg-surface-secondary text-text"
       }`}
     >
       <div className="flex items-start gap-2.5">
@@ -66,7 +64,7 @@ export const GradebookGradingBanner: React.FC<GradebookGradingBannerProps> = ({
         <button
           type="button"
           onClick={onExtendDueDate}
-          className="shrink-0 rounded-lg bg-amber-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-amber-700"
+          className="shrink-0 rounded-lg bg-warning px-3 py-2 text-xs font-bold text-primary-fg transition hover:bg-warning"
         >
           Extender fecha de entrega
         </button>

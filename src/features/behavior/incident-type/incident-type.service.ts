@@ -1,7 +1,13 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { INCIDENT_TYPE_ENDPOINTS } from "./incident-type.constants";
+
+import type {
+  PaginatedData,
+  PaginatedResult,
+  ResponseApi,
+} from "@shared/types/api.response.types";
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   IncidentTypeCreateParamsT,
   IncidentTypeDeleteParamsT,
@@ -76,9 +82,10 @@ class IncidentTypeService implements IncidentTypeServiceT {
   ): Promise<SoftDeleteResponseT> {
     try {
       const body = params.confirm ? { confirm: true } : undefined;
-      const { data } = await apiClient.post<
-        ResponseApi<SoftDeleteResponseT>
-      >(INCIDENT_TYPE_ENDPOINTS.SOFT_DELETE(params.id), body);
+      const { data } = await apiClient.post<ResponseApi<SoftDeleteResponseT>>(
+        INCIDENT_TYPE_ENDPOINTS.SOFT_DELETE(params.id),
+        body,
+      );
       return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });

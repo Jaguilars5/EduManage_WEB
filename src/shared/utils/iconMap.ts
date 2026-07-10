@@ -25,8 +25,9 @@ import {
   UserPlus,
   UserRound,
   Users,
-  type LucideIcon,
 } from "lucide-react";
+
+import type { LucideIcon } from "lucide-react";
 
 const iconMap: Record<string, LucideIcon> = {
   LayoutDashboard,

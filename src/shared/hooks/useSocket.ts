@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { io, type Socket } from "socket.io-client";
+import { io, Socket } from "socket.io-client";
 
 import { tokenManager } from "@features/auth/auth-token.manager";
 
@@ -53,7 +53,11 @@ export function useSocket() {
     });
 
     instance.on("connect_error", (err: Error) => {
-      console.error("[Socket.IO] Error de conexión:", err.message, `(url: ${BACKEND_URL})`);
+      console.error(
+        "[Socket.IO] Error de conexión:",
+        err.message,
+        `(url: ${BACKEND_URL})`,
+      );
       setConnected(false);
     });
   }, []);

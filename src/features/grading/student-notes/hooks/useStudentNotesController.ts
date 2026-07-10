@@ -1,19 +1,14 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
+
 import { studentNoteService } from "../student-notes.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
-  mutationError,
-  selectStudentNotes,
-  selectStudentNotesStatus,
-  selectStudentNotesError,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectStudentNotes, selectStudentNotesError, selectStudentNotesStatus
 } from "../student-notes.slice";
+
 import type {
   StudentNoteCreateParamsT,
   StudentNoteDeleteParamsT,

@@ -1,5 +1,6 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
   filterSelectClassname,
   tableClassname,
@@ -7,11 +8,15 @@ import {
   tableFirstColumnClassname,
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
-import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { SearchInput } from "@shared/components/Form";
+import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 import { STATUS_OPTIONS } from "@shared/hooks/useStatusOptions";
+
+import { useCityOptions } from "../hooks/useCityOptions";
+import { useParishOptions } from "../hooks/useParishOptions";
+
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -19,14 +24,20 @@ import type {
   StudentOrderingT,
   StudentT,
 } from "../student.types";
-const O: { label: string; value: StudentOrderingT }[] = [
+const ORDERING_OPTIONS: { label: string; value: StudentOrderingT }[] = [
   { label: "Apellidos (A-Z)", value: "user__person__last_names" },
   { label: "Apellidos (Z-A)", value: "-user__person__last_names" },
   { label: "Estado", value: "is_active" },
   { label: "Estado (desc)", value: "-is_active" },
 ];
+const SPECIAL_NEEDS_OPTIONS: SelectOptionT[] = [
+  { label: "Todos", value: "" },
+  { label: "Con necesidades especiales", value: "true" },
+  { label: "Sin necesidades especiales", value: "false" },
+];
 type Props = {
   students: StudentT[];
+  totalCount: number;
   isLoading: boolean;
   loadStudents: (p?: StudentListParamsT) => void;
   onEdit: (s: StudentT) => void;
@@ -35,6 +46,7 @@ type Props = {
 };
 export const StudentTable = ({
   students,
+  totalCount,
   isLoading,
   loadStudents,
   onEdit,
@@ -49,7 +61,14 @@ export const StudentTable = ({
   );
   const [hasSearched, setHasSearched] = useState(false);
   const [isActiveFilter, setIsActiveFilter] = useState<string>("");
-  const dr = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [cityFilter, setCityFilter] = useState<string>("");
+  const [parishFilter, setParishFilter] = useState<string>("");
+  const [hasSpecialNeedsFilter, setHasSpecialNeedsFilter] =
+    useState<string>("");
+  const currentAcademicYear = true;
+  const { cityOptions } = useCityOptions();
+  const { parishOptions } = useParishOptions(cityFilter);
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const fetchData = useCallback(
     (o?: {
       page?: number;
@@ -57,6 +76,10 @@ export const StudentTable = ({
       search?: string;
       ordering?: StudentOrderingT;
       is_active?: boolean;
+      city?: number;
+      parish?: number;
+      has_special_needs?: boolean;
+      current_academic_year?: boolean;
     }) => {
       loadStudents({
         page: o?.page ?? page,
@@ -69,27 +92,60 @@ export const StudentTable = ({
             : isActiveFilter
               ? isActiveFilter === "active"
               : undefined,
+        city:
+          o?.city !== undefined
+            ? o.city
+            : cityFilter
+              ? Number(cityFilter)
+              : undefined,
+        parish:
+          o?.parish !== undefined
+            ? o.parish
+            : parishFilter
+              ? Number(parishFilter)
+              : undefined,
+        has_special_needs:
+          o?.has_special_needs !== undefined
+            ? o.has_special_needs
+            : hasSpecialNeedsFilter
+              ? hasSpecialNeedsFilter === "true"
+              : undefined,
+        current_academic_year:
+          o?.current_academic_year !== undefined
+            ? o.current_academic_year
+            : currentAcademicYear,
       });
     },
-    [loadStudents, page, pageSize, search, ordering, isActiveFilter],
+    [
+      loadStudents,
+      page,
+      pageSize,
+      search,
+      ordering,
+      isActiveFilter,
+      cityFilter,
+      parishFilter,
+      hasSpecialNeedsFilter,
+      currentAcademicYear,
+    ],
   );
   useEffect(() => {
     fetchData();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const hSearch = useCallback(
+  const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const v = e.target.value;
       setSearch(v);
       setPage(1);
       setHasSearched(true);
-      if (dr.current) clearTimeout(dr.current);
-      dr.current = setTimeout(() => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      debounceRef.current = setTimeout(() => {
         fetchData({ page: 1, search: v || undefined });
       }, 400);
     },
     [fetchData],
   );
-  const hOrder = useCallback(
+  const handleOrdering = useCallback(
     (e: React.ChangeEvent<HTMLSelectElement>) => {
       const n = e.target.value as StudentOrderingT;
       setOrdering(n);
@@ -98,14 +154,36 @@ export const StudentTable = ({
     },
     [fetchData],
   );
-  const hIsActive = useCallback((o: SelectOptionT) => {
+  const handleIsActiveChange = useCallback((o: SelectOptionT) => {
     setIsActiveFilter(o.value as string);
     setPage(1);
   }, []);
   useEffect(() => {
     fetchData({ page: 1 });
   }, [isActiveFilter]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hnp = students.length >= pageSize;
+  const handleCityChange = useCallback((o: SelectOptionT) => {
+    setCityFilter(o.value as string);
+    setParishFilter("");
+    setPage(1);
+  }, []);
+  useEffect(() => {
+    fetchData({ page: 1 });
+  }, [cityFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  const handleParishChange = useCallback((o: SelectOptionT) => {
+    setParishFilter(o.value as string);
+    setPage(1);
+  }, []);
+  useEffect(() => {
+    fetchData({ page: 1 });
+  }, [parishFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  const handleSpecialNeedsChange = useCallback((o: SelectOptionT) => {
+    setHasSpecialNeedsFilter(o.value as string);
+    setPage(1);
+  }, []);
+  useEffect(() => {
+    fetchData({ page: 1 });
+  }, [hasSpecialNeedsFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  const hasNextPage = totalCount > page * pageSize;
   const cols: TableColumnProps<StudentT>[] = [
     {
       key: "full_name",
@@ -118,16 +196,28 @@ export const StudentTable = ({
       className: tableColumnsClassname,
       render: (s) =>
         s.primary_representative ? (
-          <span className="text-sm text-slate-700">
+          <span className="text-sm text-text">
             {s.primary_representative.user_names}
-            <span className="ml-1 text-xs text-slate-400">
+            <span className="ml-1 text-xs text-text-secondary">
               ({s.primary_representative.kinship_name})
             </span>
           </span>
         ) : (
-          <span className="text-sm text-slate-400">—</span>
+          <span className="text-sm text-text-muted">—</span>
         ),
     },
+    {
+      key: "has_special_needs",
+      label: "Nec. Especiales",
+      className: tableColumnsClassname,
+      render: (s) =>
+        s.has_special_needs ? (
+          <Badge variant="default">Sí</Badge>
+        ) : (
+          <span className="text-sm text-text-muted">No</span>
+        ),
+    },
+
     {
       key: "is_active",
       label: "Estado",
@@ -141,15 +231,42 @@ export const StudentTable = ({
     },
   ];
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
-          onChange={hSearch}
+          onChange={handleSearch}
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar estudiantes..."
+        />
+        <CustomSelect
+          name="filter-city"
+          label=""
+          placeholder="Ciudad"
+          value={cityFilter}
+          options={cityOptions}
+          onChange={handleCityChange}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-parish"
+          label=""
+          placeholder="Parroquia"
+          value={parishFilter}
+          options={parishFilter && !cityFilter ? [] : parishOptions}
+          onChange={handleParishChange}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-has_special_needs"
+          label=""
+          placeholder="Nec. Especiales"
+          value={hasSpecialNeedsFilter}
+          options={SPECIAL_NEEDS_OPTIONS}
+          onChange={handleSpecialNeedsChange}
+          className={filterSelectClassname}
         />
         <CustomSelect
           name="filter-is_active"
@@ -157,20 +274,22 @@ export const StudentTable = ({
           placeholder="Todos"
           value={isActiveFilter}
           options={STATUS_OPTIONS}
-          onChange={hIsActive}
+          onChange={handleIsActiveChange}
           className={filterSelectClassname}
         />
-        <select
+        <CustomSelect
+          name="ordering"
+          label=""
+          placeholder="Ordenar por..."
           value={ordering}
-          onChange={hOrder}
-          className="block w-auto rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-        >
-          {O.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
+          options={ORDERING_OPTIONS}
+          onChange={(o) =>
+            handleOrdering({
+              target: { value: o.value },
+            } as React.ChangeEvent<HTMLSelectElement>)
+          }
+          className={filterSelectClassname}
+        />
       </div>
       <CustomTable<StudentT>
         data={students}
@@ -189,7 +308,7 @@ export const StudentTable = ({
             <button
               type="button"
               onClick={() => onView(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted transition-colors"
               title="Ver"
             >
               <Eye className="size-4" />
@@ -197,7 +316,7 @@ export const StudentTable = ({
             <button
               type="button"
               onClick={() => onEdit(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted transition-colors"
               title="Editar"
             >
               <Pencil className="size-4" />
@@ -205,7 +324,7 @@ export const StudentTable = ({
             <button
               type="button"
               onClick={() => onDelete(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
+              className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg transition-colors"
               title="Desactivar"
             >
               <Trash2 className="size-4" />
@@ -216,9 +335,9 @@ export const StudentTable = ({
       <Pagination
         page={page}
         pageSize={pageSize}
-        totalItems={students.length}
+        totalItems={totalCount}
         isLoading={isLoading}
-        hasNextPage={hnp}
+        hasNextPage={hasNextPage}
         onPageChange={(np) => {
           setPage(np);
           fetchData({ page: np });

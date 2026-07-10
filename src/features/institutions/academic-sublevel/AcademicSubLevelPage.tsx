@@ -1,16 +1,19 @@
 import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
+
 import { selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
-import { useAcademicSubLevelController } from "./hooks/useAcademicSubLevelController";
-import { useAcademicSubLevelForm } from "./hooks/useAcademicSubLevelForm";
-import { useAcademicLevelOptions } from "./hooks/useAcademicLevelOptions";
+
+import { ACADEMIC_SUBLEVEL_PERMISSIONS } from "./academic-sublevel.constants";
 import { AcademicSubLevelDeleteModal } from "./components/AcademicSubLevelDeleteModal";
 import { AcademicSubLevelFormModal } from "./components/AcademicSubLevelFormModal";
 import { AcademicSubLevelTable } from "./components/AcademicSubLevelTable";
 import { AcademicSubLevelViewModal } from "./components/AcademicSubLevelViewModal";
-import { ACADEMIC_SUBLEVEL_PERMISSIONS } from "./academic-sublevel.constants";
+import { useAcademicLevelOptions } from "./hooks/useAcademicLevelOptions";
+import { useAcademicSubLevelController } from "./hooks/useAcademicSubLevelController";
+import { useAcademicSubLevelForm } from "./hooks/useAcademicSubLevelForm";
+
 import type { AcademicSubLevelT } from "./academic-sublevel.types";
 
 export default function AcademicSubLevelsPage() {
@@ -77,10 +80,10 @@ export default function AcademicSubLevelsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Subniveles Académicos
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona los subniveles académicos
           </p>
         </div>
@@ -88,7 +91,7 @@ export default function AcademicSubLevelsPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg hover:bg-primary-hover transition-colors"
           >
             <Plus className="size-4" />
             Nuevo Subnivel

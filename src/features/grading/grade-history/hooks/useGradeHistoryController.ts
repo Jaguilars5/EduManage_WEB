@@ -1,17 +1,13 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
+
 import { gradeHistoryService } from "../grade-history.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  itemLoaded,
-  mutationError,
-  selectItems,
-  selectTotalCount,
-  selectStatus,
-  selectError,
+    itemLoaded, loadError, loadPending, loadSuccess, mutationError, selectError, selectItems,
+    selectStatus, selectTotalCount
 } from "../grade-history.slice";
+
 import type {
   GradeChangeHistoryListParamsT,
   GradeChangeHistoryGetParamsT,

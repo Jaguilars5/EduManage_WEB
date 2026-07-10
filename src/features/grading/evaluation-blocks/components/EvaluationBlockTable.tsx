@@ -2,16 +2,14 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 import { STATUS_OPTIONS } from "@shared/hooks/useStatusOptions";
+
 import { useBlockTypeOptions } from "../hooks/useBlockTypeOptions";
 
 import type { TableColumnProps } from "@shared/components/Table";
@@ -165,13 +163,13 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput name="search" type="text" onChange={handleSearch} value={search} className="relative min-w-50 flex-1" placeholder="Filtrar bloques..." />
-        <CustomSelect name="filter-period" label="" placeholder="Todos los períodos" value={periodFilter} options={academicPeriodOptions} onChange={(option) => handlePeriodFilter(option.value ? Number(option.value) : 0)} className={filterSelectClassname} />
-        <CustomSelect name="filter-offering" label="" placeholder="Todas las ofertas" value={offeringFilter} options={subjectOfferingOptions} onChange={(option) => handleOfferingFilter(option.value ? Number(option.value) : 0)} className={filterSelectClassname} />
+        <CustomSelect name="filter-period" label="" placeholder="Todos los períodos" value={periodFilter || ""} options={[{ label: "Todos", value: "" }, ...academicPeriodOptions]} onChange={(option) => handlePeriodFilter(option.value ? Number(option.value) : 0)} className={filterSelectClassname} />
+        <CustomSelect name="filter-offering" label="" placeholder="Todas las ofertas" value={offeringFilter || ""} options={[{ label: "Todos", value: "" }, ...subjectOfferingOptions]} onChange={(option) => handleOfferingFilter(option.value ? Number(option.value) : 0)} className={filterSelectClassname} />
         <CustomSelect name="filter-type" label="" placeholder="Todos los tipos" value={typeFilter} options={blockTypeFilterOptions} onChange={(option) => handleTypeFilter(option.value as string)} className={filterSelectClassname} />
-        <CustomSelect name="filter-status" label="" placeholder="Todos" value={statusFilter} options={STATUS_OPTIONS} onChange={(option) => handleStatusFilter(option.value as string)} className={filterSelectClassname} />
+        <CustomSelect name="filter-status" label="" placeholder="Todos" value={statusFilter} options={[{ label: "Todos", value: "" }, ...STATUS_OPTIONS]} onChange={(option) => handleStatusFilter(option.value as string)} className={filterSelectClassname} />
         <CustomSelect name="ordering" label="" placeholder="Ordenar" value={ordering} options={OrderingOptions} onChange={(option) => handleOrdering(option.value as EvaluationBlockOrderingT)} className={filterSelectClassname} />
       </div>
       <CustomTable<EvaluationBlockT> data={evaluationBlocks} columns={columns} isLoading={isLoading && evaluationBlocks.length === 0}
@@ -179,9 +177,9 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
         actionsTitle="Acciones" className={tableClassname} loadingMessage="Cargando..."
         rowActions={(s) => (
           <div className="flex items-center justify-end gap-1">
-            <button type="button" onClick={() => onView(s)} className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100" title="Ver"><Eye className="size-4" /></button>
-            {canEdit && <button type="button" onClick={() => onEdit(s)} className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100" title="Editar"><Pencil className="size-4" /></button>}
-            {canDelete && <button type="button" onClick={() => onDelete(s)} className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50" title="Desactivar"><Trash2 className="size-4" /></button>}
+            <button type="button" onClick={() => onView(s)} className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted" title="Ver"><Eye className="size-4" /></button>
+            {canEdit && <button type="button" onClick={() => onEdit(s)} className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted" title="Editar"><Pencil className="size-4" /></button>}
+            {canDelete && <button type="button" onClick={() => onDelete(s)} className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg" title="Desactivar"><Trash2 className="size-4" /></button>}
           </div>
         )}
       />

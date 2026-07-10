@@ -1,7 +1,10 @@
 import { FileText, Hash, Mail, User, X } from "lucide-react";
 import { useEffect, useReducer } from "react";
+
 import { DetailRow } from "@shared/components/DetailRow";
+
 import { userService } from "../users.service";
+
 import type { UserT } from "../users.types";
 
 interface State {
@@ -53,13 +56,13 @@ export const UsersViewModal: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">Detalle de Usuario</h3>
-            <p className="mt-0.5 text-sm text-slate-500">Información del usuario</p>
+            <h3 className="text-lg font-semibold text-text">Detalle de Usuario</h3>
+            <p className="mt-0.5 text-sm text-text-secondary">Información del usuario</p>
           </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
+          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text-secondary">
             <X className="size-5" />
           </button>
         </div>
@@ -69,10 +72,10 @@ export const UsersViewModal: React.FC<Props> = ({
             <div className="flex animate-pulse flex-col gap-4 py-4">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <div className="size-9 rounded-lg bg-slate-100" />
+                  <div className="size-9 rounded-lg bg-muted" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-3 w-20 rounded bg-slate-100" />
-                    <div className="h-4 w-48 rounded bg-slate-100" />
+                    <div className="h-3 w-20 rounded bg-muted" />
+                    <div className="h-4 w-48 rounded bg-muted" />
                   </div>
                 </div>
               ))}
@@ -94,13 +97,13 @@ export const UsersViewModal: React.FC<Props> = ({
               <DetailRow icon={<Mail className="size-4" />} label="Email" value={state.data.email} />
               <DetailRow icon={<FileText className="size-4" />} label="Rol" value={state.data.role ?? "—"} />
               <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-text-secondary">
                   <span className="size-2 rounded-full bg-current" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Estado</p>
-                  <span className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium ${state.data.is_active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
-                    <span className={`size-1.5 rounded-full ${state.data.is_active ? "bg-emerald-500" : "bg-slate-400"}`} />
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Estado</p>
+                  <span className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium ${state.data.is_active ? "bg-emerald-50 text-emerald-700" : "bg-muted text-text-secondary"}`}>
+                    <span className={`size-1.5 rounded-full ${state.data.is_active ? "bg-success" : "bg-text-muted"}`} />
                     {state.data.is_active ? "Activo" : "Inactivo"}
                   </span>
                 </div>
@@ -109,8 +112,8 @@ export const UsersViewModal: React.FC<Props> = ({
           )}
         </div>
 
-        <div className="flex items-center justify-end border-t border-slate-200 px-6 py-4">
-          <button type="button" onClick={onClose} className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
+        <div className="flex items-center justify-end border-t border-border px-6 py-4">
+          <button type="button" onClick={onClose} className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted">
             Cerrar
           </button>
         </div>

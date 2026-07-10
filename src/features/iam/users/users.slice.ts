@@ -1,4 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { UserT } from "./users.types";
@@ -43,9 +45,7 @@ const userSlice = createSlice({
       state.status = "succeeded";
     },
     entityDeleted(state, action: PayloadAction<number>) {
-      state.users = state.users.filter(
-        (item) => item.id !== action.payload,
-      );
+      state.users = state.users.filter((item) => item.id !== action.payload);
       state.status = "succeeded";
     },
     mutationError(state, action: PayloadAction<string>) {
@@ -69,8 +69,7 @@ export const {
   clearUserError,
 } = userSlice.actions;
 
-export const selectUsers = (state: RootState): UserT[] =>
-  state.iam.users.users;
+export const selectUsers = (state: RootState): UserT[] => state.iam.users.users;
 
 export const selectUsersStatus = (state: RootState): RequestStatusT =>
   state.iam.users.status;

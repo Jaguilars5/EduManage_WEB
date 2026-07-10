@@ -1,19 +1,12 @@
-import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { useCallback } from "react";
+
+import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 
 import { notificationService } from "../notification.service";
 import {
-  markAllRead,
-  markRead,
-  selectNotifications,
-  selectNotificationsLoading,
-  selectNotificationsPanelOpen,
-  selectUnreadCount,
-  setLoading,
-  setNotifications,
-  setPanelOpen,
-  setUnreadCount,
-  togglePanel,
+    markAllRead, markRead, selectNotifications, selectNotificationsLoading,
+    selectNotificationsPanelOpen, selectUnreadCount, setLoading, setNotifications, setPanelOpen,
+    setUnreadCount, togglePanel
 } from "../notification.slice";
 
 export const useNotificationController = () => {

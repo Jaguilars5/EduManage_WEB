@@ -1,17 +1,17 @@
 import { useEffect, useReducer } from "react";
 
-import { apiClient } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
-
-import { TEACHER_ENDPOINTS } from "../teacher-subject-section.constants";
-
+import { subjectService } from "@features/academic/subject/subject.service";
 import { academicGradeService } from "@features/institutions/academic-grade/academic-grade.service";
 import { schoolYearService } from "@features/institutions/school-year/school-year.service";
 import { sectionService } from "@features/institutions/section/section.service";
-import { subjectService } from "@features/academic/subject/subject.service";
+import { apiClient } from "@shared/services/api.client";
 
-import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
+import { TEACHER_ENDPOINTS } from "../teacher-subject-section.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
+
 import type { UserT } from "@features/iam/users/users.types";
+import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 
 interface Option {
   label: string;
@@ -28,7 +28,10 @@ type CatalogAction =
   | { type: "success"; options: Option[] }
   | { type: "error" };
 
-function catalogReducer(state: CatalogState, action: CatalogAction): CatalogState {
+function catalogReducer(
+  state: CatalogState,
+  action: CatalogAction,
+): CatalogState {
   switch (action.type) {
     case "loading":
       return { ...state, loading: true };
@@ -43,12 +46,15 @@ function catalogReducer(state: CatalogState, action: CatalogAction): CatalogStat
 
 type Loader<T> = () => Promise<T[]>;
 
-const useCatalogOptions = <T,>(
+const useCatalogOptions = <T>(
   loader: Loader<T>,
   deps: ReadonlyArray<unknown>,
   map: (item: T) => Option,
 ) => {
-  const [state, dispatch] = useReducer(catalogReducer, { options: [], loading: true });
+  const [state, dispatch] = useReducer(catalogReducer, {
+    options: [],
+    loading: true,
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -94,39 +100,43 @@ export const useTeacherAssignmentFilters = () => {
       (y) => ({ label: y.name ?? `Año ${y.id}`, value: String(y.id) }),
     );
 
-  const { options: sectionOptions, loading: loadingSections } = useCatalogOptions(
-    () => sectionService.list({ page: 1, pageSize: 100 }),
-    [],
-    (s) => {
-      const parts = [s.school_year_name, s.academic_grade_name, s.parallel]
-        .filter(Boolean)
-        .join(" - ");
-      return { label: parts || `Sección ${s.id}`, value: String(s.id) };
-    },
-  );
+  const { options: sectionOptions, loading: loadingSections } =
+    useCatalogOptions(
+      () => sectionService.list({ page: 1, pageSize: 100 }),
+      [],
+      (s) => {
+        const parts = [s.school_year_name, s.academic_grade_name, s.parallel]
+          .filter(Boolean)
+          .join(" - ");
+        return { label: parts || `Paralelo ${s.id}`, value: String(s.id) };
+      },
+    );
 
-  const { options: subjectOptions, loading: loadingSubjects } = useCatalogOptions(
-    () => subjectService.list({ page: 1, pageSize: 100 }).then((r) => r.items),
-    [],
-    (s) => ({ label: s.name, value: String(s.id) }),
-  );
+  const { options: subjectOptions, loading: loadingSubjects } =
+    useCatalogOptions(
+      () =>
+        subjectService.list({ page: 1, pageSize: 100 }).then((r) => r.items),
+      [],
+      (s) => ({ label: s.name, value: String(s.id) }),
+    );
 
-  const { options: teacherOptions, loading: loadingTeachers } = useCatalogOptions(
-    async () => {
-      const { data } = await apiClient.get<ResponseApi<{ results: UserT[] }>>(
-        `${TEACHER_ENDPOINTS.LIST}?page=1&page_size=100`,
-      );
-      return data.data.results;
-    },
-    [],
-    (u: UserT) => {
-      const fullName = `${u.names} ${u.last_names}`.trim();
-      return {
-        label: fullName || u.email || `Usuario ${u.id}`,
-        value: String(u.id),
-      };
-    },
-  );
+  const { options: teacherOptions, loading: loadingTeachers } =
+    useCatalogOptions(
+      async () => {
+        const { data } = await apiClient.get<ResponseApi<UserT[]>>(
+          `${TEACHER_ENDPOINTS.LIST}`,
+        );
+        return data.data;
+      },
+      [],
+      (u: UserT) => {
+        const fullName = `${u.names} ${u.last_names}`.trim();
+        return {
+          label: fullName || u.email || `Usuario ${u.id}`,
+          value: String(u.id),
+        };
+      },
+    );
 
   const statusOptions: SelectOptionT[] = [
     { label: "Activos", value: "active" },

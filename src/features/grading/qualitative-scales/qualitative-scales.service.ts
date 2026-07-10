@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { QUALITATIVE_SCALES_ENDPOINTS } from "./qualitative-scales.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { QUALITATIVE_SCALES_ENDPOINTS } from "./qualitative-scales.constants";
 import type {
   QualitativeScaleCreateDataT,
   QualitativeScaleDeleteParamsT,

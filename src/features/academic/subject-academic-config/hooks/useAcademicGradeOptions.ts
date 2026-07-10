@@ -1,5 +1,6 @@
-import { academicGradeService } from "@features/institutions/academic-grade/academic-grade.service";
 import { useEffect, useReducer } from "react";
+
+import { academicGradeService } from "@features/institutions/academic-grade/academic-grade.service";
 
 type Option = { label: string; value: string };
 

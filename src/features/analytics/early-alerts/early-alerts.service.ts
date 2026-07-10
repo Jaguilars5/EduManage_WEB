@@ -1,17 +1,17 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { EARLY_ALERT_ENDPOINTS } from "./early-alerts.constants";
+
 import type { PaginatedData, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { EARLY_ALERT_ENDPOINTS } from "./early-alerts.constants";
 import type {
-  EarlyAlertCreateDataT,
   EarlyAlertDeleteParamsT,
   EarlyAlertGetParamsT,
   EarlyAlertListParamsT,
   EarlyAlertMarkAttendedParamsT,
   EarlyAlertServiceT,
   EarlyAlertT,
-  EarlyAlertUpdateParamsT,
 } from "./early-alerts.types";
 
 class EarlyAlertService implements EarlyAlertServiceT {
@@ -23,7 +23,7 @@ class EarlyAlertService implements EarlyAlertServiceT {
       const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
       const filters = params?.filters ?? {};
       const filterKeys = Object.entries(filters).filter(
-        ([, value]) => value !== undefined && value !== null,
+        ([, value]) => value !== undefined && value !== null && value !== 0,
       ) as [string, string | number | boolean][];
       const filterQuery = filterKeys
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)
@@ -43,30 +43,6 @@ class EarlyAlertService implements EarlyAlertServiceT {
     try {
       const { data } = await apiClient.get<ResponseApi<EarlyAlertT>>(
         EARLY_ALERT_ENDPOINTS.GET(params.id),
-      );
-      return data.data;
-    } catch (error) {
-      throw new Error(getApiErrorMessage(error), { cause: error });
-    }
-  }
-
-  async create(payload: EarlyAlertCreateDataT): Promise<EarlyAlertT> {
-    try {
-      const { data } = await apiClient.post<ResponseApi<EarlyAlertT>>(
-        EARLY_ALERT_ENDPOINTS.CREATE,
-        payload,
-      );
-      return data.data;
-    } catch (error) {
-      throw new Error(getApiErrorMessage(error), { cause: error });
-    }
-  }
-
-  async update(params: EarlyAlertUpdateParamsT): Promise<EarlyAlertT> {
-    try {
-      const { data } = await apiClient.patch<ResponseApi<EarlyAlertT>>(
-        EARLY_ALERT_ENDPOINTS.UPDATE(params.id),
-        params.data,
       );
       return data.data;
     } catch (error) {

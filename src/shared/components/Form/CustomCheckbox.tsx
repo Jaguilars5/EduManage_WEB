@@ -14,7 +14,7 @@ export function CustomCheckbox({ label, error, containerClassName = '', id, name
     <div className={containerClassName}>
       <label
         htmlFor={checkboxId}
-        className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-500 transition hover:border-primary hover:bg-indigo-50"
+        className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-3 text-sm text-text-secondary transition-colors hover:border-primary hover:bg-primary-soft"
       >
         <input
           id={checkboxId}

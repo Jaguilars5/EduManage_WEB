@@ -1,5 +1,7 @@
 import { AlertTriangle, CheckCircle2, Loader2, X, XCircle } from "lucide-react";
+
 import { useSoftDeleteFlow } from "@shared/hooks/useSoftDeleteFlow";
+
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type { SeverityDeleteParamsT, SeverityT } from "../severity.types";
 
@@ -43,9 +45,9 @@ export const SeverityDeleteModal: React.FC<SeverityDeleteModalProps> = ({
         className="absolute inset-0 bg-black/40"
         onClick={!isBusy ? handleClose : undefined}
       />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <h3 className="text-lg font-semibold text-slate-900">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <h3 className="text-lg font-semibold text-text">
             {phase === "done"
               ? "Desactivado"
               : phase === "error"
@@ -56,7 +58,7 @@ export const SeverityDeleteModal: React.FC<SeverityDeleteModalProps> = ({
             type="button"
             onClick={handleClose}
             disabled={isBusy}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 disabled:opacity-50"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted disabled:opacity-50"
           >
             <X className="size-5" />
           </button>
@@ -65,28 +67,28 @@ export const SeverityDeleteModal: React.FC<SeverityDeleteModalProps> = ({
           {phase === "probing" && (
             <div className="flex flex-col items-center gap-4 py-6 text-center">
               <Loader2 className="size-10 animate-spin text-primary" />
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-text-secondary">
                 Verificando registros relacionados...
               </p>
             </div>
           )}
           {phase === "confirm" && (
             <div className="flex flex-col items-center gap-4 py-2 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-amber-50 text-amber-500">
+              <span className="flex size-12 items-center justify-center rounded-full bg-warning-bg text-warning">
                 <AlertTriangle className="size-6" />
               </span>
               <div className="space-y-2">
-                <p className="text-sm text-slate-900 font-medium">
-                  ¿Desactivar severidad{" "}
+                <p className="text-sm text-text font-medium">
+                  Desactivar severidad{" "}
                   <span className="font-semibold">{severity.name}</span>?
                 </p>
                 {message && (
-                  <p className="text-sm text-slate-600 bg-slate-50 p-3 rounded-lg">
+                  <p className="text-sm text-text-secondary bg-muted p-3 rounded-lg">
                     {message}
                   </p>
                 )}
                 {affectedRecords !== null && affectedRecords > 0 && (
-                  <p className="text-xs text-amber-600 font-medium">
+                  <p className="text-xs text-warning font-medium">
                     Registros afectados: {affectedRecords}
                   </p>
                 )}
@@ -95,25 +97,25 @@ export const SeverityDeleteModal: React.FC<SeverityDeleteModalProps> = ({
           )}
           {phase === "deactivating" && (
             <div className="flex flex-col items-center gap-4 py-6 text-center">
-              <Loader2 className="size-10 animate-spin text-red-500" />
-              <p className="text-sm text-slate-600">
+              <Loader2 className="size-10 animate-spin text-danger" />
+              <p className="text-sm text-text-secondary">
                 Desactivando registro y dependencias...
               </p>
             </div>
           )}
           {phase === "done" && (
             <div className="flex flex-col items-center gap-4 py-2 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-green-50 text-green-500">
+              <span className="flex size-12 items-center justify-center rounded-full bg-success-bg text-success">
                 <CheckCircle2 className="size-6" />
               </span>
               <div>
-                <p className="text-sm text-slate-900 font-medium">
+                <p className="text-sm text-text font-medium">
                   Severidad{" "}
                   <span className="font-semibold">{severity.name}</span>{" "}
                   desactivada
                 </p>
                 {deactivatedRecords !== null && deactivatedRecords > 0 && (
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-text-secondary mt-1">
                     Se desactivaron {deactivatedRecords} registros relacionados
                   </p>
                 )}
@@ -122,34 +124,34 @@ export const SeverityDeleteModal: React.FC<SeverityDeleteModalProps> = ({
           )}
           {phase === "error" && (
             <div className="flex flex-col items-center gap-4 py-2 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-500">
+              <span className="flex size-12 items-center justify-center rounded-full bg-danger-bg text-danger">
                 <XCircle className="size-6" />
               </span>
               <div>
-                <p className="text-sm text-slate-900 font-medium">
+                <p className="text-sm text-text font-medium">
                   No se pudo desactivar
                 </p>
                 {errorMsg && (
-                  <p className="text-xs text-slate-500 mt-1">{errorMsg}</p>
+                  <p className="text-xs text-text-secondary mt-1">{errorMsg}</p>
                 )}
               </div>
             </div>
           )}
         </div>
-        <div className="flex items-center justify-end gap-3 border-t border-slate-200 px-5 py-4">
+        <div className="flex items-center justify-end gap-3 border-t border-border px-5 py-4">
           {phase === "confirm" && (
             <>
               <button
                 type="button"
                 onClick={handleClose}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-secondary hover:bg-muted"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={confirm}
-                className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-medium text-primary-fg transition-colors hover:bg-danger"
               >
                 Confirmar
               </button>
@@ -159,7 +161,7 @@ export const SeverityDeleteModal: React.FC<SeverityDeleteModalProps> = ({
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-colors hover:bg-primary-hover"
             >
               Cerrar
             </button>

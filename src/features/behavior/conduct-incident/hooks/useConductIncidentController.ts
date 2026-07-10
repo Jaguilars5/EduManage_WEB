@@ -1,27 +1,30 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
+
 import { conductIncidentService } from "../conduct-incident.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
   currentLoaded,
   entityCreated,
   entityUpdated,
+  loadError,
+  loadPending,
+  loadSuccess,
   mutationError,
-  selectItems,
-  selectTotalCount,
-  selectStatus,
-  selectError,
   selectCurrentConductIncident,
+  selectError,
+  selectItems,
+  selectStatus,
+  selectTotalCount,
 } from "../conduct-incident.slice";
+
 import type {
-  ConductIncidentListParamsT,
   ConductIncidentCreateParamsT,
+  ConductIncidentGetParamsT,
+  ConductIncidentListParamsT,
   ConductIncidentT,
   ConductIncidentUpdateParamsT,
-  ConductIncidentGetParamsT,
 } from "../conduct-incident.types";
 
 export const useConductIncidentController = () => {

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 
 import { apiClient } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
 
 import { TEACHER_ENDPOINTS } from "../teacher-subject-section.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
 
 import type { UserT } from "@features/iam/users/users.types";
 
@@ -19,13 +20,13 @@ export const useUserOptions = () => {
   useEffect(() => {
     let cancelled = false;
     apiClient
-      .get<ResponseApi<{ results: UserT[] }>>(
-        `${TEACHER_ENDPOINTS.LIST}?page=1&page_size=100`,
+      .get<ResponseApi<UserT[]>>(
+        `${TEACHER_ENDPOINTS.LIST}`,
       )
       .then(({ data }) => {
         if (!cancelled) {
           setUserOptions(
-            data.data.results.map((i) => {
+            data.data.map((i) => {
               const fullName = `${i.names} ${i.last_names}`.trim();
               return {
                 label: fullName || i.email || `Usuario ${i.id}`,

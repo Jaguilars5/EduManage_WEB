@@ -1,5 +1,8 @@
 import { useEffect, useReducer } from "react";
-import { attendanceStatusService } from "@features/attendance/attendance-status/attendance-status.service";
+
+import {
+    attendanceStatusService
+} from "@features/attendance/attendance-status/attendance-status.service";
 
 interface Option { label: string; value: string; }
 interface State { options: Option[]; loading: boolean; }

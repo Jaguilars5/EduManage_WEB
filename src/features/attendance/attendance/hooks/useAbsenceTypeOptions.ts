@@ -1,4 +1,5 @@
 import { useEffect, useReducer } from "react";
+
 import { absenceTypeService } from "@features/attendance/absence-type/absence-type.service";
 
 interface Option { label: string; value: string; }

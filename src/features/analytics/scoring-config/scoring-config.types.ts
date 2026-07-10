@@ -15,10 +15,16 @@ export interface RiskScoringConfigT {
   weight_calificaciones: number;
   attendance_red_max: number;
   attendance_yellow_max: number;
+  attendance_green_min: number;
   average_red_max: number;
   average_yellow_max: number;
+  average_green_min: number;
   severe_red_min: number;
   mild_yellow_min: number;
+  severe_green_max: number;
+  mild_green_max: number;
+  score_red_min: number;
+  score_yellow_min: number;
   created_at: string;
   updated_at: string;
 }
@@ -30,10 +36,14 @@ export interface ScoringConfigFormValues {
   weight_calificaciones: number;
   attendance_red_max: number;
   attendance_yellow_max: number;
+  attendance_green_min: number;
   average_red_max: number;
   average_yellow_max: number;
+  average_green_min: number;
   severe_red_min: number;
   mild_yellow_min: number;
+  severe_green_max: number;
+  mild_green_max: number;
 }
 
 export type ScoringConfigUpdateDataT = Partial<ScoringConfigFormValues> & {

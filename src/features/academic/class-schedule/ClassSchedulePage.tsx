@@ -6,13 +6,13 @@ import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
 import { CLASS_SCHEDULE_PERMISSIONS } from "./class-schedule.constants";
-import { useClassScheduleController } from "./hooks/useClassScheduleController";
-import { useClassScheduleForm } from "./hooks/useClassScheduleForm";
-import { useTeacherSubjectSectionOptions } from "./hooks/useTeacherSubjectSectionOptions";
 import { ClassScheduleDeleteModal } from "./components/ClassScheduleDeleteModal";
 import { ClassScheduleFormModal } from "./components/ClassScheduleFormModal";
 import { ClassScheduleTable } from "./components/ClassScheduleTable";
 import { ClassScheduleViewModal } from "./components/ClassScheduleViewModal";
+import { useClassScheduleController } from "./hooks/useClassScheduleController";
+import { useClassScheduleForm } from "./hooks/useClassScheduleForm";
+import { useTeacherSubjectSectionOptions } from "./hooks/useTeacherSubjectSectionOptions";
 
 import type { ClassScheduleT } from "./class-schedule.types";
 
@@ -78,10 +78,10 @@ export default function ClassSchedulesPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
-            Horarios Académicos
+          <h1 className="text-2xl font-extrabold text-text">
+            Horarios Academicos
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona los horarios de clases
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function ClassSchedulesPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Plus className="size-4" />
             Nuevo Horario

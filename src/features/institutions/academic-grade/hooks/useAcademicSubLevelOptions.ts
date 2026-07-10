@@ -1,5 +1,8 @@
-import { academicSubLevelService } from "@features/institutions/academic-sublevel/academic-sublevel.service";
 import { useEffect, useReducer } from "react";
+
+import {
+    academicSubLevelService
+} from "@features/institutions/academic-sublevel/academic-sublevel.service";
 
 export const useAcademicSubLevelOptions = () => {
   const [options, dispatch] = useReducer(

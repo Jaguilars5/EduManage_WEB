@@ -1,9 +1,12 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { X } from "lucide-react";
+
 import { inputClassname, selectClassname } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput, CustomSelect } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
+
 import { sectionSchema } from "../section.utils";
+
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type { SectionFormValues, SectionT } from "../section.types";
 
@@ -11,7 +14,7 @@ const getFieldLabel = (f: string): string =>
   ({
     parallel: "Paralelo",
     school_year: "Año escolar",
-    academic_grade: "Grado académico",
+    academic_grade: "Grado academico",
     non_field_errors: "Error general",
   })[f] || f;
 
@@ -64,27 +67,27 @@ export const SectionFormModal: React.FC<SectionFormModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+      <div className="relative w-full max-w-md animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
-              {isEdit ? "Editar" : "Nueva"} Sección
+            <h3 className="text-lg font-semibold text-text">
+              {isEdit ? "Editar" : "Nueva"} Seccion
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Configure la sección/paralelo
+            <p className="mt-0.5 text-sm text-text-secondary">
+              Configure la seccion/paralelo
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted transition-colors"
           >
             <X className="size-5" />
           </button>
         </div>
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
@@ -102,7 +105,7 @@ export const SectionFormModal: React.FC<SectionFormModalProps> = ({
             className={inputClassname}
           />
           <CustomInput
-            label="Código"
+            label="Codigo"
             name="code"
             placeholder="Ej: 123456"
             value={formik.values.code}
@@ -129,7 +132,7 @@ export const SectionFormModal: React.FC<SectionFormModalProps> = ({
             }
           />
           <CustomSelect
-            label="Grado Académico"
+            label="Grado Academico"
             name="academic_grade"
             value={String(formik.values.academic_grade || "")}
             onChange={(option) =>
@@ -158,18 +161,18 @@ export const SectionFormModal: React.FC<SectionFormModalProps> = ({
             className={inputClassname}
           />
 
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-muted transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={formik.isSubmitting}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-60"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg hover:bg-primary-hover disabled:opacity-60 transition-colors"
             >
               {formik.isSubmitting ? "Guardando..." : "Guardar"}
             </button>

@@ -1,20 +1,15 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
+
 import { periodGradeSummaryService } from "../period-grade-summaries.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  entityUpdated,
-  entityDeleted,
-  mutationError,
-  selectPeriodGradeSummaries,
-  selectTotalCount,
-  selectPeriodGradeSummariesStatus,
-  selectPeriodGradeSummariesError,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectPeriodGradeSummaries, selectPeriodGradeSummariesError, selectPeriodGradeSummariesStatus,
+    selectTotalCount
 } from "../period-grade-summaries.slice";
+
 import type {
   PeriodGradeSummaryCreateParamsT,
   PeriodGradeSummaryDeleteParamsT,

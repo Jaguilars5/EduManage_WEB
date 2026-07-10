@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
 import { Loader2, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { inputClassname } from "@app/styles/styles";
 import { CustomInput } from "@shared/components/Form";
@@ -46,14 +46,14 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <div
-        className="w-full max-w-md rounded-xl bg-white shadow-xl"
+        className="w-full max-w-md rounded-xl bg-surface shadow-xl"
         role="dialog"
         aria-labelledby="extend-due-date-title"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2
             id="extend-due-date-title"
-            className="text-lg font-bold text-slate-800"
+            className="text-lg font-bold text-text"
           >
             Extender fecha de entrega
           </h2>
@@ -61,7 +61,7 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1 text-text-muted transition hover:bg-muted hover:text-text-secondary"
             aria-label="Cerrar"
           >
             <X className="size-5" />
@@ -69,7 +69,7 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 px-5 py-4">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-text-secondary">
             El cambio quedará registrado en el historial. La nueva fecha debe
             estar dentro del período «{gradingContext.periodName}» (
             {minDate} — {maxDate}).
@@ -99,7 +99,7 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
           />
 
           {error && (
-            <p className="text-sm text-red-600" role="alert">
+            <p className="text-sm text-danger" role="alert">
               {error}
             </p>
           )}
@@ -109,14 +109,14 @@ export const ExtendDueDateModal: React.FC<ExtendDueDateModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-text hover:bg-muted"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saving || !dueDate || !reason.trim()}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-primary-hover disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg hover:bg-primary-hover disabled:opacity-60"
             >
               {saving && <Loader2 className="size-4 animate-spin" />}
               Guardar nueva fecha

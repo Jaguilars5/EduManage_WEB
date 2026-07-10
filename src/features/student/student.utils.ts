@@ -1,45 +1,45 @@
 import type { PeriodGradeSummaryRaw } from "./student.types";
 
 export const averageBadge = (avg: number): string =>
-  avg >= 7 ? "bg-emerald-100 text-emerald-700" : avg >= 5 ? "bg-amber-100 text-amber-700" : "bg-red-100 text-red-700";
+  avg >= 7 ? "bg-grade-high-bg text-grade-high" : avg >= 5 ? "bg-grade-medium-bg text-grade-medium" : "bg-grade-low-bg text-grade-low";
 
 export const scoreBadge = (score: number | null): string =>
   score !== null
     ? score >= 70
-      ? "bg-emerald-100 text-emerald-700"
+      ? "bg-grade-high-bg text-grade-high"
       : score >= 50
-        ? "bg-amber-100 text-amber-700"
-        : "bg-red-100 text-red-700"
-    : "bg-slate-100 text-slate-500";
+        ? "bg-grade-medium-bg text-grade-medium"
+        : "bg-grade-low-bg text-grade-low"
+    : "bg-muted text-text-secondary";
 
 export const statusBadge = (status: string): string => {
   const m: Record<string, string> = {
-    Presente: "bg-emerald-100 text-emerald-700",
-    Ausente: "bg-red-100 text-red-700",
-    Tardanza: "bg-amber-100 text-amber-700",
-    "Falta Justificada": "bg-blue-100 text-blue-700",
+    Presente: "bg-attendance-present-bg text-attendance-present",
+    Ausente: "bg-attendance-absent-bg text-attendance-absent",
+    Tardanza: "bg-attendance-late-bg text-attendance-late",
+    "Falta Justificada": "bg-attendance-justified-bg text-attendance-justified",
   };
-  return m[status] ?? "bg-slate-100 text-slate-600";
+  return m[status] ?? "bg-muted text-text-secondary";
 };
 
 export const severityBadge = (severity: string): string =>
   severity?.toLowerCase().includes("alto")
-    ? "bg-red-100 text-red-700"
+    ? "bg-risk-high-bg text-risk-high"
     : severity?.toLowerCase().includes("medio")
-      ? "bg-amber-100 text-amber-700"
-      : "bg-slate-100 text-slate-600";
+      ? "bg-risk-moderate-bg text-risk-moderate"
+      : "bg-muted text-text-secondary";
 
 export const severityDot = (severity: string): string =>
   severity?.toLowerCase().includes("alto")
-    ? "bg-red-500"
+    ? "bg-risk-high"
     : severity?.toLowerCase().includes("medio")
-      ? "bg-amber-500"
-      : "bg-slate-400";
+      ? "bg-risk-moderate"
+      : "bg-text-muted";
 
 export function mapGradeActivities(summaries: PeriodGradeSummaryRaw[]): {
   subjects: {
     name: string;
-    average: number;
+    average: number | null;
     qualitativeScale: string | null;
     isFailing: boolean;
   }[];
@@ -48,11 +48,13 @@ export function mapGradeActivities(summaries: PeriodGradeSummaryRaw[]): {
 } {
   const subjects = summaries.map((s) => ({
     name: s.subject_offering_name,
-    average: s.final_avg_truncated,
+    average: s.final_avg_truncated != null ? Number(s.final_avg_truncated) : null,
     qualitativeScale: s.qualitative_scale_name,
     isFailing: s.is_failing,
   }));
-  const validAverages = subjects.filter((s) => s.average !== null).map((s) => s.average as number);
+  const validAverages = subjects.filter(
+    (s) => s.average !== null && !Number.isNaN(s.average),
+  ).map((s) => s.average as number);
   const overallAverage =
     validAverages.length > 0
       ? Math.round((validAverages.reduce((a, b) => a + b, 0) / validAverages.length) * 10) / 10

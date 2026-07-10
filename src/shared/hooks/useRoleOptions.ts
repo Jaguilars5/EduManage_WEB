@@ -1,5 +1,6 @@
-import { useCatalogOptions } from "./useCatalogOptions";
 import { roleService } from "@features/iam/roles/roles.service";
+
+import { useCatalogOptions } from "./useCatalogOptions";
 
 export const useRoleOptions = () => {
   const { options, loading } = useCatalogOptions(

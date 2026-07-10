@@ -2,6 +2,7 @@ export const REPRESENTATIVE_SELF_ROUTES = {
   GRADES: "/representative/grades",
   ATTENDANCE: "/representative/attendance",
   CONDUCT: "/representative/conduct",
+  SCHEDULE: "/representative/schedule",
 } as const;
 
 /**

@@ -2,10 +2,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
@@ -186,8 +183,8 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -198,23 +195,14 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
         />
 
         <CustomSelect
-          name="ordering"
-          label=""
-          placeholder="Ordenar por"
-          value={ordering}
-          options={OrderingOptions}
-          onChange={(option) =>
-            handleOrdering(option.value as AcademicPeriodOrderingT)
-          }
-          className={filterSelectClassname}
-        />
-
-        <CustomSelect
           name="school_year"
           label=""
           placeholder="Año escolar"
           value={schoolYear ? String(schoolYear) : ""}
-          options={schoolYearOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...schoolYearOptions,
+          ]}
           onChange={(option) =>
             handleSchoolYearChange(
               option.value ? Number(option.value) : undefined,
@@ -228,11 +216,26 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
           label=""
           placeholder="Tipo de periodo"
           value={periodType ? String(periodType) : ""}
-          options={periodTypeOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...periodTypeOptions,
+          ]}
           onChange={(option) =>
             handlePeriodTypeChange(
               option.value ? Number(option.value) : undefined,
             )
+          }
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="ordering"
+          label=""
+          placeholder="Ordenar por"
+          value={ordering}
+          options={OrderingOptions}
+          onChange={(option) =>
+            handleOrdering(option.value as AcademicPeriodOrderingT)
           }
           className={filterSelectClassname}
         />
@@ -255,7 +258,7 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
             <button
               type="button"
               onClick={() => onView(p)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-secondary transition-colors hover:bg-muted hover:text-text"
               title="Ver detalle"
             >
               <Eye className="size-4" />
@@ -264,7 +267,7 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(p)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-secondary transition-colors hover:bg-muted hover:text-text"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -274,7 +277,7 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
               <button
                 type="button"
                 onClick={() => onDelete(p)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger transition-colors hover:bg-danger-bg hover:text-danger"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

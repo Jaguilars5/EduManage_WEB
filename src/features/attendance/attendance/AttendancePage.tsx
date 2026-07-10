@@ -5,15 +5,14 @@ import { selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
-import { useAttendanceController } from "./hooks/useAttendanceController";
-import { useAttendanceForm } from "./hooks/useAttendanceForm";
+import { ATTENDANCE_PERMISSIONS } from "./attendance.constants";
 import { AttendanceFormModal } from "./components/AttendanceFormModal";
 import { AttendanceTable } from "./components/AttendanceTable";
 import { AttendanceViewModal } from "./components/AttendanceViewModal";
+import { useAttendanceController } from "./hooks/useAttendanceController";
+import { useAttendanceForm } from "./hooks/useAttendanceForm";
 
 import type { AttendanceT } from "./attendance.types";
-import { ATTENDANCE_PERMISSIONS } from "./attendance.constants";
-
 export default function AttendancesPage() {
   const permissions = useAppSelector(selectUserPermissions);
   const canCreate = hasPermission(permissions, ATTENDANCE_PERMISSIONS.CREATE);
@@ -49,8 +48,8 @@ export default function AttendancesPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">Asistencias</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-2xl font-extrabold text-text">Asistencias</h1>
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona los registros de asistencia de los estudiantes
           </p>
         </div>
@@ -58,7 +57,7 @@ export default function AttendancesPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Plus className="size-4" />
             Nueva Asistencia

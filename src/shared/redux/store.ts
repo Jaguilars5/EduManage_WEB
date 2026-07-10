@@ -1,52 +1,33 @@
 import {
-  academicPeriodsReducer,
-  classScheduleReducer,
-  periodTypeReducer,
-  subjectAcademicConfigReducer,
-  subjectOfferingReducer,
-  subjectsReducer,
-  teacherSubjectSectionsReducer,
+    academicPeriodsReducer, classScheduleReducer, periodTypeReducer, subjectAcademicConfigReducer,
+    subjectOfferingReducer, subjectsReducer, teacherReducer as teachersReducer, teacherSubjectSectionsReducer
 } from "@features/academic";
 import {
-  analyticsReducer,
-  earlyAlertReducer,
-  riskScoreReducer,
-  scoringConfigReducer,
+    analyticsReducer, earlyAlertReducer, riskScoreReducer, scoringConfigReducer
 } from "@features/analytics";
+import {
+    absenceTypeReducer, attendanceReducer, attendanceStatusReducer
+} from "@features/attendance";
 import authReducer from "@features/auth/auth.slice";
 import {
-  permissionReducer,
-  roleReducer,
-  userReducer,
-} from "@features/iam";
+    behaviorEvaluationReducer, conductIncidentReducer, incidentTypeReducer, severityReducer
+} from "@features/behavior";
 import {
-  activityTypesReducer,
-  blockComponentsReducer,
-  evaluationBlocksReducer,
-  evaluativeActivityReducer,
-  gradeHistoryReducer,
-  periodGradeSummariesReducer,
-  qualitativeScalesReducer,
-  qualitativeScaleSublevelReducer,
-  studentNotesReducer,
+    activityTypesReducer, blockComponentsReducer, evaluationBlocksReducer,
+    evaluativeActivityReducer, gradeHistoryReducer, periodGradeSummariesReducer,
+    qualitativeScalesReducer, studentNotesReducer
 } from "@features/grading";
-import {
-  attendanceReducer, attendanceStatusReducer, absenceTypeReducer } from "@features/attendance";
-import {
-  behaviorEvaluationReducer, conductIncidentReducer, incidentTypeReducer, severityReducer } from "@features/behavior";
+import { permissionReducer, roleReducer, userReducer } from "@features/iam";
 import { academicGradeReducer } from "@features/institutions/academic-grade";
 import { academicLevelReducer } from "@features/institutions/academic-level";
 import { academicSubLevelReducer } from "@features/institutions/academic-sublevel";
 import { schoolYearReducer } from "@features/institutions/school-year";
 import { sectionReducer } from "@features/institutions/section";
-import {
-  enrollmentsReducer,
-  kinshipReducer,
-  representativeReducer,
-  specialNeedsTypeReducer,
-  studentReducer,
-} from "@features/students";
 import { notificationReducer } from "@features/notifications";
+import {
+    enrollmentsReducer, kinshipReducer, representativeReducer, specialNeedsTypeReducer,
+    studentReducer
+} from "@features/students";
 import { teacherReducer } from "@features/teacher";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 
@@ -58,6 +39,7 @@ const academicReducer = combineReducers({
   subjectOfferings: subjectOfferingReducer,
   classSchedules: classScheduleReducer,
   periodTypes: periodTypeReducer,
+  teachers: teachersReducer,
 });
 
 const institutionsReducer = combineReducers({
@@ -77,7 +59,6 @@ const gradingReducer = combineReducers({
   periodGradeSummaries: periodGradeSummariesReducer,
   activityTypes: activityTypesReducer,
   evaluativeActivities: evaluativeActivityReducer,
-  qualitativeScaleSublevels: qualitativeScaleSublevelReducer,
 });
 
 const studentsReducer = combineReducers({

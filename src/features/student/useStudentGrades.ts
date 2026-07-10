@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 
-import { useStudentData } from "./useStudentData";
 import { studentApiService } from "./student.service";
+import { useStudentData } from "./useStudentData";
 import { useStudentGradeOptions } from "./useStudentGradeOptions";
 
 export interface GradeActivityRow {
@@ -69,17 +69,19 @@ export const useStudentGrades = (studentId?: number | null) => {
       .getStudentNotes(enrollmentId)
       .then((notes) => {
         if (cancelled) return;
-        const rows: GradeActivityRow[] = notes.map((n) => ({
-          id: n.evaluative_activity,
-          title: n.evaluative_activity_title,
-          subjectName: n.subject_offering_name ?? "—",
-          subjectOfferingId: n.subject_offering ?? null,
-          activityTypeName: n.activity_type_name ?? "—",
-          activityTypeId: n.activity_type ?? null,
-          academicPeriodId: n.academic_period ?? null,
-          maxScore: n.max_score !== null ? Number(n.max_score) : 0,
-          score: n.numeric_score !== null ? Number(n.numeric_score) : null,
-        }));
+        const rows: GradeActivityRow[] = notes
+          .map((n) => ({
+            id: n.evaluative_activity,
+            title: n.evaluative_activity_title,
+            subjectName: n.subject_offering_name ?? "—",
+            subjectOfferingId: n.subject_offering ?? null,
+            activityTypeName: n.activity_type_name ?? "—",
+            activityTypeId: n.activity_type ?? null,
+            academicPeriodId: n.academic_period ?? null,
+            maxScore: n.max_score !== null ? Number(n.max_score) : 0,
+            score: n.numeric_score !== null ? Number(n.numeric_score) : null,
+          }))
+          .sort((a, b) => b.id - a.id);
         dispatch({ type: "success", rows });
       })
       .catch(() => {

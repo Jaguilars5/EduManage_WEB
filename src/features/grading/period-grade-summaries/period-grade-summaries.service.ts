@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { PERIOD_GRADE_SUMMARIES_ENDPOINTS } from "./period-grade-summaries.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { PERIOD_GRADE_SUMMARIES_ENDPOINTS } from "./period-grade-summaries.constants";
 import type {
   PeriodGradeSummaryCreateDataT,
   PeriodGradeSummaryDeleteParamsT,
@@ -21,7 +23,7 @@ class PeriodGradeSummaryService implements PeriodGradeSummaryServiceT {
       const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
       const filters = params?.filters ?? {};
       const filtersQuery = Object.entries(filters)
-        .filter(([, value]) => value !== undefined && value !== null)
+        .filter(([, value]) => value !== undefined && value !== null && value !== 0)
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)
         .join("");
       const { data } = await apiClient.get<ResponseApi<PaginatedData<PeriodGradeSummaryT>>>(

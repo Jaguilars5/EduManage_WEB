@@ -1,26 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
+import {
+    findAcademicPeriodByDate, getTodayLocal
+} from "@features/academic/academic-period/academic-period.utils";
 import { UserRoleEnum } from "@features/auth";
 import { selectAuthUser } from "@features/auth/auth.slice";
-import {
-  findAcademicPeriodByDate,
-  getTodayLocal,
-} from "@features/academic/academic-period/academic-period.utils";
 import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
 import { useTeacherSubjectSectionOptions } from "@shared/hooks/useTeacherSubjectSectionOptions";
 import { useAppSelector } from "@shared/redux/hooks";
 
-import { evaluativeActivityService } from "../../evaluative-activities/evaluative-activities.service";
-import { gradebookService } from "../gradebook.service";
-import { resolveGradingContext } from "../gradebook.resolve-context";
 import {
-  canEditStudentScore,
-  formatSaveErrors,
-  getGlobalGradingLockReason,
-  hasInvalidRosterScores,
-  isPartialSaveResult,
-  rosterHasChanges,
+    evaluativeActivityService
+} from "../../evaluative-activities/evaluative-activities.service";
+import { resolveGradingContext } from "../gradebook.resolve-context";
+import { gradebookService } from "../gradebook.service";
+import {
+    canEditStudentScore, formatSaveErrors, getGlobalGradingLockReason, hasInvalidRosterScores,
+    isPartialSaveResult, rosterHasChanges
 } from "../gradebook.utils";
 
 import type {

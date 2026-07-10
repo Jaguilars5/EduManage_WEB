@@ -1,4 +1,7 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { CLASS_SCHEDULE_ENDPOINTS } from "./class-schedule.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
@@ -7,7 +10,6 @@ import type {
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { CLASS_SCHEDULE_ENDPOINTS } from "./class-schedule.constants";
 import type {
   ClassScheduleCreateParamsT,
   ClassScheduleDeleteParamsT,
@@ -31,7 +33,7 @@ class ClassScheduleService implements ClassScheduleServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

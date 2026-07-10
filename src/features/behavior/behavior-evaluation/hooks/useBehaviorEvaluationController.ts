@@ -1,34 +1,39 @@
 import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
+
 import { behaviorEvaluationService } from "../behavior-evaluation.service";
 import {
-  loadPending,
-  loadSuccess,
-  loadError,
   currentEvaluationLoaded,
   entityUpdated,
   evaluationCalculated,
+  loadError,
+  loadPending,
+  loadSuccess,
   mutationError,
-  selectItems,
-  selectTotalCount,
   selectCurrentBehaviorEvaluation,
-  selectStatus,
   selectError,
+  selectItems,
+  selectStatus,
+  selectTotalCount,
 } from "../behavior-evaluation.slice";
+
 import type {
   BehaviorEvaluationCalculateDataT,
+  BehaviorEvaluationGetParamsT,
   BehaviorEvaluationListParamsT,
   BehaviorEvaluationT,
   BehaviorEvaluationUpdateParamsT,
-  BehaviorEvaluationGetParamsT,
 } from "../behavior-evaluation.types";
 
 export const useBehaviorEvaluationController = () => {
   const dispatch = useAppDispatch();
   const items = useAppSelector(selectItems);
   const totalCount = useAppSelector(selectTotalCount);
-  const currentBehaviorEvaluation = useAppSelector(selectCurrentBehaviorEvaluation);
+  const currentBehaviorEvaluation = useAppSelector(
+    selectCurrentBehaviorEvaluation,
+  );
   const status = useAppSelector(selectStatus);
   const error = useAppSelector(selectError);
 
@@ -68,7 +73,9 @@ export const useBehaviorEvaluationController = () => {
   );
 
   const updateItem = useCallback(
-    async (params: BehaviorEvaluationUpdateParamsT): Promise<BehaviorEvaluationT> => {
+    async (
+      params: BehaviorEvaluationUpdateParamsT,
+    ): Promise<BehaviorEvaluationT> => {
       try {
         const updated = await behaviorEvaluationService.update(params);
         dispatch(entityUpdated(updated));
@@ -83,7 +90,9 @@ export const useBehaviorEvaluationController = () => {
   );
 
   const calculate = useCallback(
-    async (data: BehaviorEvaluationCalculateDataT): Promise<BehaviorEvaluationT> => {
+    async (
+      data: BehaviorEvaluationCalculateDataT,
+    ): Promise<BehaviorEvaluationT> => {
       try {
         const result = await behaviorEvaluationService.calculate(data);
         dispatch(evaluationCalculated(result));
@@ -110,4 +119,6 @@ export const useBehaviorEvaluationController = () => {
   };
 };
 
-export type BehaviorEvaluationControllerT = ReturnType<typeof useBehaviorEvaluationController>;
+export type BehaviorEvaluationControllerT = ReturnType<
+  typeof useBehaviorEvaluationController
+>;

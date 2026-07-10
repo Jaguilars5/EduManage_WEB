@@ -1,4 +1,6 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@shared/redux/store";
 import type { RequestStatusT } from "@shared/types/request.types";
 import type { RoleT } from "./roles.types";
@@ -62,8 +64,7 @@ export const {
   clearRoleError,
 } = roleSlice.actions;
 
-export const selectRoles = (state: RootState): RoleT[] =>
-  state.iam.roles.roles;
+export const selectRoles = (state: RootState): RoleT[] => state.iam.roles.roles;
 
 export const selectRolesStatus = (state: RootState): RequestStatusT =>
   state.iam.roles.status;

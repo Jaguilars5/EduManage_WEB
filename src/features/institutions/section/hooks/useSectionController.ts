@@ -1,20 +1,15 @@
-import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { useCallback } from "react";
+
+import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import { sectionService } from "../section.service";
 import {
-  selectSections,
-  selectSectionsStatus,
-  selectSectionError,
-  loadPending,
-  loadSuccess,
-  loadError,
-  entityCreated,
-  mutationError,
-  entityUpdated,
-  entityDeleted,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectSectionError, selectSections, selectSectionsStatus
 } from "../section.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
   SectionListParamsT,
   SectionCreateParamsT,

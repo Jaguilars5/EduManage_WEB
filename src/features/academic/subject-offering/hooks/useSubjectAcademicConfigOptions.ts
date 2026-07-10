@@ -1,5 +1,8 @@
-import { subjectAcademicConfigService } from "@features/academic/subject-academic-config/subject-academic-config.service";
 import { useEffect, useReducer } from "react";
+
+import {
+    subjectAcademicConfigService
+} from "@features/academic/subject-academic-config/subject-academic-config.service";
 
 type Option = { label: string; value: string };
 

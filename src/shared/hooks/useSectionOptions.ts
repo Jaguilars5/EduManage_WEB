@@ -1,5 +1,6 @@
-import { useCatalogOptions } from "./useCatalogOptions";
 import { sectionService } from "@features/institutions/section/section.service";
+
+import { useCatalogOptions } from "./useCatalogOptions";
 
 export const useSectionOptions = () => {
   const { options, loading } = useCatalogOptions(

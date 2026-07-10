@@ -1,24 +1,26 @@
 import { BarChart3, Beaker, LayoutDashboard, Settings2 } from "lucide-react";
 import { lazy } from "react";
 
-import { PROTECTED_ROUTES, PROFILE_ROUTE } from "./routes";
-
-import type { LucideIcon } from "lucide-react";
-
 import { academicRoutes } from "@features/academic/academic.routes.config";
+import { teachersRoutes } from "@features/academic/teachers/teachers.routes.config";
+import { ANALYTICS_RISK_PERMISSIONS } from "@features/analytics/analytics.constants";
+import { EARLY_ALERT_PERMISSIONS } from "@features/analytics/early-alerts/early-alerts.constants";
+import { SCORING_CONFIG_PERMISSIONS } from "@features/analytics/scoring-config";
 import { attendanceRoutes } from "@features/attendance/attendance.routes.config";
 import { UserRoleEnum } from "@features/auth/auth.constants";
-import type { UserRoleT } from "@features/auth/auth.types";
 import { behaviorRoutes } from "@features/behavior/behavior.routes.config";
 import { gradingRoutes } from "@features/grading/grading.routes.config";
 import { iamRoutes } from "@features/iam/iam.routes.config";
 import { institutionsRoutes } from "@features/institutions/institutions.routes.config";
 import { representativeRoutes } from "@features/representative/representative.routes.config";
 import { studentsRoutes } from "@features/students/students.routes.config";
-import { ANALYTICS_RISK_PERMISSIONS } from "@features/analytics/analytics.constants";
-import { EARLY_ALERT_PERMISSIONS } from "@features/analytics/early-alerts/early-alerts.constants";
-import { SCORING_CONFIG_PERMISSIONS } from "@features/analytics/scoring-config";
+import { designSystemRoutes } from "@features/design-system";
 
+import { PROFILE_ROUTE, PROTECTED_ROUTES } from "./routes";
+
+import type { LucideIcon } from "lucide-react";
+
+import type { UserRoleT } from "@features/auth/auth.types";
 const DashboardPage = lazy(() => import("@features/dashboard/DashboardPage"));
 
 const LoginPage = lazy(() => import("@features/auth/LoginPage"));
@@ -83,6 +85,7 @@ export const protectedRoutes: RoutesConfigItem[] = [
     order: 1,
   },
   ...institutionsRoutes,
+  ...teachersRoutes,
   ...academicRoutes,
   ...gradingRoutes,
   ...attendanceRoutes,
@@ -90,6 +93,7 @@ export const protectedRoutes: RoutesConfigItem[] = [
   ...studentsRoutes,
   ...representativeRoutes,
   ...iamRoutes,
+  ...designSystemRoutes,
   {
     key: "analytics",
     isVisibleInNavbar: true,
@@ -119,7 +123,7 @@ export const protectedRoutes: RoutesConfigItem[] = [
       {
         key: "risk-scores",
         path: PROTECTED_ROUTES.ANALYTICS_RISK_SCORES,
-        element: lazy(() => import("@features/analytics/RiskScoreListPage")),
+        element: lazy(() => import("@features/analytics/risk-scores/RiskScoreListPage")),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
         roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
         title: "Riesgo Académico",
@@ -130,7 +134,7 @@ export const protectedRoutes: RoutesConfigItem[] = [
       {
         key: "risk-scores-detail",
         path: PROTECTED_ROUTES.ANALYTICS_RISK_SCORE_DETAIL,
-        element: lazy(() => import("@features/analytics/RiskScoreDetailPage")),
+        element: lazy(() => import("@features/analytics/risk-scores/RiskScoreDetailPage")),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
         roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
         title: "Detalle de Riesgo",

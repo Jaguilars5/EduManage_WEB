@@ -1,15 +1,18 @@
 import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
+
 import { selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
-import { useAcademicLevelForm } from "./hooks/useAcademicLevelForm";
-import { useAcademicLevelController } from "./hooks/useAcademicLevelController";
+
+import { ACADEMIC_LEVEL_PERMISSIONS } from "./academic-level.constants";
 import { AcademicLevelDeleteModal } from "./components/AcademicLevelDeleteModal";
 import { AcademicLevelFormModal } from "./components/AcademicLevelFormModal";
 import { AcademicLevelTable } from "./components/AcademicLevelTable";
 import { AcademicLevelViewModal } from "./components/AcademicLevelViewModal";
-import { ACADEMIC_LEVEL_PERMISSIONS } from "./academic-level.constants";
+import { useAcademicLevelController } from "./hooks/useAcademicLevelController";
+import { useAcademicLevelForm } from "./hooks/useAcademicLevelForm";
+
 import type { AcademicLevelT } from "./academic-level.types";
 
 export default function AcademicLevelsPage() {
@@ -61,10 +64,10 @@ export default function AcademicLevelsPage() {
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800">
+          <h1 className="text-2xl font-extrabold text-text">
             Niveles Académicos
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-text-secondary">
             Gestiona los niveles académicos
           </p>
         </div>
@@ -72,7 +75,7 @@ export default function AcademicLevelsPage() {
           <button
             type="button"
             onClick={() => openModal()}
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg hover:bg-primary-hover transition-colors"
           >
             <Plus className="size-4" />
             Nuevo Nivel

@@ -1,20 +1,37 @@
-import { BookOpen, User } from "lucide-react";
+import {
+  BookOpen,
+  Building2,
+  Calendar,
+  FileText,
+  Mail,
+  MapPin,
+  Phone,
+  User,
+  X,
+} from "lucide-react";
 import { useEffect, useReducer } from "react";
+
+import { DetailRow } from "@shared/components/DetailRow";
+
 import { studentService } from "../student.service";
+
 import type { StudentT } from "../student.types";
 
-interface State {
+interface StudentViewModalState {
   data: StudentT | null;
   loading: boolean;
   error: string | null;
 }
 
-type Action =
+type StudentViewModalAction =
   | { type: "loading" }
   | { type: "success"; data: StudentT }
   | { type: "error"; error: string };
 
-function reducer(_s: State, a: Action): State {
+function reducer(
+  _s: StudentViewModalState,
+  a: StudentViewModalAction,
+): StudentViewModalState {
   switch (a.type) {
     case "loading":
       return { data: null, loading: true, error: null };
@@ -25,14 +42,18 @@ function reducer(_s: State, a: Action): State {
   }
 }
 
-interface Props {
+interface StudentViewModalProps {
   isOpen: boolean;
   studentId: number | null;
   onClose: () => void;
 }
 
-export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
-  const [state, sd] = useReducer(reducer, {
+export const StudentViewModal: React.FC<StudentViewModalProps> = ({
+  isOpen,
+  studentId,
+  onClose,
+}) => {
+  const [state, dispatch] = useReducer(reducer, {
     data: null,
     loading: false,
     error: null,
@@ -40,11 +61,11 @@ export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
 
   useEffect(() => {
     if (isOpen && studentId !== null) {
-      sd({ type: "loading" });
+      dispatch({ type: "loading" });
       studentService
         .get(studentId)
-        .then((data) => sd({ type: "success", data }))
-        .catch((err: Error) => sd({ type: "error", error: err.message }));
+        .then((data) => dispatch({ type: "success", data }))
+        .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
   }, [isOpen, studentId]);
 
@@ -53,58 +74,46 @@ export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-2xl animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div className="relative w-full max-w-3xl animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               Detalle de Estudiante
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Información del estudiante
+            <p className="mt-0.5 text-sm text-text-secondary">
+              Información completa del estudiante
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-text-muted hover:bg-muted"
           >
-            <svg
-              className="size-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <X className="size-5" />
           </button>
         </div>
 
-        <div className="space-y-5 p-6">
+        <div className="max-h-[70vh] space-y-5 overflow-y-auto p-6">
           {state.loading && (
             <div className="grid grid-cols-2 gap-6">
               <div className="flex animate-pulse flex-col gap-4 py-4">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <div className="size-9 rounded-lg bg-slate-100" />
+                    <div className="size-9 rounded-lg bg-muted" />
                     <div className="flex-1 space-y-2">
-                      <div className="h-3 w-20 rounded bg-slate-100" />
-                      <div className="h-4 w-40 rounded bg-slate-100" />
+                      <div className="h-3 w-20 rounded bg-muted" />
+                      <div className="h-4 w-40 rounded bg-muted" />
                     </div>
                   </div>
                 ))}
               </div>
               <div className="flex animate-pulse flex-col gap-4 py-4">
-                {[1, 2].map((i) => (
+                {[1, 2, 3].map((i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <div className="size-9 rounded-lg bg-slate-100" />
+                    <div className="size-9 rounded-lg bg-muted" />
                     <div className="flex-1 space-y-2">
-                      <div className="h-3 w-20 rounded bg-slate-100" />
-                      <div className="h-4 w-40 rounded bg-slate-100" />
+                      <div className="h-3 w-20 rounded bg-muted" />
+                      <div className="h-4 w-40 rounded bg-muted" />
                     </div>
                   </div>
                 ))}
@@ -114,19 +123,7 @@ export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
 
           {state.error && (
             <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600">
-              <svg
-                className="size-4 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
+              <X className="size-4 shrink-0" />
               {state.error}
             </div>
           )}
@@ -134,49 +131,108 @@ export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
           {state.data && (
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                  Datos Personales
+                </p>
+                <DetailRow
+                  icon={<FileText className="size-4" />}
+                  label="Documento"
+                  value={state.data.document_number ?? "—"}
+                />
+                <DetailRow
+                  icon={<User className="size-4" />}
+                  label="Nombres"
+                  value={state.data.names ?? state.data.full_name}
+                />
+                <DetailRow
+                  icon={<User className="size-4" />}
+                  label="Apellidos"
+                  value={state.data.last_names ?? "—"}
+                />
+                <DetailRow
+                  icon={<Calendar className="size-4" />}
+                  label="Fecha de Nacimiento"
+                  value={
+                    state.data.birth_date
+                      ? state.data.birth_date
+                      : "—"
+                  }
+                />
+                <DetailRow
+                  icon={<Mail className="size-4" />}
+                  label="Correo Electrónico"
+                  value={state.data.email || "—"}
+                />
+                <DetailRow
+                  icon={<Phone className="size-4" />}
+                  label="Teléfono"
+                  value={state.data.phone || "—"}
+                />
+                <DetailRow
+                  icon={<FileText className="size-4" />}
+                  label="Tipo de Documento"
+                  value={state.data.document_type_name ?? "—"}
+                />
+              </div>
+
+              <div className="space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                  Datos Demográficos
+                </p>
+                <DetailRow
+                  icon={<Building2 className="size-4" />}
+                  label="Ciudad"
+                  value={state.data.city_name ?? "—"}
+                />
+                <DetailRow
+                  icon={<MapPin className="size-4" />}
+                  label="Parroquia"
+                  value={state.data.parish_name ?? "—"}
+                />
+
+                <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   Datos del Estudiante
                 </p>
                 <DetailRow
                   icon={<BookOpen className="size-4" />}
-                  label="Nombre"
+                  label="Nombre Completo"
                   value={state.data.full_name}
                 />
                 <DetailRow
-                  icon={<BookOpen className="size-4" />}
+                  icon={<Calendar className="size-4" />}
                   label="Edad"
                   value={state.data.age != null ? String(state.data.age) : "—"}
                 />
+                <DetailRow
+                  icon={<BookOpen className="size-4" />}
+                  label="Código"
+                  value={state.data.student_code}
+                />
+                <DetailRow
+                  icon={<BookOpen className="size-4" />}
+                  label="Nec. Especiales"
+                  value={state.data.has_special_needs ? "Sí" : "No"}
+                />
                 <div className="flex items-start gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-text-secondary">
                     <span className="size-2 rounded-full bg-current" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
                       Estado
                     </p>
                     <span
-                      className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        state.data.is_active
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-slate-600"
-                      }`}
+                      className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${state.data.is_active ? "bg-emerald-50 text-emerald-700" : "bg-muted text-text-secondary"}`}
                     >
                       <span
-                        className={`size-1.5 rounded-full ${
-                          state.data.is_active
-                            ? "bg-emerald-500"
-                            : "bg-slate-400"
-                        }`}
+                        className={`size-1.5 rounded-full ${state.data.is_active ? "bg-success" : "bg-text-muted"}`}
                       />
                       {state.data.is_active ? "Activo" : "Inactivo"}
                     </span>
                   </div>
                 </div>
-              </div>
 
-              <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   Representante Principal
                 </p>
                 {state.data.primary_representative ? (
@@ -193,7 +249,7 @@ export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
                     />
                   </>
                 ) : (
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-text-muted">
                     Sin representante asignado
                   </p>
                 )}
@@ -201,31 +257,17 @@ export const StudentViewModal = ({ isOpen, studentId, onClose }: Props) => {
             </div>
           )}
         </div>
+
+        <div className="flex items-center justify-end border-t border-border px-6 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted"
+          >
+            Cerrar
+          </button>
+        </div>
       </div>
     </div>
   );
 };
-
-function DetailRow({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
-        {icon}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-          {label}
-        </p>
-        <p className="mt-1 text-sm font-medium text-slate-900">{value}</p>
-      </div>
-    </div>
-  );
-}

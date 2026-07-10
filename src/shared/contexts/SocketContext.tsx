@@ -1,10 +1,14 @@
-import { createContext, useEffect, type ReactNode } from "react";
-import type { Socket } from "socket.io-client";
+import { createContext, useEffect } from "react";
 
+import { setEarlyAlertsGenerated } from "@features/analytics/early-alerts/early-alerts.slice";
+import { addCompletedTaskId } from "@features/analytics/risk-scores/risk-scores.slice";
 import { incrementUnread } from "@features/notifications/notification.slice";
-import { addCompletedTaskId } from "@features/analytics/risk-score.slice";
-import { useAppDispatch } from "../redux/hooks";
+
 import { useSocket } from "../hooks/useSocket";
+import { useAppDispatch } from "../redux/hooks";
+
+import type { ReactNode } from "react";
+import type { Socket } from "socket.io-client";
 
 export interface SocketContextValue {
   socket: Socket | null;
@@ -29,13 +33,18 @@ function GlobalTaskListener({ socket }: { socket: Socket | null }) {
     const notificationHandler = () => {
       dispatch(incrementUnread());
     };
+    const earlyAlertsHandler = () => {
+      dispatch(setEarlyAlertsGenerated());
+    };
 
     socket.on("task_completed", taskHandler);
     socket.on("notification", notificationHandler);
+    socket.on("early_alerts_generated", earlyAlertsHandler);
 
     return () => {
       socket.off("task_completed", taskHandler);
       socket.off("notification", notificationHandler);
+      socket.off("early_alerts_generated", earlyAlertsHandler);
     };
   }, [socket, dispatch]);
 

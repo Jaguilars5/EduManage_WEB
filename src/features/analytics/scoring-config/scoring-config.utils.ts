@@ -1,6 +1,7 @@
 import * as Yup from "yup";
 
 import { WEIGHT_MAX, WEIGHT_MIN, WEIGHT_SUM } from "./scoring-config.constants";
+
 import type {
   RiskScoringConfigT,
   ScoringConfigFormValues,
@@ -15,10 +16,14 @@ export const toFormValues = (
   weight_calificaciones: config.weight_calificaciones,
   attendance_red_max: config.attendance_red_max,
   attendance_yellow_max: config.attendance_yellow_max,
+  attendance_green_min: config.attendance_green_min,
   average_red_max: config.average_red_max,
   average_yellow_max: config.average_yellow_max,
+  average_green_min: config.average_green_min,
   severe_red_min: config.severe_red_min,
   mild_yellow_min: config.mild_yellow_min,
+  severe_green_max: config.severe_green_max,
+  mild_green_max: config.mild_green_max,
 });
 
 export const weightSum = (values: {
@@ -57,13 +62,28 @@ export const scoringConfigSchema = Yup.object({
     .min(0, "Mínimo 0")
     .max(100, "Máximo 100")
     .test(
-      "attendance-coherence",
-      "El umbral rojo debe ser menor que el amarillo",
+      "attendance-yellow",
+      "Amarillo debe ser mayor que rojo",
       function (value) {
         const { attendance_red_max } = this.parent;
         return value == null || attendance_red_max == null
           ? true
           : attendance_red_max < value;
+      },
+    ),
+  attendance_green_min: Yup.number()
+    .typeError("Debe ser un número")
+    .required("Obligatorio")
+    .min(0, "Mínimo 0")
+    .max(100, "Máximo 100")
+    .test(
+      "attendance-green",
+      "Verde debe ser mayor que amarillo",
+      function (value) {
+        const { attendance_yellow_max } = this.parent;
+        return value == null || attendance_yellow_max == null
+          ? true
+          : attendance_yellow_max < value;
       },
     ),
   average_red_max: Yup.number()
@@ -77,13 +97,28 @@ export const scoringConfigSchema = Yup.object({
     .min(0, "Mínimo 0")
     .max(10, "Máximo 10")
     .test(
-      "average-coherence",
-      "El umbral rojo debe ser menor que el amarillo",
+      "average-yellow",
+      "Amarillo debe ser mayor que rojo",
       function (value) {
         const { average_red_max } = this.parent;
         return value == null || average_red_max == null
           ? true
           : average_red_max < value;
+      },
+    ),
+  average_green_min: Yup.number()
+    .typeError("Debe ser un número")
+    .required("Obligatorio")
+    .min(0, "Mínimo 0")
+    .max(10, "Máximo 10")
+    .test(
+      "average-green",
+      "Verde debe ser mayor que amarillo",
+      function (value) {
+        const { average_yellow_max } = this.parent;
+        return value == null || average_yellow_max == null
+          ? true
+          : average_yellow_max < value;
       },
     ),
   severe_red_min: Yup.number()
@@ -96,6 +131,36 @@ export const scoringConfigSchema = Yup.object({
     .integer("Debe ser un número entero")
     .required("Obligatorio")
     .min(1, "Mínimo 1"),
+  severe_green_max: Yup.number()
+    .typeError("Debe ser un número entero")
+    .integer("Debe ser un número entero")
+    .required("Obligatorio")
+    .min(0, "Mínimo 0")
+    .test(
+      "severe-green",
+      "Verde debe permitir menos graves que el umbral rojo",
+      function (value) {
+        const { severe_red_min } = this.parent;
+        return value == null || severe_red_min == null
+          ? true
+          : value <= severe_red_min;
+      },
+    ),
+  mild_green_max: Yup.number()
+    .typeError("Debe ser un número entero")
+    .integer("Debe ser un número entero")
+    .required("Obligatorio")
+    .min(0, "Mínimo 0")
+    .test(
+      "mild-green",
+      "Verde debe permitir menos leves que el umbral amarillo",
+      function (value) {
+        const { mild_yellow_min } = this.parent;
+        return value == null || mild_yellow_min == null
+          ? true
+          : value <= mild_yellow_min;
+      },
+    ),
 }).test(
   "weights-sum-100",
   `Los pesos deben sumar ${WEIGHT_SUM}%`,

@@ -1,4 +1,4 @@
-import { useFormik } from "formik";
+﻿import { useFormik } from "formik";
 import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
@@ -7,20 +7,21 @@ import {
   inputClassname,
   selectClassname,
 } from "@app/styles/styles";
+import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import {
   CustomCheckbox,
   CustomInput,
   CustomSelect,
 } from "@shared/components/Form";
-import { ErrrosInForm } from "@shared/components/ErrrosInForm";
-import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
-import { usePeriodTypeList } from "../hooks/usePeriodTypeOptions";
 import {
   academicPeriodSchema,
   buildAbbreviation,
 } from "../academic-period.utils";
+import { usePeriodTypeList } from "../hooks/usePeriodTypeOptions";
 import { AcademicPeriodCard } from "./AcademicPeriodCard";
+
+import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
 import type { PeriodTypeT } from "@features/academic/period-types/period-types.types";
 import type {
@@ -32,12 +33,12 @@ import type {
 const getFieldLabel = (field: string): string => {
   const labels: Record<string, string> = {
     school_year: "Año escolar",
-    period_type: "Tipo de período",
+    period_type: "Tipo de periodo",
     start_date: "Fecha de inicio",
     end_date: "Fecha de fin",
     year_weight: "Peso del año",
     name: "Nombre",
-    code: "Código",
+    code: "Codigo",
     non_field_errors: "Error general",
   };
   return labels[field] || field;
@@ -190,7 +191,7 @@ export const AcademicPeriodFormModal: React.FC<
       validationErrors.push("El nombre es obligatorio");
     }
     if (!values.code?.trim()) {
-      validationErrors.push("El código es obligatorio");
+      validationErrors.push("El codigo es obligatorio");
     }
     if (!values.start_date) {
       validationErrors.push("La fecha de inicio es obligatoria");
@@ -246,7 +247,7 @@ export const AcademicPeriodFormModal: React.FC<
         validationErrors.push(`Periodo ${cardNum}: El nombre es obligatorio`);
       }
       if (!card.code?.trim()) {
-        validationErrors.push(`Periodo ${cardNum}: El código es obligatorio`);
+        validationErrors.push(`Periodo ${cardNum}: El codigo es obligatorio`);
       }
       if (!card.start_date) {
         validationErrors.push(
@@ -294,18 +295,18 @@ export const AcademicPeriodFormModal: React.FC<
       <div
         className={`relative w-full ${
           isEdit ? "max-w-md" : "max-w-3xl"
-        } animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl`}
+        } animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl`}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-text">
               {isEdit
                 ? "Editar Periodo Academico"
                 : step === 1
                   ? "Nuevo Periodo Academico"
                   : "Confirmar Periodos"}
             </h3>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-0.5 text-sm text-text-secondary">
               {isEdit
                 ? "Modifique los datos del periodo"
                 : step === 1
@@ -317,29 +318,29 @@ export const AcademicPeriodFormModal: React.FC<
             type="button"
             onClick={handleClose}
             disabled={isSubmitting}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg p-1.5 text-text-muted transition hover:bg-muted hover:text-text disabled:cursor-not-allowed disabled:opacity-50"
           >
             <X className="size-5" />
           </button>
         </div>
 
         {!isEdit && (
-          <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50/60 px-5 py-2 text-xs">
+          <div className="flex items-center gap-2 border-b border-border bg-muted px-5 py-2 text-xs">
             <span
               className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold ${
                 step === 1
-                  ? "bg-primary text-white"
-                  : "bg-emerald-100 text-emerald-700"
+                  ? "bg-primary text-primary-fg"
+                  : "bg-success-bg text-success"
               }`}
             >
               {step > 1 ? <Check className="size-3" /> : "1"} Configuracion
             </span>
-            <ChevronRight className="size-3 text-slate-300" />
+            <ChevronRight className="size-3 text-text-muted" />
             <span
               className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold ${
                 step === 2
-                  ? "bg-primary text-white"
-                  : "bg-slate-200 text-slate-500"
+                  ? "bg-primary text-primary-fg"
+                  : "bg-muted text-text-muted"
               }`}
             >
               2 Periodos generados
@@ -349,7 +350,7 @@ export const AcademicPeriodFormModal: React.FC<
 
         {(submitErrors.general.length > 0 ||
           Object.keys(submitErrors.validation).length > 0) && (
-          <ErrrosInForm
+          <ErrorsInForm
             submitErrors={submitErrors}
             getFieldLabel={getFieldLabel}
           />
@@ -512,24 +513,24 @@ export const AcademicPeriodFormModal: React.FC<
             </div>
 
             {weightError && (
-              <div className="rounded-md border border-red-200 bg-red-50/70 px-3 py-2 text-xs text-red-700">
+              <div className="rounded-md border border-danger/30 bg-danger-bg px-3 py-2 text-xs text-danger">
                 {weightError}
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+            <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
               <button
                 type="button"
                 onClick={handleClose}
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -568,7 +569,7 @@ export const AcademicPeriodFormModal: React.FC<
             />
 
             {selectedType && (
-              <div className="rounded-md border border-blue-100 bg-blue-50/60 px-3 py-2 text-xs text-blue-800">
+              <div className="rounded-md border border-info/30 bg-info-bg px-3 py-2 text-xs text-info">
                 Se generaran{" "}
                 <span className="font-semibold">
                   {selectedType.divisions_per_year}
@@ -586,12 +587,12 @@ export const AcademicPeriodFormModal: React.FC<
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+            <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
               <button
                 type="button"
                 onClick={handleClose}
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Cancelar
               </button>
@@ -599,7 +600,7 @@ export const AcademicPeriodFormModal: React.FC<
                 type="button"
                 onClick={goToStepTwo}
                 disabled={!canGoNext || isSubmitting}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Continuar
                 <ChevronRight className="size-4" />
@@ -628,8 +629,8 @@ export const AcademicPeriodFormModal: React.FC<
             <div
               className={`flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-xs ${
                 isWeightValid
-                  ? "border-emerald-200 bg-emerald-50/60 text-emerald-800"
-                  : "border-amber-200 bg-amber-50/60 text-amber-800"
+                  ? "border-success/30 bg-success-bg text-success"
+                  : "border-warning/30 bg-warning-bg text-warning"
               }`}
             >
               <span>
@@ -643,17 +644,17 @@ export const AcademicPeriodFormModal: React.FC<
             </div>
 
             {weightError && (
-              <div className="rounded-md border border-red-200 bg-red-50/70 px-3 py-2 text-xs text-red-700">
+              <div className="rounded-md border border-danger/30 bg-danger-bg px-3 py-2 text-xs text-danger">
                 {weightError}
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+            <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
               <button
                 type="button"
                 onClick={goToStepOne}
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <ChevronLeft className="size-4" />
                 Atras
@@ -663,7 +664,7 @@ export const AcademicPeriodFormModal: React.FC<
                   type="button"
                   onClick={handleClose}
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text shadow-sm transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Cancelar
                 </button>
@@ -671,7 +672,7 @@ export const AcademicPeriodFormModal: React.FC<
                   type="button"
                   onClick={() => void handleCreateSubmit()}
                   disabled={isSubmitting || !isWeightValid}
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <>

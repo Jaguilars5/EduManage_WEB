@@ -2,10 +2,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
@@ -210,8 +207,8 @@ export const SubjectAcademicConfigTable: React.FC<
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -226,7 +223,10 @@ export const SubjectAcademicConfigTable: React.FC<
           label=""
           placeholder="Materia"
           value={subject ? String(subject) : ""}
-          options={subjectOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...subjectOptions,
+          ]}
           onChange={(option) =>
             handleSubjectChange(option.value ? Number(option.value) : undefined)
           }
@@ -238,7 +238,10 @@ export const SubjectAcademicConfigTable: React.FC<
           label=""
           placeholder="Grado"
           value={academicGrade ? String(academicGrade) : ""}
-          options={academicGradeOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...academicGradeOptions,
+          ]}
           onChange={(option) =>
             handleAcademicGradeChange(
               option.value ? Number(option.value) : undefined,
@@ -277,7 +280,7 @@ export const SubjectAcademicConfigTable: React.FC<
             <button
               type="button"
               onClick={() => onView(config)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-secondary transition-colors hover:bg-muted hover:text-text"
               title="Ver detalle"
             >
               <Eye className="size-4" />
@@ -286,7 +289,7 @@ export const SubjectAcademicConfigTable: React.FC<
               <button
                 type="button"
                 onClick={() => onEdit(config)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-secondary transition-colors hover:bg-muted hover:text-text"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -296,7 +299,7 @@ export const SubjectAcademicConfigTable: React.FC<
               <button
                 type="button"
                 onClick={() => onDelete(config)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger transition-colors hover:bg-danger-bg hover:text-danger"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

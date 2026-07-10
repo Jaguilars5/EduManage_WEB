@@ -32,22 +32,15 @@ export const AcademicPeriodCard: React.FC<AcademicPeriodCardProps> = ({
 
   useEffect(() => {
     onChange(formik.values);
-  }, [
-    formik.values.code,
-    formik.values.name,
-    formik.values.start_date,
-    formik.values.end_date,
-    formik.values.year_weight,
-    formik.values.is_regular_period,
-  ]);
+  }, [formik.values]);
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+    <div className="rounded-lg border border-border bg-muted p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h4 className="text-sm font-semibold text-slate-800">
+        <h4 className="text-sm font-semibold text-text">
           Periodo {index + 1} de {total}
         </h4>
-        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+        <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
           Editable
         </span>
       </div>

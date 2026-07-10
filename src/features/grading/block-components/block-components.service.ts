@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { BLOCK_COMPONENTS_ENDPOINTS } from "./block-components.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { BLOCK_COMPONENTS_ENDPOINTS } from "./block-components.constants";
 import type {
   BlockComponentCreateParamsT,
   BlockComponentDeleteParamsT,
@@ -25,7 +27,7 @@ class BlockComponentService implements BlockComponentServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
             .join("&")}`
         : "";

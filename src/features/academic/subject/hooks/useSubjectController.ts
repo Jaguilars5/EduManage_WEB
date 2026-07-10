@@ -1,22 +1,16 @@
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
 import { toRejectValue } from "@shared/utils/validationErrors";
-import { useCallback } from "react";
-import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
 import { subjectService } from "../subject.service";
 import {
-  entityCreated,
-  entityDeleted,
-  entityUpdated,
-  loadError,
-  loadPending,
-  loadSuccess,
-  mutationError,
-  selectSubjectError,
-  selectSubjects,
-  selectSubjectsStatus,
-  selectSubjectTotalCount,
+    entityCreated, entityDeleted, entityUpdated, loadError, loadPending, loadSuccess, mutationError,
+    selectSubjectError, selectSubjects, selectSubjectsStatus, selectSubjectTotalCount
 } from "../subject.slice";
+
+import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
+
 import type {
   SubjectCreateParamsT,
   SubjectDeleteParamsT,

@@ -1,9 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { KINSHIP_ENDPOINTS } from "./kinship.constants";
+
 import type {
   PaginatedData,
+  PaginatedResult,
   ResponseApi,
 } from "@shared/types/api.response.types";
-import { KINSHIP_ENDPOINTS } from "./kinship.constants";
 import type {
   KinshipGetParamsT,
   KinshipListParamsT,
@@ -11,7 +14,7 @@ import type {
   KinshipT,
 } from "./kinship.types";
 class KinshipService implements KinshipServiceT {
-  async list(p?: KinshipListParamsT): Promise<KinshipT[]> {
+  async list(p?: KinshipListParamsT): Promise<PaginatedResult<KinshipT>> {
     try {
       const pg = p?.page ?? 1;
       const ps = p?.pageSize ?? 100;
@@ -22,7 +25,7 @@ class KinshipService implements KinshipServiceT {
       const { data } = await apiClient.get<
         ResponseApi<PaginatedData<KinshipT>>
       >(`${KINSHIP_ENDPOINTS.LIST}?page=${pg}&page_size=${ps}${sq}${oq}`);
-      return data.data.results;
+      return { items: data.data.results, count: data.data.count };
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }

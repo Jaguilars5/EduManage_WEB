@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useReducer } from "react";
 
 import { findAcademicPeriodByDate } from "@features/academic/academic-period/academic-period.utils";
-import { useCatalogOptions } from "@shared/hooks/useCatalogOptions";
+import {
+    evaluationBlockService
+} from "@features/grading/evaluation-blocks/evaluation-blocks.service";
 import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+import { useCatalogOptions } from "@shared/hooks/useCatalogOptions";
 import { STATUS_OPTIONS } from "@shared/hooks/useStatusOptions";
-import { evaluationBlockService } from "@features/grading/evaluation-blocks/evaluation-blocks.service";
 
 import { blockComponentService } from "../block-components.service";
 

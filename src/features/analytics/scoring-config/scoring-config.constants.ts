@@ -14,9 +14,23 @@ export const WEIGHT_MIN = 10;
 export const WEIGHT_MAX = 60;
 export const WEIGHT_SUM = 100;
 
-export const ENGINE_OPTIONS: { value: "reglas" | "ML"; label: string }[] = [
-  { value: "reglas", label: "Motor de reglas (ponderado + umbrales)" },
-  { value: "ML", label: "Modelo de Machine Learning" },
+export const ENGINE_OPTIONS: {
+  value: "reglas" | "ML";
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: "reglas",
+    label: "Motor de reglas",
+    description:
+      "Puntaje por ponderación (pesos C/A/G) y umbrales. Usa la configuración de abajo.",
+  },
+  {
+    value: "ML",
+    label: "Modelo de Machine Learning",
+    description:
+      "Puntaje = probabilidad de reprobar (regresión logística). No usa pesos ni umbrales de esta página.",
+  },
 ];
 
 export const PRESET_OPTIONS: {
@@ -27,16 +41,18 @@ export const PRESET_OPTIONS: {
   {
     value: "conservador",
     label: "Conservador",
-    description: "Más sensible: clasifica en riesgo antes (umbrales más altos).",
+    description:
+      "Motor de reglas más sensible: clasifica en riesgo antes (umbrales más altos).",
   },
   {
     value: "equilibrado",
     label: "Equilibrado",
-    description: "Valores por defecto del sistema.",
+    description: "Valores por defecto del motor de reglas.",
   },
   {
     value: "estricto",
     label: "Estricto",
-    description: "Menos sensible: sólo casos extremos en rojo (umbrales más bajos).",
+    description:
+      "Motor de reglas menos sensible: solo casos extremos en rojo (umbrales más bajos).",
   },
 ];

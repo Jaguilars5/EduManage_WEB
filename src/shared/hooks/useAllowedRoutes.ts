@@ -1,10 +1,7 @@
 import { useMemo } from "react";
 
 import { protectedRoutes } from "@app/routes.config";
-import {
-  selectAuthUser,
-  selectUserPermissions,
-} from "@features/auth/auth.slice";
+import { selectAuthUser, selectUserPermissions } from "@features/auth/auth.slice";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 

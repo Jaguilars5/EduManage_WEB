@@ -1,5 +1,8 @@
 import { useEffect, useReducer } from "react";
-import { subjectOfferingService } from "@features/academic/subject-offering/subject-offering.service";
+
+import {
+    subjectOfferingService
+} from "@features/academic/subject-offering/subject-offering.service";
 
 interface Option { label: string; value: string; }
 

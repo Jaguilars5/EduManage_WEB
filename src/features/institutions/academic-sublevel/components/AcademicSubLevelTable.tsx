@@ -1,15 +1,14 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
+
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
   AcademicSubLevelListParamsT,
@@ -159,8 +158,8 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -170,22 +169,14 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
           placeholder="Filtrar subniveles..."
         />
         <CustomSelect
-          name="ordering"
-          label=""
-          placeholder="Ordenar por"
-          value={ordering}
-          options={OrderingOptions}
-          onChange={(option) =>
-            handleOrdering(option.value as AcademicSubLevelOrderingT)
-          }
-          className={filterSelectClassname}
-        />
-        <CustomSelect
           name="academic_level"
           label=""
           placeholder="Nivel"
           value={academicLevel ?? ""}
-          options={academicLevelOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...academicLevelOptions,
+          ]}
           onChange={(option) =>
             handleAcademicLevelChange(option.value as number)
           }
@@ -197,10 +188,22 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
           placeholder="Estado"
           value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
           options={[
+            { label: "Todos", value: "" },
             { label: "Activos", value: "true" },
             { label: "Inactivos", value: "false" },
           ]}
           onChange={(option) => handleIsActiveChange(option.value as string)}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="ordering"
+          label=""
+          placeholder="Ordenar por"
+          value={ordering}
+          options={OrderingOptions}
+          onChange={(option) =>
+            handleOrdering(option.value as AcademicSubLevelOrderingT)
+          }
           className={filterSelectClassname}
         />
       </div>
@@ -221,7 +224,7 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
             <button
               type="button"
               onClick={() => onView(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted transition-colors"
               title="Ver"
             >
               <Eye className="size-4" />
@@ -230,7 +233,7 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(s)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 hover:bg-slate-100"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted hover:bg-muted transition-colors"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -240,7 +243,7 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
               <button
                 type="button"
                 onClick={() => onDelete(s)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 hover:bg-red-50"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 hover:bg-danger-bg transition-colors"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

@@ -1,11 +1,11 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
+import { SCHOOL_YEAR_ENDPOINTS } from "./school-year.constants";
+
 import type {
   PaginatedData,
   ResponseApi,
 } from "@shared/types/api.response.types";
-
-import { SCHOOL_YEAR_ENDPOINTS } from "./school-year.constants";
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 import type {
@@ -42,6 +42,7 @@ class SchoolYearService implements SchoolYearServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
+            .filter(([, value]) => value !== undefined && value !== null)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

@@ -1,7 +1,9 @@
-import { publicRoutes } from "@app/routes.config";
-import { Layout } from "@shared/components/Layout/Layout";
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
+
+import { publicRoutes } from "@app/routes.config";
+import { Layout } from "@shared/components/Layout/Layout";
+
 import { useAllowedRoutes } from "../../shared/hooks/useAllowedRoutes";
 import { PrivateRoute } from "./PrivateRoute";
 import { PublicRoute } from "./PublicRoute";

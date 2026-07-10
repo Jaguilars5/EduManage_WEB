@@ -1,6 +1,8 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
+
 import { REPRESENTADOS_ENDPOINT } from "./representative.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
 import type {
   RepresentadoRawT,
   RepresentadoT,
@@ -20,6 +22,7 @@ function mapRepresentado(raw: RepresentadoRawT): RepresentadoT | null {
     studentId,
     name: name || `Estudiante #${studentId}`,
     sectionName: raw.section_name ?? null,
+    sectionId: raw.section ?? raw.section_id ?? null,
   };
 }
 

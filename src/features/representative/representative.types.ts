@@ -2,6 +2,7 @@ export interface RepresentadoT {
   studentId: number;
   name: string;
   sectionName: string | null;
+  sectionId: number | null;
 }
 
 /**
@@ -18,6 +19,8 @@ export interface RepresentadoRawT {
   name?: string;
   names?: string;
   last_names?: string;
+  section?: number;
+  section_id?: number;
   section_name?: string | null;
 }
 

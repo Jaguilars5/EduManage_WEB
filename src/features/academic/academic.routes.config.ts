@@ -5,13 +5,12 @@ import { ACADEMIC_PERIOD_PERMISSIONS } from "@features/academic/academic-period"
 import { SUBJECT_PERMISSIONS } from "@features/academic/subject";
 import { SUBJECT_ACADEMIC_CONFIG_PERMISSIONS } from "@features/academic/subject-academic-config";
 import { SUBJECT_OFFERING_PERMISSIONS } from "@features/academic/subject-offering";
-import { TEACHER_SUBJECT_SECTION_PERMISSIONS } from "@features/academic/teacher-subject-section";
+import { CLASS_SCHEDULE_PERMISSIONS } from "@features/academic/class-schedule";
 import { UserRoleEnum } from "@features/auth";
-
+import { STUDENT_ROUTES } from "@features/student/student.routes";
 import { TEACHER_ROUTES } from "@features/teacher/teacher.routes";
 
 import { ACADEMIC_ROUTES } from "./academic.routes";
-import { CLASS_SCHEDULE_PERMISSIONS } from "./class-schedule";
 import { PERIOD_TYPE_PERMISSIONS } from "./period-types";
 
 import type { RoutesConfigItem } from "@app/routes.config";
@@ -24,7 +23,7 @@ export const academicRoutes: RoutesConfigItem[] = [
     title: "Académico",
     order: 3,
     permission: [SUBJECT_PERMISSIONS.GET],
-    roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
+    roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER, UserRoleEnum.STUDENT],
     children: [
       {
         key: "period-types",
@@ -99,35 +98,6 @@ export const academicRoutes: RoutesConfigItem[] = [
       },
 
       {
-        key: "teacher-subject-sections",
-        path: ACADEMIC_ROUTES.TEACHER_SUBJECT_SECTIONS,
-        element: lazy(
-          () =>
-            import("@features/academic/teacher-subject-section/TeacherSubjectSectionPage"),
-        ),
-        permission: [TEACHER_SUBJECT_SECTION_PERMISSIONS.GET],
-        roles: [UserRoleEnum.DIRECTOR],
-        title: "Asignacion Docente",
-        isVisibleInNavbar: true,
-        icon: null,
-        order: 6,
-      },
-
-      {
-        key: "class-schedules",
-        path: ACADEMIC_ROUTES.CLASS_SCHEDULES,
-        element: lazy(
-          () =>
-            import("@features/academic/class-schedule/ClassSchedulePage"),
-        ),
-        permission: [CLASS_SCHEDULE_PERMISSIONS.GET],
-        roles: [UserRoleEnum.DIRECTOR],
-        title: "Horarios",
-        isVisibleInNavbar: true,
-        icon: null,
-        order: 7,
-      },
-      {
         key: "teacher-schedule",
         path: TEACHER_ROUTES.SCHEDULE,
         element: lazy(() => import("@features/teacher/TeacherSchedulePage")),
@@ -137,6 +107,17 @@ export const academicRoutes: RoutesConfigItem[] = [
         isVisibleInNavbar: true,
         icon: null,
         order: 8,
+      },
+      {
+        key: "student-schedule",
+        path: STUDENT_ROUTES.SCHEDULE,
+        element: lazy(() => import("@features/student/StudentSchedulePage")),
+        permission: [],
+        roles: [UserRoleEnum.STUDENT],
+        title: "Mi Horario",
+        isVisibleInNavbar: true,
+        icon: null,
+        order: 9,
       },
     ],
   },

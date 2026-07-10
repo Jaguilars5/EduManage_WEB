@@ -1,4 +1,7 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { PERIOD_TYPE_ENDPOINTS } from "./period-types.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
@@ -7,7 +10,6 @@ import type {
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { PERIOD_TYPE_ENDPOINTS } from "./period-types.constants";
 import type {
   PeriodTypeCreateParamsT,
   PeriodTypeDeleteParamsT,

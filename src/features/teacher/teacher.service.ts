@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
-import type { ResponseApi } from "@shared/types/api.response.types";
 
 import { TEACHER_ENDPOINTS } from "./teacher.constants";
+
+import type { ResponseApi } from "@shared/types/api.response.types";
+
 import type { ScheduleEntryT, TeacherServiceT } from "./teacher.types";
 
 interface RawScheduleEntry {

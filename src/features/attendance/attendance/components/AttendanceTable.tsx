@@ -1,3 +1,4 @@
+import { format as fechaFormat } from "fecha";
 import { Eye, Pencil } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -7,10 +8,12 @@ import {
   tableColumnsClassname,
   tableFirstColumnClassname,
 } from "@app/styles/styles";
-import { format as fechaFormat } from "fecha";
+import { DAY_OF_WEEK_OPTIONS } from "@features/academic/class-schedule/class-schedule.constants";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
+
+import { useTeacherSubjectSectionOptions } from "../hooks/useTeacherSubjectSectionOptions";
 
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -48,9 +51,20 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [ordering, setOrdering] = useState<AttendanceOrderingT>("-attendance_date");
-  const [hasSearched, setHasSearched] = useState(false);
+  const [ordering, setOrdering] =
+    useState<AttendanceOrderingT>("-attendance_date");
+  const [subjectFilter, setSubjectFilter] = useState<number | 0>(0);
+  const [scheduleFilter, setScheduleFilter] = useState<number | 0>(0);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const { teacherSubjectSectionOptions } = useTeacherSubjectSectionOptions();
+
+  const buildFilters = useCallback((): AttendanceListParamsT["filters"] => {
+    const f: AttendanceListParamsT["filters"] = {};
+    if (subjectFilter) f.teacher_subject_section = subjectFilter;
+    if (scheduleFilter) f.day_of_week = scheduleFilter;
+    return Object.keys(f).length > 0 ? f : undefined;
+  }, [subjectFilter, scheduleFilter]);
 
   const fetchData = useCallback(
     (params?: AttendanceListParamsT) => {
@@ -68,25 +82,71 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
       const value = e.target.value;
       setSearch(value);
       setPage(1);
-      setHasSearched(true);
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
-        fetchData({ page: 1, pageSize, search: value || undefined });
+        fetchData({
+          page: 1,
+          pageSize,
+          search: value || undefined,
+          filters: buildFilters(),
+        });
       }, 400);
     },
-    [fetchData, pageSize],
+    [fetchData, pageSize, buildFilters],
   );
 
   const handleOrdering = useCallback(
     (value: AttendanceOrderingT) => {
       setOrdering(value);
       setPage(1);
-      fetchData({ page: 1, pageSize, ordering: value });
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering: value,
+        filters: buildFilters(),
+      });
     },
-    [fetchData, pageSize],
+    [fetchData, pageSize, buildFilters],
+  );
+
+  const handleSubjectFilterChange = useCallback(
+    (value: number) => {
+      setSubjectFilter(value);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          teacher_subject_section: value || undefined,
+          day_of_week: scheduleFilter || undefined,
+        },
+      });
+    },
+    [fetchData, pageSize, ordering, search, scheduleFilter],
+  );
+
+  const handleScheduleFilterChange = useCallback(
+    (value: number) => {
+      setScheduleFilter(value);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        ordering,
+        search: search || undefined,
+        filters: {
+          teacher_subject_section: subjectFilter || undefined,
+          day_of_week: value || undefined,
+        },
+      });
+    },
+    [fetchData, pageSize, ordering, search, subjectFilter],
   );
 
   const hasNextPage = totalCount > page * pageSize;
+  const hasFilters = !!(search || subjectFilter || scheduleFilter);
 
   const columns: TableColumnProps<AttendanceT>[] = [
     {
@@ -101,7 +161,8 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
       className: tableColumnsClassname,
       render: (s) => (
         <span>
-          {fechaFormat(new Date(s.attendance_date), "DD/MM/YYYY") || s.attendance_date}
+          {fechaFormat(new Date(s.attendance_date), "DD/MM/YYYY") ||
+            s.attendance_date}
         </span>
       ),
     },
@@ -128,8 +189,8 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/50 px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -137,6 +198,31 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar asistencias..."
+        />
+        <CustomSelect
+          name="filter-subject"
+          label=""
+          placeholder="Todas las materias"
+          value={subjectFilter || ""}
+          options={[
+            { label: "Todas", value: "" },
+            ...teacherSubjectSectionOptions,
+          ]}
+          onChange={(option) =>
+            handleSubjectFilterChange(option.value ? Number(option.value) : 0)
+          }
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-schedule"
+          label=""
+          placeholder="Todos los horarios"
+          value={scheduleFilter || ""}
+          options={[{ label: "Todas", value: "" }, ...DAY_OF_WEEK_OPTIONS]}
+          onChange={(option) =>
+            handleScheduleFilterChange(option.value ? Number(option.value) : 0)
+          }
+          className={filterSelectClassname}
         />
         <CustomSelect
           name="ordering"
@@ -156,7 +242,7 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
         columns={columns}
         isLoading={isLoading && attendances.length === 0}
         emptyMessage={
-          hasSearched
+          hasFilters
             ? "No se encontraron asistencias con los filtros aplicados"
             : "No se encontraron asistencias"
         }
@@ -168,7 +254,7 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
             <button
               type="button"
               onClick={() => onView(s)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
               title="Ver detalle"
             >
               <Eye className="size-4" />
@@ -177,7 +263,7 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(s)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -195,12 +281,24 @@ export const AttendanceTable: React.FC<AttendanceTableProps> = ({
         hasNextPage={hasNextPage}
         onPageChange={(newPage) => {
           setPage(newPage);
-          fetchData({ page: newPage, pageSize });
+          fetchData({
+            page: newPage,
+            pageSize,
+            ordering,
+            search: search || undefined,
+            filters: buildFilters(),
+          });
         }}
         onPageSizeChange={(newSize) => {
           setPageSize(newSize);
           setPage(1);
-          fetchData({ page: 1, pageSize: newSize });
+          fetchData({
+            page: 1,
+            pageSize: newSize,
+            ordering,
+            search: search || undefined,
+            filters: buildFilters(),
+          });
         }}
       />
     </div>

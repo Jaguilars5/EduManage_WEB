@@ -169,14 +169,12 @@ export function canEditAttendanceStatus(
   return { allowed: true, reason: null };
 }
 
-export function isAttendanceStatusChanging(
-  entry: {
-    originalAttendanceStatusId: number | null;
-    attendanceStatusId: number | null;
-    absenceTypeId: number | null;
-    originalAbsenceTypeId: number | null;
-  },
-): boolean {
+export function isAttendanceStatusChanging(entry: {
+  originalAttendanceStatusId: number | null;
+  attendanceStatusId: number | null;
+  absenceTypeId: number | null;
+  originalAbsenceTypeId: number | null;
+}): boolean {
   if (entry.attendanceStatusId !== entry.originalAttendanceStatusId) {
     return true;
   }

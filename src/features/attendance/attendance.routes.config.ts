@@ -1,10 +1,10 @@
 import { ClipboardList } from "lucide-react";
 import { lazy } from "react";
 
-import { UserRoleEnum } from "@features/auth";
+import { ABSENCE_TYPE_PERMISSIONS } from "@features/attendance/absence-type";
 import { ATTENDANCE_PERMISSIONS } from "@features/attendance/attendance";
 import { ATTENDANCE_STATUS_PERMISSIONS } from "@features/attendance/attendance-status";
-import { ABSENCE_TYPE_PERMISSIONS } from "@features/attendance/absence-type";
+import { UserRoleEnum } from "@features/auth";
 import { STUDENT_ROUTES } from "@features/student/student.routes";
 
 import { ATTENDANCE_ROUTES } from "./attendance.routes";
@@ -19,7 +19,12 @@ export const attendanceRoutes: RoutesConfigItem[] = [
     title: "Asistencia",
     order: 7,
     permission: [ATTENDANCE_STATUS_PERMISSIONS.GET],
-    roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER, UserRoleEnum.COUNSELOR, UserRoleEnum.STUDENT],
+    roles: [
+      UserRoleEnum.DIRECTOR,
+      UserRoleEnum.TEACHER,
+      UserRoleEnum.COUNSELOR,
+      UserRoleEnum.STUDENT,
+    ],
     children: [
       {
         key: "take-attendance",
@@ -39,8 +44,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         key: "attendance-summary",
         path: ATTENDANCE_ROUTES.ATTENDANCE_SUMMARY,
         element: lazy(
-          () =>
-            import("@features/attendance/attendance/AttendanceSummaryPage"),
+          () => import("@features/attendance/attendance/AttendanceSummaryPage"),
         ),
         permission: [ATTENDANCE_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.COUNSELOR],
@@ -53,8 +57,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         key: "attendances",
         path: ATTENDANCE_ROUTES.ATTENDANCES,
         element: lazy(
-          () =>
-            import("@features/attendance/attendance/AttendancePage"),
+          () => import("@features/attendance/attendance/AttendancePage"),
         ),
         permission: [ATTENDANCE_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.COUNSELOR],
@@ -81,8 +84,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         key: "absence-types",
         path: ATTENDANCE_ROUTES.ABSENCE_TYPES,
         element: lazy(
-          () =>
-            import("@features/attendance/absence-type/AbsenceTypePage"),
+          () => import("@features/attendance/absence-type/AbsenceTypePage"),
         ),
         permission: [ABSENCE_TYPE_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
@@ -94,9 +96,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
       {
         key: "student-attendance",
         path: STUDENT_ROUTES.ATTENDANCE,
-        element: lazy(
-          () => import("@features/student/StudentAttendancePage"),
-        ),
+        element: lazy(() => import("@features/student/StudentAttendancePage")),
         permission: [],
         roles: [UserRoleEnum.STUDENT],
         title: "Mi Asistencia",

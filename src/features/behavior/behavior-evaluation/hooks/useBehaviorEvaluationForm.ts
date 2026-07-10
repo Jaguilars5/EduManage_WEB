@@ -1,7 +1,12 @@
 import { useCallback, useState } from "react";
+
 import { unwrapMutation } from "@shared/utils/validationErrors";
+
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
-import type { BehaviorEvaluationT, BehaviorEvaluationFormValues } from "../behavior-evaluation.types";
+import type {
+  BehaviorEvaluationFormValues,
+  BehaviorEvaluationT,
+} from "../behavior-evaluation.types";
 import type { useBehaviorEvaluationController } from "./useBehaviorEvaluationController";
 
 export type BEControllerT = ReturnType<typeof useBehaviorEvaluationController>;
@@ -36,7 +41,10 @@ export const useBehaviorEvaluationForm = ({ update }: UseFormArgs) => {
       if (!editing) return;
       const { final_scale, override_reason, general_observation } = values;
       const response = await unwrapMutation(
-        { id: editing.id, data: { final_scale, override_reason, general_observation } },
+        {
+          id: editing.id,
+          data: { final_scale, override_reason, general_observation },
+        },
         update,
       );
       if (response.ok) {

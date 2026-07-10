@@ -1,9 +1,13 @@
 import { useEffect, useReducer } from "react";
 
+import {
+    teacherSubjectSectionService
+} from "@features/academic/teacher-subject-section/teacher-subject-section.service";
 import { UserRoleEnum } from "@features/auth";
 import { selectAuthUser } from "@features/auth/auth.slice";
-import { teacherSubjectSectionService } from "@features/academic/teacher-subject-section/teacher-subject-section.service";
-import { evaluativeActivityService } from "@features/grading/evaluative-activities/evaluative-activities.service";
+import {
+    evaluativeActivityService
+} from "@features/grading/evaluative-activities/evaluative-activities.service";
 import { useAppSelector } from "@shared/redux/hooks";
 
 import type { TeacherSubjectSectionListParamsT } from "@features/academic/teacher-subject-section/teacher-subject-section.types";

@@ -1,4 +1,7 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { SUBJECT_ENDPOINTS } from "./subject.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
@@ -7,7 +10,6 @@ import type {
 
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { SUBJECT_ENDPOINTS } from "./subject.constants";
 import type {
   SubjectCreateParamsT,
   SubjectDeleteParamsT,

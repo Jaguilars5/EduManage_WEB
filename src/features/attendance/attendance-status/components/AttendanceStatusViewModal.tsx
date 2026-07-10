@@ -2,30 +2,52 @@ import { BookOpen, FileText, X } from "lucide-react";
 import { useEffect, useReducer } from "react";
 
 import { DetailRow } from "@shared/components/DetailRow";
+
 import { attendanceStatusService } from "../attendance-status.service";
 
 import type { AttendanceStatusT } from "../attendance-status.types";
 
-interface State { data: AttendanceStatusT | null; loading: boolean; error: string | null; }
-type Action = { type: "loading" } | { type: "success"; data: AttendanceStatusT } | { type: "error"; error: string };
+interface State {
+  data: AttendanceStatusT | null;
+  loading: boolean;
+  error: string | null;
+}
+type Action =
+  | { type: "loading" }
+  | { type: "success"; data: AttendanceStatusT }
+  | { type: "error"; error: string };
 
 function reducer(_state: State, action: Action): State {
   switch (action.type) {
-    case "loading": return { data: null, loading: true, error: null };
-    case "success": return { data: action.data, loading: false, error: null };
-    case "error": return { data: null, loading: false, error: action.error };
+    case "loading":
+      return { data: null, loading: true, error: null };
+    case "success":
+      return { data: action.data, loading: false, error: null };
+    case "error":
+      return { data: null, loading: false, error: action.error };
   }
 }
 
-interface AttendanceStatusViewModalProps { isOpen: boolean; attendanceStatusId: number | null; onClose: () => void; }
+interface AttendanceStatusViewModalProps {
+  isOpen: boolean;
+  attendanceStatusId: number | null;
+  onClose: () => void;
+}
 
-export const AttendanceStatusViewModal: React.FC<AttendanceStatusViewModalProps> = ({ isOpen, attendanceStatusId, onClose }) => {
-  const [state, dispatch] = useReducer(reducer, { data: null, loading: false, error: null });
+export const AttendanceStatusViewModal: React.FC<
+  AttendanceStatusViewModalProps
+> = ({ isOpen, attendanceStatusId, onClose }) => {
+  const [state, dispatch] = useReducer(reducer, {
+    data: null,
+    loading: false,
+    error: null,
+  });
 
   useEffect(() => {
     if (isOpen && attendanceStatusId !== null) {
       dispatch({ type: "loading" });
-      attendanceStatusService.get({ id: attendanceStatusId })
+      attendanceStatusService
+        .get({ id: attendanceStatusId })
         .then((data) => dispatch({ type: "success", data }))
         .catch((err: Error) => dispatch({ type: "error", error: err.message }));
     }
@@ -36,37 +58,78 @@ export const AttendanceStatusViewModal: React.FC<AttendanceStatusViewModalProps>
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div className="relative w-full max-w-lg animate-slide-up overflow-hidden rounded-xl bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">Detalle de Estado de Asistencia</h3>
-            <p className="mt-0.5 text-sm text-slate-500">Información del estado de asistencia</p>
+            <h3 className="text-lg font-semibold text-text">
+              Detalle de Estado de Asistencia
+            </h3>
+            <p className="mt-0.5 text-sm text-text-secondary">
+              Información del estado de asistencia
+            </p>
           </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"><X className="size-5" /></button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-muted hover:text-text-secondary"
+          >
+            <X className="size-5" />
+          </button>
         </div>
 
         <div className="space-y-5 p-6">
           {state.loading && (
             <div className="flex animate-pulse flex-col gap-4 py-4">
-              {[1, 2].map((i) => (<div key={i} className="flex items-start gap-3"><div className="size-9 rounded-lg bg-slate-100" /><div className="flex-1 space-y-2"><div className="h-3 w-20 rounded bg-slate-100" /><div className="h-4 w-48 rounded bg-slate-100" /></div></div>))}
+              {[1, 2].map((i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <div className="size-9 rounded-lg bg-muted" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3 w-20 rounded bg-muted" />
+                    <div className="h-4 w-48 rounded bg-muted" />
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
           {state.error && (
-            <div className="flex items-center gap-2.5 rounded-lg bg-red-50 p-4 text-sm text-red-600"><X className="size-4 shrink-0" />{state.error}</div>
+            <div className="flex items-center gap-2.5 rounded-lg bg-danger-bg p-4 text-sm text-danger">
+              <X className="size-4 shrink-0" />
+              {state.error}
+            </div>
           )}
 
           {state.data && (
             <div className="space-y-5">
-              <DetailRow icon={<BookOpen className="size-4" />} label="Nombre" value={state.data.name} />
-              <DetailRow icon={<FileText className="size-4" />} label="Código" value={state.data.code} />
-              <DetailRow icon={<FileText className="size-4" />} label="Descripción" value={state.data.description || "Sin descripción"} />
+              <DetailRow
+                icon={<BookOpen className="size-4" />}
+                label="Nombre"
+                value={state.data.name}
+              />
+              <DetailRow
+                icon={<FileText className="size-4" />}
+                label="Código"
+                value={state.data.code}
+              />
+              <DetailRow
+                icon={<FileText className="size-4" />}
+                label="Descripción"
+                value={state.data.description || "Sin descripción"}
+              />
               <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><span className="size-2 rounded-full bg-current" /></span>
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-text-secondary">
+                  <span className="size-2 rounded-full bg-current" />
+                </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Estado</p>
-                  <span className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium ${state.data.is_active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
-                    <span className={`size-1.5 rounded-full ${state.data.is_active ? "bg-emerald-500" : "bg-slate-400"}`} />
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                    Estado
+                  </p>
+                  <span
+                    className={`mt-1 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium ${state.data.is_active ? "bg-success-bg text-success" : "bg-muted text-text-secondary"}`}
+                  >
+                    <span
+                      className={`size-1.5 rounded-full ${state.data.is_active ? "bg-success" : "bg-text-muted"}`}
+                    />
                     {state.data.is_active ? "Activo" : "Inactivo"}
                   </span>
                 </div>
@@ -75,8 +138,14 @@ export const AttendanceStatusViewModal: React.FC<AttendanceStatusViewModalProps>
           )}
         </div>
 
-        <div className="flex items-center justify-end border-t border-slate-200 px-6 py-4">
-          <button type="button" onClick={onClose} className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cerrar</button>
+        <div className="flex items-center justify-end border-t border-border px-6 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-secondary shadow-sm transition-colors hover:bg-muted"
+          >
+            Cerrar
+          </button>
         </div>
       </div>
     </div>

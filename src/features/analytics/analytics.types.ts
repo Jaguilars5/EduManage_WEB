@@ -42,6 +42,20 @@ export interface EnrollmentTrendPointT {
   count: number;
 }
 
+export interface SchoolYearEnrollmentT {
+  school_year_id: number;
+  start_date: string;
+  end_date: string;
+  name: string;
+  total_enrollments: number;
+}
+
+export interface CumulativeEnrollmentPointT {
+  date: string;
+  cumulative_count: number;
+  month: string;
+}
+
 export interface EarlyAlertT {
   id: number;
   enrollment: number;
@@ -69,6 +83,11 @@ export interface SectionSummaryT {
   risk_distribution: RiskDistributionT;
 }
 
+export interface FeatureImportanceT {
+  feature: string;
+  importance: number;
+}
+
 export interface StudentRiskScoreT {
   id: number;
   enrollment: number;
@@ -80,6 +99,7 @@ export interface StudentRiskScoreT {
   model_version: string;
   calculated_at: string;
   risk_factors: StudentRiskFactorT[];
+  feature_importances: FeatureImportanceT[] | null;
 }
 
 export interface StudentRiskFactorT {
@@ -171,12 +191,167 @@ export interface CalculateRiskParamsT {
   academic_period_id: number;
 }
 
+export interface FailingSubjectT {
+  subject: string;
+  fail_count: number;
+  total: number;
+  fail_rate: number;
+}
+
+export interface UnattendedAlertsSummaryT {
+  critical: number;
+  high: number;
+  medium: number;
+  low: number;
+}
+
+export interface DecliningStudentT {
+  student_id: number;
+  student_name: string;
+  grade_trend_slope: number;
+  section: string;
+}
+
+export interface NearThresholdT {
+  yellow_to_red: StudentAtRiskT[];
+  green_to_yellow: StudentAtRiskT[];
+}
+
+export interface RiskFactorBreakdownT {
+  factor: string;
+  avg_weight: number;
+}
+
+export interface RecentIncidentT {
+  id: number;
+  student_name: string;
+  incident_type: string;
+  severity: string;
+  incident_date: string;
+  family_notified: boolean;
+}
+
+export interface SpecialNeedsGapT {
+  with_needs: {
+    count: number;
+    fail_rate: number;
+    avg_formative: number;
+  };
+  without_needs: {
+    count: number;
+    fail_rate: number;
+    avg_formative: number;
+  };
+  fail_rate_gap: number;
+}
+
+export interface CriticalAlertT {
+  id: number;
+  enrollment_name: string;
+  description: string;
+  urgency_level: UrgencyLevelT | null;
+  section: string;
+  detected_at: string;
+}
+
+export interface DirectorDashboardParamsT {
+  period_id: number;
+  school_year_id?: number;
+  include_risk_by_city?: boolean;
+  include_risk_by_parish?: boolean;
+  include_special_needs_gap?: boolean;
+}
+
+export interface DirectorDashboardResponseT {
+  period_id: number;
+  total_students: number;
+  attendance_rate_avg: number;
+  formative_avg: number;
+  summative_avg: number;
+  failing_count: number;
+  risk_distribution: RiskDistributionT;
+  active_alerts: number;
+  avg_severe_incidents: number;
+  risk_by_grade: RiskDistributionByGradeT;
+  enrollment_trend: EnrollmentTrendPointT[];
+  failing_subjects: FailingSubjectT[];
+  unattended_alerts_summary: UnattendedAlertsSummaryT;
+  risk_factor_breakdown: RiskFactorBreakdownT[];
+  declining_students: DecliningStudentT[];
+  near_threshold: NearThresholdT;
+  critical_alerts: CriticalAlertT[];
+  recent_incidents: RecentIncidentT[];
+  risk_by_city?: RiskDistributionByGradeT;
+  risk_by_parish?: RiskDistributionByGradeT;
+  special_needs_gap?: SpecialNeedsGapT;
+}
+
+export interface TeacherDashboardParamsT {
+  period_id: number;
+}
+
+export interface SectionPerformanceT {
+  section_id: number;
+  section_name: string;
+  subject: string;
+  total_students: number;
+  attendance_rate_avg: number;
+  formative_avg: number;
+  risk_distribution: RiskDistributionT;
+  pending_grading: number;
+}
+
+export interface PendingGradingT {
+  activity_id: number;
+  title: string;
+  section_name: string;
+  subject: string;
+  total_students: number;
+  graded: number;
+  pending: number;
+  due_date: string;
+}
+
+export interface UpcomingActivityT {
+  activity_id: number;
+  title: string;
+  type: string;
+  section_name: string;
+  subject: string;
+  due_date: string;
+}
+
+export interface StudentNearThresholdT {
+  student_id: number;
+  student_name: string;
+  risk_score: number;
+  risk_label: RiskLabelT;
+  section: string;
+}
+
+export interface TeacherDashboardResponseT {
+  total_students: number;
+  attendance_rate_avg: number;
+  formative_avg: number;
+  active_alerts: number;
+  courses_count: number;
+  sections_performance: SectionPerformanceT[];
+  pending_grading: PendingGradingT[];
+  upcoming_activities: UpcomingActivityT[];
+  risk_distribution: RiskDistributionT;
+  declining_students: DecliningStudentT[];
+  critical_alerts: CriticalAlertT[];
+  students_near_threshold: StudentNearThresholdT[];
+}
+
 export interface AnalyticsServiceT {
   getOverview(params: DashboardOverviewParamsT): Promise<DashboardOverviewT>;
   getRiskDistribution(params: DashboardOverviewParamsT): Promise<RiskDistributionByGradeT>;
   getStudentsAtRisk(params: StudentsAtRiskParamsT): Promise<StudentAtRiskT[]>;
   getSectionSummary(params: SectionSummaryParamsT): Promise<SectionSummaryT>;
   getEnrollmentTrend(params?: EnrollmentTrendParamsT): Promise<EnrollmentTrendPointT[]>;
+  getDirectorDashboard(params: DirectorDashboardParamsT): Promise<DirectorDashboardResponseT>;
+  getTeacherDashboard(params: TeacherDashboardParamsT): Promise<TeacherDashboardResponseT>;
   listEarlyAlerts(params?: EarlyAlertListParamsT): Promise<EarlyAlertT[]>;
   listRiskScores(params?: RiskScoreListParamsT): Promise<{ results: StudentRiskScoreT[]; count: number }>;
   getRiskScore(id: number): Promise<StudentRiskScoreT>;

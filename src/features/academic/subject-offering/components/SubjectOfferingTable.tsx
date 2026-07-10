@@ -2,10 +2,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-  filterSelectClassname,
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
@@ -187,14 +184,9 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
 
   const columns: TableColumnProps<SubjectOfferingT>[] = [
     {
-      key: "school_year_name",
-      label: "Ano Escolar",
-      className: tableFirstColumnClassname,
-    },
-    {
       key: "section_name",
-      label: "Seccion",
-      className: tableColumnsClassname,
+      label: "Paralelo",
+      className: tableFirstColumnClassname,
     },
     {
       key: "subject_academic_config_name",
@@ -215,8 +207,8 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
   ];
 
   return (
-    <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+    <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
         <SearchInput
           name="search"
           type="text"
@@ -231,7 +223,10 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
           label=""
           placeholder="Año escolar"
           value={schoolYear ? String(schoolYear) : ""}
-          options={schoolYearOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...schoolYearOptions,
+          ]}
           onChange={(option) =>
             handleSchoolYearChange(
               option.value ? Number(option.value) : undefined,
@@ -245,7 +240,10 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
           label=""
           placeholder="Sección"
           value={section ? String(section) : ""}
-          options={sectionOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...sectionOptions,
+          ]}
           onChange={(option) =>
             handleSectionChange(option.value ? Number(option.value) : undefined)
           }
@@ -257,7 +255,10 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
           label=""
           placeholder="Configuración"
           value={subjectAcademicConfig ? String(subjectAcademicConfig) : ""}
-          options={subjectAcademicConfigOptions}
+          options={[
+            { label: "Todos", value: "" },
+            ...subjectAcademicConfigOptions,
+          ]}
           onChange={(option) =>
             handleSubjectAcademicConfigChange(
               option.value ? Number(option.value) : undefined,
@@ -296,7 +297,7 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
             <button
               type="button"
               onClick={() => onView(offering)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text"
               title="Ver detalle"
             >
               <Eye className="size-4" />
@@ -305,7 +306,7 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(offering)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-text-muted transition-colors hover:bg-muted hover:text-text"
                 title="Editar"
               >
                 <Pencil className="size-4" />
@@ -315,7 +316,7 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
               <button
                 type="button"
                 onClick={() => onDelete(offering)}
-                className="inline-flex items-center justify-center rounded-md p-2 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                className="inline-flex items-center justify-center rounded-md p-2 text-danger/50 transition-colors hover:bg-danger-bg hover:text-danger"
                 title="Desactivar"
               >
                 <Trash2 className="size-4" />

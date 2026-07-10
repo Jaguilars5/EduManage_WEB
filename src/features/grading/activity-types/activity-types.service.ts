@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ACTIVITY_TYPES_ENDPOINTS } from "./activity-types.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { ACTIVITY_TYPES_ENDPOINTS } from "./activity-types.constants";
 import type {
   ActivityTypeCreateParamsT,
   ActivityTypeDeleteParamsT,

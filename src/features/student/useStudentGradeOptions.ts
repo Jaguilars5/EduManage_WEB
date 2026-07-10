@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
+import {
+    subjectOfferingService
+} from "@features/academic/subject-offering/subject-offering.service";
 import { activityTypeService } from "@features/grading/activity-types/activity-types.service";
-import { subjectOfferingService } from "@features/academic/subject-offering/subject-offering.service";
 import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
 
 interface Option {

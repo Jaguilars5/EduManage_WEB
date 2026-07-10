@@ -1,8 +1,10 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { TEACHER_SUBJECT_SECTION_ENDPOINTS } from "./teacher-subject-section.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
 
-import { TEACHER_SUBJECT_SECTION_ENDPOINTS } from "./teacher-subject-section.constants";
 import type {
   TeacherSubjectSectionCreateDataT,
   TeacherSubjectSectionDeleteParamsT,
@@ -28,7 +30,7 @@ class TeacherSubjectSectionService implements TeacherSubjectSectionServiceT {
         : "";
       const filters = params?.filters ?? {};
       const filterKeys = Object.entries(filters).filter(
-        ([, value]) => value !== undefined && value !== null,
+        ([, value]) => value !== undefined && value !== null && value !== 0,
       ) as [string, string | number | boolean][];
       const filterQuery = filterKeys
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)

@@ -1,10 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { CONDUCT_INCIDENT_ENDPOINTS } from "./conduct-incident.constants";
+
 import type {
   PaginatedData,
   PaginatedResult,
   ResponseApi,
 } from "@shared/types/api.response.types";
-import { CONDUCT_INCIDENT_ENDPOINTS } from "./conduct-incident.constants";
 import type {
   ConductIncidentCreateParamsT,
   ConductIncidentGetParamsT,
@@ -29,7 +31,10 @@ class ConductIncidentService implements ConductIncidentServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
-            .filter(([, value]) => value !== undefined && value !== null)
+            .filter(
+              ([, value]) =>
+                value !== undefined && value !== null && value !== 0,
+            )
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

@@ -1,7 +1,12 @@
-import { enrollmentService } from "@features/students/enrollments/enrollments.service";
-import { evaluativeActivityService } from "@features/grading/evaluative-activities/evaluative-activities.service";
-import { qualitativeScaleService } from "@features/grading/qualitative-scales/qualitative-scales.service";
 import { useEffect, useReducer } from "react";
+
+import {
+    evaluativeActivityService
+} from "@features/grading/evaluative-activities/evaluative-activities.service";
+import {
+    qualitativeScaleService
+} from "@features/grading/qualitative-scales/qualitative-scales.service";
+import { enrollmentService } from "@features/students/enrollments/enrollments.service";
 
 interface Option {
   label: string;
@@ -65,7 +70,7 @@ export const useStudentNoteOptions = () => {
       evaluativeActivityService.list({ page: 1, pageSize: 100 }),
       qualitativeScaleService.list({ page: 1, pageSize: 100 }),
     ])
-      .then(([enrollments, evaluativeActivities, { items: qualitativeScales }]) => {
+      .then(([{ items: enrollments }, evaluativeActivities, { items: qualitativeScales }]) => {
         if (cancelled) return;
         dispatch({
           type: "success",

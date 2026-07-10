@@ -1,18 +1,12 @@
 import {
-  tableClassname,
-  tableColumnsClassname,
-  tableFirstColumnClassname,
+    tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
 import { CustomTable } from "@shared/components/Table";
 
+import { canEditStudentScore, clampNumericScore, getNumericScoreError } from "../gradebook.utils";
+
 import type { TableColumnProps } from "@shared/components/Table";
 import type { GradeRosterEntryT, GradingContextT } from "../gradebook.types";
-import {
-  canEditStudentScore,
-  clampNumericScore,
-  getNumericScoreError,
-} from "../gradebook.utils";
-
 interface GradeScoreInputProps {
   entry: GradeRosterEntryT;
   maxScore: number | null;
@@ -75,14 +69,14 @@ const GradeScoreInput: React.FC<GradeScoreInputProps> = ({
         disabled={disabled}
         title={disabled ? (reason ?? undefined) : undefined}
         aria-invalid={error ? true : undefined}
-        className={`block w-24 rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 ${
+        className={`block w-24 rounded-lg border bg-surface px-3 py-2 text-sm text-text shadow-sm transition focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-muted disabled:text-text-secondary ${
           error
-            ? "border-red-400 focus:border-red-500 focus:ring-red-400"
-            : "border-slate-300 focus:border-primary focus:ring-primary"
+            ? "border-danger/50 focus:border-danger focus:ring-danger/50"
+            : "border-border focus:border-primary focus:ring-primary"
         }`}
       />
       {error && (
-        <p className="mt-1 max-w-48 text-xs text-red-500" role="alert">
+        <p className="mt-1 max-w-48 text-xs text-danger" role="alert">
           {error}
         </p>
       )}
@@ -111,7 +105,7 @@ export const GradebookRoster: React.FC<GradebookRosterProps> = ({
       label: "#",
       className: {
         th: `w-12 ${tableFirstColumnClassname.th}`,
-        td: "w-12 py-3 pl-4 pr-3 text-sm text-slate-500",
+        td: "w-12 py-3 pl-4 pr-3 text-sm text-text-secondary",
       },
       render: (_, index) => index + 1,
     },
@@ -120,7 +114,7 @@ export const GradebookRoster: React.FC<GradebookRosterProps> = ({
       label: "Estudiante",
       className: tableColumnsClassname,
       render: (entry) => (
-        <span className="font-semibold text-slate-800">{entry.studentName}</span>
+        <span className="font-semibold text-text">{entry.studentName}</span>
       ),
     },
     {
@@ -146,7 +140,7 @@ export const GradebookRoster: React.FC<GradebookRosterProps> = ({
           value={entry.teacherObservation ?? ""}
           onChange={(e) => updateObservation(entry.enrollmentId, e.target.value)}
           placeholder="Opcional"
-          className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          className="block w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text shadow-sm transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         />
       ),
     },

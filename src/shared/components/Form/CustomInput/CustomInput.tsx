@@ -1,11 +1,7 @@
 import { Eye, EyeOff } from "lucide-react";
-import {
-  forwardRef,
-  useImperativeHandle,
-  useRef,
-  useState,
-  type JSX,
-} from "react";
+import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+
+import type { JSX } from "react";
 
 import type { CustomInputProps } from "./CustomInputProps";
 
@@ -26,6 +22,7 @@ export const CustomInput = forwardRef<HTMLInputElement, CustomInputProps>(
       type,
       value,
       error,
+      success,
       helperText,
       accept = "image/jpeg, image/png, image/jpg",
       id,
@@ -76,7 +73,7 @@ export const CustomInput = forwardRef<HTMLInputElement, CustomInputProps>(
         {label && (
           <label className={className.label} htmlFor={inputId}>
             {label}
-            {required && <span className="ml-1 text-red-500">*</span>}
+            {required && <span className="ml-1 text-danger">*</span>}
           </label>
         )}
 
@@ -114,6 +111,8 @@ export const CustomInput = forwardRef<HTMLInputElement, CustomInputProps>(
               aria-describedby={error ? `${inputId}-error` : undefined}
               aria-invalid={error ? "true" : "false"}
               className={`${className.input} ${
+                success ? "!border-success !ring-1 !ring-success" : ""
+              } ${
                 type === "password" ? "pr-10" : ""
               }`}
               disabled={disabled}

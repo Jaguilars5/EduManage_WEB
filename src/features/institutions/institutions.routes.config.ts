@@ -7,9 +7,9 @@ import { ACADEMIC_SUBLEVEL_PERMISSIONS } from "@features/institutions/academic-s
 import { SCHOOL_YEAR_PERMISSIONS } from "@features/institutions/school-year";
 import { SECTION_PERMISSIONS } from "@features/institutions/section";
 
-import type { RoutesConfigItem } from "@app/routes.config";
 import { INSTITUTIONS_ROUTES } from "./institutions.routes";
 
+import type { RoutesConfigItem } from "@app/routes.config";
 export const institutionsRoutes: RoutesConfigItem[] = [
   {
     key: "institutions",

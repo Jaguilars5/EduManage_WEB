@@ -1,3 +1,19 @@
+import type { ScoringEngineT, ScoringPresetT } from "../scoring-config/scoring-config.types";
+
+export interface SimulateConfigOverridesT {
+  preset?: ScoringPresetT;
+  engine?: ScoringEngineT;
+  weight_conducta?: number;
+  weight_asistencia?: number;
+  weight_calificaciones?: number;
+  attendance_red_max?: number;
+  attendance_yellow_max?: number;
+  average_red_max?: number;
+  average_yellow_max?: number;
+  severe_red_min?: number;
+  mild_yellow_min?: number;
+}
+
 export interface SimulateParamsT {
   attendance_rate: number;
   average_grade: number;
@@ -15,6 +31,8 @@ export interface SimulateParamsT {
   age_grade_gap?: number;
   is_repeat?: boolean;
   has_special_needs?: boolean;
+  config_overrides?: SimulateConfigOverridesT;
+  try_ml?: boolean;
 }
 
 export interface SemaforoRiesgoT {
@@ -33,10 +51,12 @@ export interface SimulateRulesResultT {
   semaforo_riesgo: SemaforoRiesgoT;
   detalle_por_variable: Record<string, VariableDetailT>;
   model_version: string;
+  motor?: "reglas";
 }
 
 export interface SimulateMlSuccessT {
   puntaje_riesgo: number;
+  nivel: string;
   model_version: string;
 }
 
@@ -46,8 +66,12 @@ export interface SimulateMlErrorT {
 
 export type SimulateMlResultT = SimulateMlSuccessT | SimulateMlErrorT;
 
+export interface SimulateProductionResultT extends Omit<SimulateRulesResultT, "motor"> {
+  motor: ScoringEngineT;
+}
+
 export interface ConfigUsadaT {
-  engine: string;
+  engine: ScoringEngineT;
   preset: string;
   weight_conducta: number;
   weight_asistencia: number;
@@ -63,5 +87,7 @@ export interface ConfigUsadaT {
 export interface SimulateResponseT {
   reglas: SimulateRulesResultT;
   ml: SimulateMlResultT;
+  produccion?: SimulateProductionResultT;
   config_usada: ConfigUsadaT;
+  config_institucional: ConfigUsadaT;
 }

@@ -1,8 +1,9 @@
 import { useEffect, useReducer } from "react";
-import { enrollmentService } from "@features/students/enrollments/enrollments.service";
+
+import { academicPeriodService } from "@features/academic/academic-period";
 import { incidentTypeService } from "@features/behavior/incident-type/incident-type.service";
 import { severityService } from "@features/behavior/severity/severity.service";
-import { academicPeriodService } from "@features/academic/academic-period";
+import { enrollmentService } from "@features/students/enrollments/enrollments.service";
 
 interface Option {
   label: string;
@@ -49,7 +50,7 @@ function useOptions(loader: () => Promise<Option[]>, deps: unknown[] = []) {
 
 export const useEnrollmentOptions = () => {
   const { options, loading } = useOptions(() =>
-    enrollmentService.list({ page: 1, pageSize: 100 }).then((items) =>
+    enrollmentService.list({ page: 1, pageSize: 100 }).then(({ items }) =>
       items.map((i) => ({
         label: i.student_name ?? `Matrícula ${i.id}`,
         value: String(i.id),

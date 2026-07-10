@@ -1,17 +1,11 @@
 import { format as fechaFormat } from "fecha";
 import {
-  AlertTriangle,
-  Bell,
-  CheckCheck,
-  ClipboardList,
-  GraduationCap,
-  Loader2,
-  Users,
-  X,
+    AlertTriangle, Bell, CheckCheck, ClipboardList, GraduationCap, Loader2, Users, X
 } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { useNotificationController } from "../hooks/useNotificationController";
+
 import type { NotificationT } from "../notification.types";
 
 function NotificationIcon({
@@ -60,8 +54,8 @@ function NotificationItem({
   return (
     <button
       type="button"
-      className={`w-full text-left px-4 py-3 flex gap-3 transition hover:bg-slate-50 ${
-        !notification.is_read ? "bg-blue-50/70" : ""
+      className={`w-full text-left px-4 py-3 flex gap-3 transition-colors hover:bg-muted ${
+        !notification.is_read ? "bg-info-bg/70" : ""
       }`}
       onClick={() => {
         if (!notification.is_read) onMarkRead(notification.id);
@@ -70,21 +64,21 @@ function NotificationItem({
       <div className="mt-0.5 shrink-0">
         <NotificationIcon
           notification_type={notification.notification_type}
-          className="size-4 text-slate-500"
+          className="size-4 text-text-secondary"
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-slate-900 truncate">
+        <p className="text-sm font-medium text-text truncate">
           {notification.title}
         </p>
         {notification.body && (
-          <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">
+          <p className="text-xs text-text-secondary mt-0.5 line-clamp-2">
             {notification.body}
           </p>
         )}
       </div>
       <div className="shrink-0">
-        <span className="text-[11px] text-slate-400 whitespace-nowrap">
+        <span className="text-[11px] text-text-muted whitespace-nowrap">
           {timeAgo(notification.created_at)}
         </span>
       </div>
@@ -125,16 +119,16 @@ export function NotificationDropdown() {
   return (
     <div
       ref={panelRef}
-      className="absolute right-0 top-full mt-2 z-50 w-[400px] max-h-[520px] bg-white rounded-xl shadow-xl border border-slate-200 flex flex-col"
+      className="absolute right-0 top-full mt-2 z-50 w-[400px] max-h-[520px] bg-surface rounded-xl shadow-xl border border-border flex flex-col"
     >
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">
-        <h3 className="text-sm font-semibold text-slate-900">Notificaciones</h3>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border-soft shrink-0">
+        <h3 className="text-sm font-semibold text-text">Notificaciones</h3>
         <div className="flex items-center gap-2">
           {hasUnread && (
             <button
               type="button"
               onClick={markAllRead}
-              className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition"
+              className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
             >
               <CheckCheck className="size-3.5" />
               Marcar todo leído
@@ -143,7 +137,7 @@ export function NotificationDropdown() {
           <button
             type="button"
             onClick={closePanel}
-            className="p-1 text-slate-400 hover:text-slate-600 transition"
+            className="p-1 text-text-muted hover:text-text-secondary transition-colors"
           >
             <X className="size-4" />
           </button>
@@ -153,10 +147,10 @@ export function NotificationDropdown() {
       <div className="flex-1 overflow-y-auto">
         {loading && notifications.length === 0 ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="size-5 animate-spin text-slate-400" />
+            <Loader2 className="size-5 animate-spin text-text-muted" />
           </div>
         ) : notifications.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 text-slate-400">
+          <div className="flex flex-col items-center justify-center py-12 text-text-muted">
             <Bell className="size-8 mb-2" />
             <p className="text-sm">No hay notificaciones</p>
           </div>

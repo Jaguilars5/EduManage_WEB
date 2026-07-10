@@ -19,7 +19,10 @@ export interface SpecialNeedsTypeListParamsT {
 
 export type SpecialNeedsTypeGetParamsT = number;
 
+import type { PaginatedResult } from "@shared/types/api.response.types";
 export interface SpecialNeedsTypeServiceT {
-  list(p?: SpecialNeedsTypeListParamsT): Promise<SpecialNeedsTypeT[]>;
+  list(
+    p?: SpecialNeedsTypeListParamsT,
+  ): Promise<PaginatedResult<SpecialNeedsTypeT>>;
   get(id: SpecialNeedsTypeGetParamsT): Promise<SpecialNeedsTypeT>;
 }

@@ -1,10 +1,12 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { ACADEMIC_SUBLEVEL_ENDPOINTS } from "./academic-sublevel.constants";
+
 import type {
   PaginatedData,
   ResponseApi,
 } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { ACADEMIC_SUBLEVEL_ENDPOINTS } from "./academic-sublevel.constants";
 import type {
   AcademicSubLevelCreateParamsT,
   AcademicSubLevelDeleteParamsT,
@@ -41,6 +43,7 @@ class AcademicSubLevelService implements AcademicSubLevelServiceT {
         : "";
       const filtersQuery = params?.filters
         ? `&${Object.entries(params.filters)
+            .filter(([, value]) => value !== undefined && value !== null && value !== 0)
             .map(
               ([key, value]) => `${key}=${encodeURIComponent(String(value))}`,
             )

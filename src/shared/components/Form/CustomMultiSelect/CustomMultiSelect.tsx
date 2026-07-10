@@ -24,6 +24,7 @@ export interface MultiSelectProps {
   error?: string;
   helperText?: string;
   id?: string;
+  loadingOptions?: boolean;
 }
 export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
   options,
@@ -39,6 +40,7 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
   helperText,
   onBlur,
   id,
+  loadingOptions = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -158,7 +160,7 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
       return (
         <div
           className={
-            className.error || "mt-1 flex items-center text-sm text-red-500"
+            className.error || "mt-1 flex items-center text-sm text-danger"
           }
         >
           <span id={`${selectId}-error`}>{error}</span>
@@ -167,8 +169,8 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
     }
     if (helperText) {
       return (
-        <p
-          className="mt-1 text-sm text-gray-500"
+          <p
+            className="mt-1 text-sm text-text-muted"
           id={`${selectId}-description`}
         >
           {helperText}
@@ -184,12 +186,12 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
         <label
           className={
             className.label ||
-            "block text-sm font-medium text-gray-700 dark:text-gray-900"
+            "block text-sm font-medium text-text"
           }
           htmlFor={selectId}
         >
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-danger">*</span>}
         </label>
       )}
       <div className="relative">
@@ -201,12 +203,12 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
             {selectedOptions.map((option) => (
               <span
                 key={option.value}
-                className="flex items-center gap-1 rounded bg-indigo-100 px-2 py-1 text-sm text-indigo-600"
+                className="flex items-center gap-1 rounded bg-primary-soft px-2 py-1 text-sm text-primary"
               >
                 {option.icon && <option.icon className="mr-1" />}
                 {option.label}
                 <button
-                  className="ml-1 text-indigo-700 hover:text-indigo-900"
+                  className="ml-1 text-primary hover:text-primary-hover"
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -249,12 +251,16 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
           <ul
             ref={listRef}
             aria-label={label || "Opciones"}
-            className="aolute left-0 right-0 z-10 mt-1 max-h-60 overflow-y-auto rounded border bg-white shadow-lg"
+            className="absolute left-0 right-0 z-10 mt-1 max-h-60 overflow-y-auto rounded border bg-white shadow-lg"
             id={listboxId}
             role="listbox"
           >
-            {filteredOptions.length === 0 ? (
-              <li className="p-2 text-center text-gray-500">
+            {loadingOptions ? (
+              <li className="flex items-center justify-center p-2 text-slate-500">
+                Cargando...
+              </li>
+            ) : filteredOptions.length === 0 ? (
+              <li className="p-2 text-center text-slate-500">
                 No hay resultados
               </li>
             ) : (
@@ -266,11 +272,11 @@ export const CustomMultiSelect: React.FC<MultiSelectProps> = ({
                   )}
                   className={`flex cursor-pointer items-center p-2 ${
                     selectedOptions.some((opt) => opt.value === option.value)
-                      ? "bg-indigo-100"
+                                             ? "bg-primary-soft"
                       : ""
                   } ${
-                    highlightedIndex === index ? "bg-indigo-50" : ""
-                  } hover:bg-gray-100`}
+                    highlightedIndex === index ? "bg-primary-soft/50" : ""
+                  } hover:bg-slate-100`}
                   id={`${selectId}-option-${index}`}
                   role="option"
                   onClick={() => toggleSelectOption(option)}

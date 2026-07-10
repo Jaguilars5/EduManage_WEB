@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { USER_ENDPOINTS } from "./users.constants";
+
 import type { PaginatedData, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { USER_ENDPOINTS } from "./users.constants";
 import type {
   UserCreateDataT,
   UserDeleteParamsT,
@@ -21,7 +23,7 @@ class UserService implements UserServiceT {
       const orderingQuery = params?.ordering ? `&ordering=${encodeURIComponent(params.ordering)}` : "";
       const filters = params?.filters ?? {};
       const filterQuery = Object.entries(filters)
-        .filter(([, value]) => value !== undefined && value !== null)
+        .filter(([, value]) => value !== undefined && value !== null && value !== 0)
         .map(([key, value]) => `&${key}=${encodeURIComponent(String(value))}`)
         .join("");
       const { data } = await apiClient.get<ResponseApi<PaginatedData<UserT>>>(

@@ -1,4 +1,5 @@
 import { useEffect, useReducer } from "react";
+
 import { enrollmentService } from "@features/students/enrollments/enrollments.service";
 
 interface Option { label: string; value: string; }
@@ -19,7 +20,7 @@ export const useEnrollmentOptions = () => {
     let cancelled = false;
     dispatch({ type: "loading" });
     enrollmentService.list({ page: 1, pageSize: 100 })
-      .then((items) => {
+      .then(({ items }) => {
         if (!cancelled) dispatch({ type: "success", options: items.map((i) => ({ label: i.student_name ?? `Matrícula ${i.id}`, value: String(i.id) })) });
       })
       .catch(() => { if (!cancelled) dispatch({ type: "error" }); });

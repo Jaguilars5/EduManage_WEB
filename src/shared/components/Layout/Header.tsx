@@ -1,8 +1,8 @@
 import { Bell, GraduationCap, Menu, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { useNotificationController } from "@features/notifications/hooks/useNotificationController";
 import { NotificationDropdown } from "@features/notifications/components/NotificationDropdown";
+import { useNotificationController } from "@features/notifications/hooks/useNotificationController";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -28,10 +28,10 @@ export function Header({ onMenuClick }: HeaderProps) {
   }, [unreadCount]);
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 lg:px-6">
+    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-border bg-surface px-4 lg:px-6">
       <button
         type="button"
-        className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 lg:hidden"
+        className="rounded-lg p-2 text-text-secondary transition hover:bg-muted hover:text-text lg:hidden"
         onClick={onMenuClick}
         aria-label="Abrir menú"
       >
@@ -39,11 +39,11 @@ export function Header({ onMenuClick }: HeaderProps) {
       </button>
 
       <div className="relative hidden flex-1 max-w-md lg:block">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
         <input
           type="search"
           placeholder="Búsqueda global..."
-          className="w-full rounded-md bg-[#f3f3f5] py-1.5 pl-9 pr-3 text-sm outline-none transition focus:ring-2 focus:ring-slate-300"
+          className="w-full rounded-md bg-muted py-1.5 pl-9 pr-3 text-sm outline-none transition focus:ring-2 focus:ring-primary"
         />
       </div>
 
@@ -56,13 +56,13 @@ export function Header({ onMenuClick }: HeaderProps) {
         <div className="relative">
           <button
             type="button"
-            className="relative rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+            className="relative rounded-lg p-2 text-text-secondary transition hover:bg-muted hover:text-text"
             aria-label="Notificaciones"
             onClick={togglePanel}
           >
             <Bell className={`size-4 ${shake ? "animate-shake" : ""}`} />
             {unreadCount > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white shadow-sm ring-2 ring-white">
+              <span className="absolute -right-1.5 -top-1.5 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold leading-none text-primary-fg shadow-sm ring-2 ring-white">
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}

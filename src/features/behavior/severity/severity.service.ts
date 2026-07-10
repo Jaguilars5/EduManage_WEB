@@ -1,7 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
+
+import { SEVERITY_ENDPOINTS } from "./severity.constants";
+
 import type { PaginatedData, PaginatedResult, ResponseApi } from "@shared/types/api.response.types";
 import type { SoftDeleteResponseT } from "@shared/types/soft-delete.types";
-import { SEVERITY_ENDPOINTS } from "./severity.constants";
 import type {
   SeverityCreateParamsT,
   SeverityDeleteParamsT,

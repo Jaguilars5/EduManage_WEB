@@ -1,4 +1,5 @@
 import { Loader2 } from "lucide-react";
+
 import {
   filterSelectClassname,
   tableClassname,
@@ -7,12 +8,15 @@ import {
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { CustomSelect } from "@shared/components/Form";
-import { CustomTable } from "@shared/components/Table";
 import { Pagination } from "@shared/components/Pagination";
-import { useStudentGrades, type GradeActivityRow } from "./useStudentGrades";
+import { CustomTable } from "@shared/components/Table";
+
 import { scoreBadge } from "./student.utils";
+import { useStudentGrades } from "./useStudentGrades";
+
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table/tableProps";
+import type { GradeActivityRow } from "./useStudentGrades";
 
 interface StudentGradesPageProps {
   studentId?: number | null;
@@ -64,19 +68,25 @@ export default function StudentGradesPage({
       key: "title",
       label: "Actividad",
       className: tableFirstColumnClassname,
-      render: (a) => <span className="font-medium text-slate-700">{a.title}</span>,
+      render: (a) => (
+          <span className="font-medium text-text">{a.title}</span>
+      ),
     },
     {
       key: "subjectName",
       label: "Materia",
       className: tableColumnsClassname,
-      render: (a) => <span className="text-sm text-slate-500">{a.subjectName}</span>,
+      render: (a) => (
+        <span className="text-sm text-text-secondary">{a.subjectName}</span>
+      ),
     },
     {
       key: "activityTypeName",
       label: "Tipo",
       className: tableColumnsClassname,
-      render: (a) => <span className="text-sm text-slate-500">{a.activityTypeName}</span>,
+      render: (a) => (
+        <span className="text-sm text-text-secondary">{a.activityTypeName}</span>
+      ),
     },
     {
       key: "score",
@@ -108,20 +118,25 @@ export default function StudentGradesPage({
       {!embedded && (
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-800">Mis Calificaciones</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Consulta tus notas por período académico, materia y tipo de actividad
+            <h1 className="text-2xl font-extrabold text-text">
+              Mis Calificaciones
+            </h1>
+            <p className="mt-1 text-sm text-text-secondary">
+              Consulta tus notas por período académico, materia y tipo de
+              actividad
             </p>
           </div>
         </div>
       )}
 
       {error && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">{error}</div>
+        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-600">
+          {error}
+        </div>
       )}
 
-      <div className="overflow-visible rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
+      <div className="overflow-visible rounded-xl border border-border bg-surface shadow-sm">
+        <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-secondary px-4 py-3">
           <CustomSelect
             label=""
             name="academic_period"
@@ -160,7 +175,9 @@ export default function StudentGradesPage({
         {loading && (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="size-6 animate-spin text-primary" />
-            <span className="ml-2 text-sm text-slate-500">Cargando calificaciones...</span>
+            <span className="ml-2 text-sm text-text-secondary">
+              Cargando calificaciones...
+            </span>
           </div>
         )}
 

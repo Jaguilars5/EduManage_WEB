@@ -1,5 +1,6 @@
-import { useCatalogOptions } from "./useCatalogOptions";
 import { academicPeriodService } from "@features/academic/academic-period/academic-period.service";
+
+import { useCatalogOptions } from "./useCatalogOptions";
 
 import type { AcademicPeriodT } from "@features/academic/academic-period/academic-period.types";
 import type { AcademicPeriodRangeOption } from "@features/academic/academic-period/academic-period.utils";
