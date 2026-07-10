@@ -136,7 +136,7 @@ export const RiskScoreTable = ({
     },
     {
       key: "risk_label",
-      label: "Nivel",
+      label: "En Riesgo",
       className: tableColumnsClassname,
       render: (s) => {
         const label = deriveRiskLabelFromScore(s.risk_score);

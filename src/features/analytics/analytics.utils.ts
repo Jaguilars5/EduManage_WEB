@@ -1,15 +1,15 @@
 import type { RiskLabelT } from "./analytics.types";
 
-export const RISK_LABEL_CONFIG: Record<RiskLabelT, { label: string; color: string; badgeVariant: "destructive" | "secondary" | "default" }> = {
-  rojo: { label: "Alto Riesgo", color: "text-red-700 bg-red-50 border-red-200", badgeVariant: "destructive" },
-  amarillo: { label: "Riesgo Moderado", color: "text-yellow-700 bg-yellow-50 border-yellow-200", badgeVariant: "secondary" },
-  verde: { label: "Bajo Riesgo", color: "text-green-700 bg-green-50 border-green-200", badgeVariant: "default" },
+export const RISK_LABEL_CONFIG: Record<RiskLabelT, { label: string; color: string; badgeVariant: "destructive" | "warning" | "success" | "default" }> = {
+  rojo: { label: "Riesgo Alto", color: "text-danger bg-danger-bg border-danger/30", badgeVariant: "destructive" },
+  amarillo: { label: "Riesgo Moderado", color: "text-warning bg-warning-bg border-warning/30", badgeVariant: "warning" },
+  verde: { label: "Riesgo Bajo", color: "text-success bg-success-bg border-success/30", badgeVariant: "success" },
 };
 
 export const RISK_BAR_COLORS: Record<RiskLabelT, string> = {
-  rojo: "bg-red-500",
-  amarillo: "bg-yellow-500",
-  verde: "bg-green-500",
+  rojo: "bg-danger",
+  amarillo: "bg-warning",
+  verde: "bg-success",
 };
 
 /** Umbrales del semáforo (deben coincidir con risk_engine.py). */
