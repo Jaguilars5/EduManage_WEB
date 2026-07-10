@@ -194,6 +194,11 @@ function AnnualSummaryTab({ report }: { report: StudentAnnualReportT }) {
       : { variant: "info", label: "En curso" };
   }
 
+  function subjectRiskBadge(isFailing: boolean): { variant: "destructive" | "success" | "warning"; label: string } {
+    if (isFailing) return { variant: "destructive", label: "Riesgo Alto" };
+    return { variant: "success", label: "Riesgo Bajo" };
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
@@ -209,29 +214,30 @@ function AnnualSummaryTab({ report }: { report: StudentAnnualReportT }) {
             <tr>
               <th className={tableFirstColumnClassname.th}>Materia</th>
               <th className={tableColumnsClassname.th}>Promedio Anual</th>
-              <th className={tableColumnsClassname.th}>Estado</th>
+              <th className={tableColumnsClassname.th}>En Riesgo</th>
               <th className={tableColumnsClassname.th}>Periodos</th>
             </tr>
           </thead>
           <tbody className={tableClassname.tbody}>
-            {report.subjects.map((s) => (
-              <tr key={s.subject_code} className={tableClassname.trBody}>
-                <td className={tableFirstColumnClassname.td}>
-                  {SUBJECT_NAMES[s.subject_code] || s.subject_name || s.subject_code}
-                </td>
-                <td className={tableColumnsClassname.td}>{s.annual_final_avg}</td>
-                <td className={tableColumnsClassname.td}>
-                  <Badge variant={s.is_failing ? "destructive" : "success"}>
-                    {s.is_failing ? "Reprobado" : "Aprobado"}
-                  </Badge>
-                </td>
-                <td className={tableColumnsClassname.td}>
-                  <Badge variant={s.is_finalized ? "success" : "default"}>
-                    {s.is_finalized ? "Cerrado" : "En curso"}
-                  </Badge>
-                </td>
-              </tr>
-            ))}
+            {report.subjects.map((s) => {
+              const sb = subjectRiskBadge(s.is_failing);
+              return (
+                <tr key={s.subject_code} className={tableClassname.trBody}>
+                  <td className={tableFirstColumnClassname.td}>
+                    {SUBJECT_NAMES[s.subject_code] || s.subject_name || s.subject_code}
+                  </td>
+                  <td className={tableColumnsClassname.td}>{s.annual_final_avg}</td>
+                  <td className={tableColumnsClassname.td}>
+                    <Badge variant={sb.variant}>{sb.label}</Badge>
+                  </td>
+                  <td className={tableColumnsClassname.td}>
+                    <Badge variant={s.is_finalized ? "success" : "default"}>
+                      {s.is_finalized ? "Cerrado" : "En curso"}
+                    </Badge>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

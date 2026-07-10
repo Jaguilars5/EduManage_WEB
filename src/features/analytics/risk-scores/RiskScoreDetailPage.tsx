@@ -1,8 +1,9 @@
-import { AlertTriangle, ArrowLeft, Info, RotateCcw } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BarChart3, Info, RotateCcw } from "lucide-react";
 import { useCallback, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Badge } from "@shared/components/Badge";
+import { PROTECTED_ROUTES } from "@app/routes";
 
 import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import {
@@ -81,6 +82,13 @@ export default function RiskScoreDetailPage() {
     }
   }, [id, loadDetail]);
 
+  const handleGoToAcademicRisk = useCallback(() => {
+    if (!selectedScore) return;
+    navigate(
+      `${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${selectedScore.enrollment}&academic_period_id=${selectedScore.academic_period}`
+    );
+  }, [navigate, selectedScore]);
+
   if (isLoading && !selectedScore) {
     return (
       <div className="space-y-4">
@@ -137,14 +145,24 @@ export default function RiskScoreDetailPage() {
 
   return (
     <div className="space-y-6">
-      <button
-        type="button"
-        onClick={handleBack}
-        className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text"
-      >
-        <ArrowLeft className="size-4" />
-        Volver a la lista
-      </button>
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={handleBack}
+          className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text"
+        >
+          <ArrowLeft className="size-4" />
+          Volver a la lista
+        </button>
+        <button
+          type="button"
+          onClick={handleGoToAcademicRisk}
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text hover:bg-muted transition-colors shadow-sm"
+        >
+          <BarChart3 className="size-4" />
+          An\u00e1lisis por materia
+        </button>
+      </div>
 
       <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

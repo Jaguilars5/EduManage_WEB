@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { useAcademicPeriodController } from "@features/academic/academic-period";
 import { toast } from "@shared/components/Toast";
 import { useAppDispatch } from "@shared/redux/hooks";
-import { PROTECTED_ROUTES } from "@app/routes";
 
 import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import { RiskScoreTable } from "./components/RiskScoreTable";
@@ -103,13 +102,6 @@ export default function RiskScoreListPage() {
     [navigate],
   );
 
-  const handleRiskAnalysis = useCallback(
-    (enrollmentId: number, academicPeriodId: number) => {
-      navigate(`${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?enrollment_id=${enrollmentId}&academic_period_id=${academicPeriodId}`);
-    },
-    [navigate],
-  );
-
   const handleRecalculate = useCallback(() => {
     if (!activePeriodId) return;
     notifiedRef.current = false;
@@ -184,7 +176,6 @@ export default function RiskScoreListPage() {
         onViewDetail={handleViewDetail}
         onRecalculate={() => setShowConfirm(true)}
         isCalculating={calcStatus === "running"}
-        onRiskAnalysis={handleRiskAnalysis}
       />
 
       {showConfirm && (
