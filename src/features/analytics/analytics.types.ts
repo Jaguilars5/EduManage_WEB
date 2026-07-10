@@ -344,6 +344,36 @@ export interface TeacherDashboardResponseT {
   students_near_threshold: StudentNearThresholdT[];
 }
 
+export interface AnnualSubjectSummaryT {
+  subject_code: string;
+  subject_name: string;
+  annual_final_avg: string;
+  is_failing: boolean;
+  promotion_status: string | null;
+  is_finalized: boolean;
+}
+
+export interface StudentAnnualReportT {
+  enrollment_id: number;
+  school_year_id: number;
+  school_year_name: string | null;
+  year_failed: boolean;
+  subjects: AnnualSubjectSummaryT[];
+}
+
+export interface SubjectRiskPredictionT {
+  subject_code: string;
+  probability: number | null;
+  risk_level: string;
+  error?: string;
+}
+
+export interface AnnualRiskPredictionT {
+  probability: number | null;
+  risk_level: string;
+  error?: string;
+}
+
 export interface AnalyticsServiceT {
   getOverview(params: DashboardOverviewParamsT): Promise<DashboardOverviewT>;
   getRiskDistribution(params: DashboardOverviewParamsT): Promise<RiskDistributionByGradeT>;
@@ -358,4 +388,7 @@ export interface AnalyticsServiceT {
   listFeatureSnapshots(params?: FeatureSnapshotListParamsT): Promise<StudentFeatureSnapshotT[]>;
   recalculatePeriod(params: RecalculatePeriodParamsT): Promise<BatchCalcResultT>;
   calculateRisk(params: CalculateRiskParamsT): Promise<BatchCalcResultT>;
+  getStudentAnnualReport(enrollmentId: number, schoolYearId?: number): Promise<StudentAnnualReportT>;
+  predictSubjectRisk(enrollmentId: number, subjectCode: string, academicPeriodId: number): Promise<SubjectRiskPredictionT>;
+  predictAnnualRisk(enrollmentId: number, academicPeriodId: number): Promise<AnnualRiskPredictionT>;
 }

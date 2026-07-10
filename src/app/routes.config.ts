@@ -168,6 +168,17 @@ export const protectedRoutes: RoutesConfigItem[] = [
         icon: Beaker,
         order: 3,
       },
+      {
+        key: "academic-risk",
+        path: PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK,
+        element: lazy(() => import("@features/analytics/pages/AcademicRiskPage")),
+        permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
+        roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER, UserRoleEnum.COUNSELOR, UserRoleEnum.STUDENT, UserRoleEnum.REPRESENTATIVE],
+        title: "Riesgo por Materia y Anual",
+        isVisibleInNavbar: true,
+        icon: BarChart3,
+        order: 4,
+      },
     ],
   },
 ];

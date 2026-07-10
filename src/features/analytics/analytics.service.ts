@@ -1,8 +1,9 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
-import { ANALYTICS_ENDPOINTS, RISK_SCORE_ENDPOINTS } from "./analytics.constants";
+import { ANALYTICS_ENDPOINTS, RISK_SCORE_ENDPOINTS, ANNUAL_GRADE_ENDPOINTS, PREDICTION_ENDPOINTS } from "./analytics.constants";
 
 import type {
+  AnnualRiskPredictionT,
   BatchCalcResultT,
   CalculateRiskParamsT,
   CumulativeEnrollmentPointT,
@@ -21,10 +22,12 @@ import type {
   SchoolYearEnrollmentT,
   SectionSummaryParamsT,
   SectionSummaryT,
+  StudentAnnualReportT,
   StudentAtRiskT,
   StudentFeatureSnapshotT,
   StudentRiskScoreT,
   StudentsAtRiskParamsT,
+  SubjectRiskPredictionT,
   TeacherDashboardParamsT,
   TeacherDashboardResponseT,
 } from "./analytics.types";
@@ -223,6 +226,42 @@ class AnalyticsService {
           student_id: params.student_id,
           academic_period_id: params.academic_period_id,
         },
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async getStudentAnnualReport(enrollmentId: number, schoolYearId?: number): Promise<StudentAnnualReportT> {
+    try {
+      const qs = schoolYearId ? `?school_year_id=${schoolYearId}` : "";
+      const { data } = await apiClient.get<ResponseApi<StudentAnnualReportT>>(
+        `${ANNUAL_GRADE_ENDPOINTS.STUDENT_REPORT(enrollmentId)}${qs}`,
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async predictSubjectRisk(enrollmentId: number, subjectCode: string, academicPeriodId: number): Promise<SubjectRiskPredictionT> {
+    try {
+      const { data } = await apiClient.post<ResponseApi<SubjectRiskPredictionT>>(
+        PREDICTION_ENDPOINTS.SUBJECT_RISK,
+        { enrollment_id: enrollmentId, subject_code: subjectCode, academic_period_id: academicPeriodId },
+      );
+      return data.data;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async predictAnnualRisk(enrollmentId: number, academicPeriodId: number): Promise<AnnualRiskPredictionT> {
+    try {
+      const { data } = await apiClient.post<ResponseApi<AnnualRiskPredictionT>>(
+        PREDICTION_ENDPOINTS.ANNUAL_RISK,
+        { enrollment_id: enrollmentId, academic_period_id: academicPeriodId },
       );
       return data.data;
     } catch (error) {

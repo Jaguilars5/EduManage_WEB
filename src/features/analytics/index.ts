@@ -44,3 +44,6 @@ export type {
 // Model evaluator module
 export { ModelEvaluatorPage, useModelEvaluatorController } from "./model-evaluator";
 export type { SimulateParamsT, SimulateResponseT } from "./model-evaluator";
+
+// Academic Risk (annual + subject + annual-risk)
+export { AcademicRiskPage } from "./pages";

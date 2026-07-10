@@ -53,6 +53,16 @@ export const RISK_SCORE_ENDPOINTS = {
   RECALCULATE_PERIOD: "/api/analytics/dashboard/recalculate_period/",
 } as const;
 
+export const ANNUAL_GRADE_ENDPOINTS = {
+  STUDENT_REPORT: (enrollmentId: number) =>
+    `/api/grading/annual-grade-summaries/student-report/${enrollmentId}/`,
+} as const;
+
+export const PREDICTION_ENDPOINTS = {
+  SUBJECT_RISK: "/api/analytics/student-risk-scores/predict_subject_risk/",
+  ANNUAL_RISK: "/api/analytics/student-risk-scores/predict_annual_risk/",
+} as const;
+
 export const ANALYTICS_RISK_PERMISSIONS = {
   VIEW: "analytics.view_risk_score",
   VIEW_FEATURE_SNAPSHOT: "analytics.view_feature_snapshot",
