@@ -19,6 +19,8 @@ export const AUTH_ENDPOINTS = {
   LOGIN: `${AUTH_BASE_URL}/login/`,
   REFRESH: `${AUTH_BASE_URL}/refresh/`,
   LOGOUT: `${AUTH_BASE_URL}/logout/`,
+  PASSWORD_RESET_REQUEST: `${AUTH_BASE_URL}/password-reset/request/`,
+  PASSWORD_RESET_CONFIRM: `${AUTH_BASE_URL}/password-reset/confirm/`,
 } as const;
 
 export const UserRoleEnum = {

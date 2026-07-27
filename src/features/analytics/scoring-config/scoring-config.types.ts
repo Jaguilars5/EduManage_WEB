@@ -3,6 +3,25 @@ export type ScoringEngineT = "reglas" | "ML";
 export type ScoringPresetT =
   "conservador" | "equilibrado" | "estricto" | "personalizado";
 
+export type RiskModelTypeT = "general" | "subject" | "annual" | "dropout";
+
+export type RiskTrainingPresetT = "balanced" | "fast" | "robust";
+
+export interface RiskTrainingParamsT {
+  n_estimators: number;
+  max_depth: number;
+  min_samples_leaf: number;
+  class_weight: "balanced" | "none";
+  cv_splits: number;
+  random_state: number;
+}
+
+export interface TrainRiskModelRequestT {
+  model_type: RiskModelTypeT;
+  preset: RiskTrainingPresetT;
+  training_params?: RiskTrainingParamsT;
+}
+
 export interface RiskScoringConfigT {
   id: number;
   engine: ScoringEngineT;
@@ -47,8 +66,18 @@ export type ScoringConfigUpdateDataT = Partial<ScoringConfigFormValues> & {
   preset?: ScoringPresetT;
 };
 
+export interface TrainRiskModelResultT {
+  model_type: RiskModelTypeT;
+  command: string;
+  preset: RiskTrainingPresetT;
+  training_params: RiskTrainingParamsT;
+  output: string;
+  error_output: string;
+}
+
 export interface ScoringConfigServiceT {
   get(): Promise<RiskScoringConfigT>;
   update(data: ScoringConfigUpdateDataT): Promise<RiskScoringConfigT>;
   applyPreset(preset: ScoringPresetT): Promise<RiskScoringConfigT>;
+  trainModel(request: TrainRiskModelRequestT): Promise<TrainRiskModelResultT>;
 }

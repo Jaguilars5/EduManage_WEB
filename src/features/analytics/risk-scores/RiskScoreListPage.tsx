@@ -150,7 +150,7 @@ export default function RiskScoreListPage() {
             Riesgo Academico
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            {activePeriod.name} — Puntaje = probabilidad estimada de reprobar
+            {activePeriod.name} — Puntaje = riesgo academico general institucional
           </p>
         </div>
       </div>

@@ -9,6 +9,7 @@ export interface RolePermissionT {
 
 export interface RoleT {
   id: number;
+  code?: string | null;
   name: string;
   description: string;
   is_active: boolean;

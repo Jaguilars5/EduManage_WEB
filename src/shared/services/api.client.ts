@@ -12,14 +12,15 @@ type ApiErrorResponse = {
 
 let unauthorizedHandler: (() => void) | null = null;
 
-const refreshTokenEndpoint = `${import.meta.env.VITE_API_URL}${AUTH_ENDPOINTS.REFRESH}`;
+const apiBaseUrl = import.meta.env.VITE_API_URL || "";
+const refreshTokenEndpoint = `${apiBaseUrl}${AUTH_ENDPOINTS.REFRESH}`;
 
 export function setUnauthorizedHandler(handler: () => void) {
   unauthorizedHandler = handler;
 }
 
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: apiBaseUrl,
   headers: {
     "Content-Type": "application/json",
   },

@@ -2,6 +2,7 @@ export const SCORING_CONFIG_ENDPOINTS = {
   GET: "/api/analytics/scoring-config/",
   UPDATE: "/api/analytics/scoring-config/update_config/",
   APPLY_PRESET: "/api/analytics/scoring-config/apply_preset/",
+  TRAIN_MODEL: "/api/analytics/scoring-config/train_model/",
 } as const;
 
 export const SCORING_CONFIG_PERMISSIONS = {
@@ -29,7 +30,7 @@ export const ENGINE_OPTIONS: {
     value: "ML",
     label: "Modelo de Machine Learning",
     description:
-      "Puntaje = probabilidad de reprobar (regresión logística). No usa pesos ni umbrales de esta página.",
+      "Puntaje = riesgo academico general estimado a partir del semaforo institucional historico.",
   },
 ];
 

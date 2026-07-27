@@ -7,6 +7,14 @@ export interface TeacherT {
   names: string;
   last_names: string;
   email: string;
+  birth_date?: string;
+  phone?: string;
+  city_id?: number | null;
+  city_name?: string | null;
+  parish_id?: number | null;
+  parish_name?: string | null;
+  document_type_id?: number | null;
+  document_type_name?: string | null;
   role: string | null;
   role_id: number | null;
   is_active: boolean;
@@ -28,8 +36,6 @@ export interface TeacherCreateDataT {
   names: string;
   last_names: string;
   email: string;
-  password: string;
-  role_id: number;
   birth_date?: string;
   phone?: string;
   document_type?: number;
@@ -39,8 +45,14 @@ export interface TeacherCreateDataT {
 export type TeacherCreateParamsT = TeacherCreateDataT;
 
 export type TeacherUpdateDataT = Partial<{
+  document_number: string;
+  names: string;
+  last_names: string;
   email: string;
-  role_id: number;
+  birth_date: string;
+  phone: string;
+  document_type: number;
+  parish: number;
 }>;
 
 export interface TeacherUpdateParamsT {
@@ -70,8 +82,6 @@ export interface TeacherCreateFormValues {
   names: string;
   last_names: string;
   email: string;
-  password: string;
-  role_id: number;
   birth_date: string;
   phone: string;
   document_type: number | null;
@@ -79,6 +89,12 @@ export interface TeacherCreateFormValues {
 }
 
 export interface TeacherEditFormValues {
+  document_number: string;
+  names: string;
+  last_names: string;
   email: string;
-  role_id: number;
+  birth_date: string;
+  phone: string;
+  document_type: number | null;
+  parish: number | null;
 }

@@ -24,6 +24,7 @@ import type { UserRoleT } from "@features/auth/auth.types";
 const DashboardPage = lazy(() => import("@features/dashboard/DashboardPage"));
 
 const LoginPage = lazy(() => import("@features/auth/LoginPage"));
+const ResetPasswordPage = lazy(() => import("@features/auth/ResetPasswordPage"));
 export interface BaseRoutesConfig {
   key: string;
   icon: LucideIcon | null;
@@ -58,6 +59,17 @@ export const publicRoutes: RouteConfig[] = [
     icon: null,
     isVisibleInNavbar: false,
     order: 1,
+  },
+  {
+    key: "reset-password",
+    path: "/reset-password/:uid/:token",
+    element: ResetPasswordPage,
+    permission: [],
+    roles: [],
+    title: "Recuperar contraseña",
+    icon: null,
+    isVisibleInNavbar: false,
+    order: 2,
   },
 ];
 

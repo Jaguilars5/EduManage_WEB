@@ -24,6 +24,14 @@ export interface LoginParamsT {
   username: string;
   password: string;
 }
+export interface PasswordResetRequestParamsT {
+  identifier: string;
+}
+export interface PasswordResetConfirmParamsT {
+  uid: string;
+  token: string;
+  new_password: string;
+}
 export interface AuthResponseT {
   access: string;
   refresh: string;

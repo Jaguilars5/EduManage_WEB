@@ -17,6 +17,12 @@ const LEVEL_DOT = {
   verde: "bg-success",
 } as const;
 
+const thresholdInputClassname = {
+  ...inputClassname,
+  input:
+    "block w-full rounded-lg border border-border/70 bg-surface-secondary/80 px-3 py-2 text-sm text-text shadow-sm transition focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary placeholder:text-text-muted",
+};
+
 interface ThresholdRowProps {
   level: keyof typeof LEVEL_STYLES;
   title: string;
@@ -63,7 +69,7 @@ function ThresholdRow({
         onChange={onChange}
         onBlur={onBlur}
         error={error}
-        className={inputClassname}
+        className={thresholdInputClassname}
         min={min}
         max={max}
         step={step}
@@ -243,7 +249,7 @@ export function ConductThresholdBands({
             onChange={onChange}
             onBlur={onBlur}
             error={fieldError("severe_green_max")}
-            className={inputClassname}
+            className={thresholdInputClassname}
             min={0}
             step={1}
           />
@@ -255,7 +261,7 @@ export function ConductThresholdBands({
             onChange={onChange}
             onBlur={onBlur}
             error={fieldError("mild_green_max")}
-            className={inputClassname}
+            className={thresholdInputClassname}
             min={0}
             step={1}
           />

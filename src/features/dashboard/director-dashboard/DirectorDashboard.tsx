@@ -206,7 +206,7 @@ export function DirectorDashboard() {
           icon={GraduationCap}
         />
         <StatCard
-          label="Alertas Activas"
+          label="Alertas sin Atender"
           value={formatNumber(d?.active_alerts)}
           icon={AlertTriangle}
         />

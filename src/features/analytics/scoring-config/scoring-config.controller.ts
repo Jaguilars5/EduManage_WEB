@@ -12,6 +12,8 @@ import type {
   RiskScoringConfigT,
   ScoringConfigUpdateDataT,
   ScoringPresetT,
+  TrainRiskModelRequestT,
+  TrainRiskModelResultT,
 } from "./scoring-config.types";
 
 export const useScoringConfigController = () => {
@@ -67,6 +69,20 @@ export const useScoringConfigController = () => {
     [dispatch],
   );
 
+  const trainModel = useCallback(
+    async (request: TrainRiskModelRequestT): Promise<TrainRiskModelResultT> => {
+      try {
+        return await scoringConfigService.trainModel(request);
+      } catch (err) {
+        const msg =
+          err instanceof Error ? err.message : "Error al entrenar el modelo";
+        dispatch(mutationError(msg));
+        throw err;
+      }
+    },
+    [dispatch],
+  );
+
   const resetError = useCallback(() => dispatch(clearError()), [dispatch]);
 
   return {
@@ -76,6 +92,7 @@ export const useScoringConfigController = () => {
     loadConfig,
     save,
     applyPreset,
+    trainModel,
     resetError,
   };
 };

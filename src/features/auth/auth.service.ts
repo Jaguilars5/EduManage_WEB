@@ -7,6 +7,8 @@ import type {
   AuthResponseT,
   AuthResultT,
   LoginParamsT,
+  PasswordResetConfirmParamsT,
+  PasswordResetRequestParamsT,
   RefreshResponseT,
 } from "./auth.types";
 
@@ -57,6 +59,34 @@ class AuthService {
       await apiClient.post(AUTH_ENDPOINTS.LOGOUT);
     } finally {
       tokenManager.clearTokens();
+    }
+  }
+
+  async requestPasswordReset(
+    params: PasswordResetRequestParamsT,
+  ): Promise<string> {
+    try {
+      const { data } = await apiClient.post<{ msg: string }>(
+        AUTH_ENDPOINTS.PASSWORD_RESET_REQUEST,
+        params,
+      );
+      return data.msg;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async confirmPasswordReset(
+    params: PasswordResetConfirmParamsT,
+  ): Promise<string> {
+    try {
+      const { data } = await apiClient.post<{ msg: string }>(
+        AUTH_ENDPOINTS.PASSWORD_RESET_CONFIRM,
+        params,
+      );
+      return data.msg;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }
 }

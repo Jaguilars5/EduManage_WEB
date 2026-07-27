@@ -1,8 +1,8 @@
 import { useFormik } from "formik";
 import {
-    AlertTriangle, Cpu, FlaskConical, Info, RotateCcw, Save, Scale, Settings2, SlidersHorizontal
+    AlertTriangle, Cpu, FlaskConical, Info, LoaderCircle, Play, RotateCcw, Save, Scale, Settings2, SlidersHorizontal
 } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { PROTECTED_ROUTES } from "@app/routes";
@@ -16,8 +16,12 @@ import {
 } from "./ThresholdBands";
 
 import type {
+  RiskModelTypeT,
+  RiskTrainingParamsT,
+  RiskTrainingPresetT,
   ScoringConfigFormValues,
   ScoringPresetT,
+  TrainRiskModelResultT,
 } from "./scoring-config.types";
 const EMPTY_VALUES: ScoringConfigFormValues = {
   engine: "reglas",
@@ -43,8 +47,88 @@ const PRESET_LABELS: Record<string, string> = {
   personalizado: "Personalizado",
 };
 
+const TRAINING_OPTIONS: {
+  value: RiskModelTypeT;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: "general",
+    label: "Modelo general",
+    description: "Entrena el modelo principal de riesgo por estudiante.",
+  },
+  {
+    value: "subject",
+    label: "Modelo por materia",
+    description: "Entrena el predictor de riesgo para materias especificas.",
+  },
+  {
+    value: "annual",
+    label: "Modelo anual",
+    description: "Entrena el predictor de perdida del anio escolar.",
+  },
+  {
+    value: "dropout",
+    label: "Modelo de desercion",
+    description: "Entrena el predictor de abandono o no continuidad.",
+  },
+];
+
+const TRAINING_PRESETS: Record<
+  RiskTrainingPresetT,
+  { label: string; description: string; params: RiskTrainingParamsT }
+> = {
+  balanced: {
+    label: "Balanceado",
+    description: "Configuracion recomendada para uso general.",
+    params: {
+      n_estimators: 200,
+      max_depth: 12,
+      min_samples_leaf: 5,
+      class_weight: "balanced",
+      cv_splits: 5,
+      random_state: 42,
+    },
+  },
+  fast: {
+    label: "Rapido",
+    description: "Entrenamiento mas corto para pruebas o datos pequenos.",
+    params: {
+      n_estimators: 100,
+      max_depth: 8,
+      min_samples_leaf: 8,
+      class_weight: "balanced",
+      cv_splits: 3,
+      random_state: 42,
+    },
+  },
+  robust: {
+    label: "Robusto",
+    description: "Mas arboles y profundidad para datasets con mas historial.",
+    params: {
+      n_estimators: 400,
+      max_depth: 16,
+      min_samples_leaf: 3,
+      class_weight: "balanced",
+      cv_splits: 5,
+      random_state: 42,
+    },
+  },
+};
+
 export default function ScoringConfigPage() {
   const navigate = useNavigate();
+  const [trainingModel, setTrainingModel] = useState<RiskModelTypeT | null>(
+    null,
+  );
+  const [trainingResult, setTrainingResult] =
+    useState<TrainRiskModelResultT | null>(null);
+  const [trainingPreset, setTrainingPreset] =
+    useState<RiskTrainingPresetT>("balanced");
+  const [showAdvancedTraining, setShowAdvancedTraining] = useState(false);
+  const [trainingParams, setTrainingParams] = useState<RiskTrainingParamsT>(
+    TRAINING_PRESETS.balanced.params,
+  );
   const {
     config,
     isLoading,
@@ -52,6 +136,7 @@ export default function ScoringConfigPage() {
     loadConfig,
     save,
     applyPreset,
+    trainModel,
     resetError,
   } = useScoringConfigController();
 
@@ -97,6 +182,36 @@ export default function ScoringConfigPage() {
       toast(`Preset "${PRESET_LABELS[preset]}" aplicado.`, "success");
     } catch {
       toast("No se pudo aplicar el preset.", "error");
+    }
+  };
+
+  const handleTrainingPresetChange = (preset: RiskTrainingPresetT) => {
+    setTrainingPreset(preset);
+    setTrainingParams(TRAINING_PRESETS[preset].params);
+  };
+
+  const updateTrainingParam = <K extends keyof RiskTrainingParamsT>(
+    field: K,
+    value: RiskTrainingParamsT[K],
+  ) => {
+    setTrainingParams((current) => ({ ...current, [field]: value }));
+  };
+
+  const handleTrainModel = async (modelType: RiskModelTypeT) => {
+    setTrainingModel(modelType);
+    setTrainingResult(null);
+    try {
+      const result = await trainModel({
+        model_type: modelType,
+        preset: trainingPreset,
+        training_params: showAdvancedTraining ? trainingParams : undefined,
+      });
+      setTrainingResult(result);
+      toast("Entrenamiento del modelo finalizado.", "success");
+    } catch {
+      toast("No se pudo entrenar el modelo.", "error");
+    } finally {
+      setTrainingModel(null);
     }
   };
 
@@ -188,40 +303,255 @@ export default function ScoringConfigPage() {
         </section>
 
         {isMlEngine && (
-          <div className="flex gap-3 rounded-xl border border-chart-4/30 bg-chart-4/5 px-4 py-4 text-sm text-chart-4">
+          <section className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+          <div className="flex gap-3 text-sm">
             <FlaskConical className="mt-0.5 size-5 shrink-0 text-chart-4" />
-            <div className="space-y-2">
-              <p className="font-semibold">Configuración del modelo ML</p>
-              <p className="opacity-90">
-                El puntaje en producción es la probabilidad de reprobar estimada
-                por la regresión logística. No se ajusta desde esta pantalla:
-                los pesos y umbrales del motor de reglas quedan ocultos porque
-                no afectan al ML.
-              </p>
-              <ul className="list-inside list-disc space-y-0.5 opacity-80">
-                <li>
-                  Entrenar o actualizar el modelo:{" "}
-                  <code className="rounded bg-chart-4/10 px-1 text-xs">
-                    python manage.py train_risk_model
-                  </code>
-                </li>
-                <li>
-                  Si el artefacto no existe, el sistema usa el motor de reglas
-                  como respaldo (con la última configuración de reglas
-                  guardada).
-                </li>
-              </ul>
-              <button
-                type="button"
-                onClick={() =>
-                  navigate(PROTECTED_ROUTES.ANALYTICS_MODEL_EVALUATOR)
-                }
-                className="mt-1 text-xs font-semibold text-chart-4 underline hover:opacity-80"
-              >
-                Abrir simulador para comparar reglas vs ML
-              </button>
+            <div className="flex-1 space-y-5">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-sm font-bold uppercase tracking-wide text-text-secondary">
+                      Entrenamiento ML
+                    </h2>
+                    <span
+                      className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary"
+                    >
+                      Activo en produccion
+                    </span>
+                  </div>
+                  <p className="mt-1 max-w-3xl text-sm text-text-secondary">
+                    Prepare los modelos predictivos sin cambiar el motor activo.
+                    Si no existe un artefacto ML, el sistema conserva reglas
+                    como respaldo.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate(PROTECTED_ROUTES.ANALYTICS_MODEL_EVALUATOR)
+                  }
+                  className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:bg-muted"
+                >
+                  Comparar reglas vs ML
+                </button>
+              </div>
+              <div className="space-y-3 border-t border-border pt-4">
+                <div>
+                  <h3 className="text-sm font-bold text-text">
+                    1. Elija un preset de entrenamiento
+                  </h3>
+                  <p className="mt-1 text-xs text-text-secondary">
+                    Atajos para parametros seguros del modelo predictivo.
+                  </p>
+                  <div className="mt-2 grid gap-2 md:grid-cols-3">
+                    {(Object.keys(TRAINING_PRESETS) as RiskTrainingPresetT[]).map(
+                      (preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => handleTrainingPresetChange(preset)}
+                          className={`min-h-24 rounded-lg border px-3 py-3 text-left transition ${
+                            trainingPreset === preset
+                              ? "border-chart-4 bg-chart-4/10 text-chart-4"
+                              : "border-border text-text hover:border-chart-4/40 hover:bg-chart-4/5"
+                          }`}
+                        >
+                          <span className="block text-sm font-bold">
+                            {TRAINING_PRESETS[preset].label}
+                          </span>
+                          <span className="mt-1 block text-xs leading-5 text-text-secondary">
+                            {TRAINING_PRESETS[preset].description}
+                          </span>
+                        </button>
+                      ),
+                    )}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowAdvancedTraining((value) => !value)}
+                  className="flex items-center gap-2 text-sm font-semibold text-text transition hover:text-chart-4"
+                >
+                  <SlidersHorizontal className="size-4" />
+                  {showAdvancedTraining
+                    ? "Ocultar parametros avanzados"
+                    : "Ajustar parametros avanzados"}
+                </button>
+
+                {showAdvancedTraining && (
+                  <div className="grid gap-3 md:grid-cols-3">
+                    <label className="space-y-1">
+                      <span className="text-xs font-medium text-text-secondary">
+                        Numero de arboles
+                      </span>
+                      <input
+                        type="number"
+                        min={50}
+                        max={1000}
+                        value={trainingParams.n_estimators}
+                        onChange={(event) =>
+                          updateTrainingParam(
+                            "n_estimators",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text"
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-xs font-medium text-text-secondary">
+                        Profundidad maxima
+                      </span>
+                      <input
+                        type="number"
+                        min={3}
+                        max={40}
+                        value={trainingParams.max_depth}
+                        onChange={(event) =>
+                          updateTrainingParam(
+                            "max_depth",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text"
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-xs font-medium text-text-secondary">
+                        Minimo por hoja
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={50}
+                        value={trainingParams.min_samples_leaf}
+                        onChange={(event) =>
+                          updateTrainingParam(
+                            "min_samples_leaf",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text"
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-xs font-medium text-text-secondary">
+                        Balanceo de clases
+                      </span>
+                      <select
+                        value={trainingParams.class_weight}
+                        onChange={(event) =>
+                          updateTrainingParam(
+                            "class_weight",
+                            event.target.value as RiskTrainingParamsT["class_weight"],
+                          )
+                        }
+                        className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text"
+                      >
+                        <option value="balanced">Balanceado</option>
+                        <option value="none">Sin balanceo</option>
+                      </select>
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-xs font-medium text-text-secondary">
+                        Folds de validacion
+                      </span>
+                      <input
+                        type="number"
+                        min={2}
+                        max={10}
+                        value={trainingParams.cv_splits}
+                        onChange={(event) =>
+                          updateTrainingParam(
+                            "cv_splits",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text"
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-xs font-medium text-text-secondary">
+                        Semilla
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={999999}
+                        value={trainingParams.random_state}
+                        onChange={(event) =>
+                          updateTrainingParam(
+                            "random_state",
+                            Number(event.target.value),
+                          )
+                        }
+                        className="w-full rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-text"
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+              <div className="space-y-3 border-t border-border pt-4">
+                <h3 className="text-sm font-bold text-text">
+                  2. Ejecute un entrenamiento
+                </h3>
+                <div className="grid gap-2 md:grid-cols-3">
+                {TRAINING_OPTIONS.map((option) => {
+                  const isTraining = trainingModel === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => handleTrainModel(option.value)}
+                      disabled={trainingModel !== null}
+                      className="flex min-h-28 flex-col justify-between rounded-lg border border-border bg-surface px-3 py-3 text-left transition hover:border-chart-4/50 hover:bg-chart-4/5 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <span>
+                        <span className="flex items-center gap-2 text-sm font-bold text-text">
+                          {isTraining ? (
+                            <LoaderCircle className="size-4 animate-spin" />
+                          ) : (
+                            <Play className="size-4" />
+                          )}
+                          {isTraining ? "Entrenando..." : option.label}
+                        </span>
+                        <span className="mt-1 block text-xs leading-5 text-text-secondary">
+                          {option.description}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+                </div>
+              </div>
+              {trainingResult && (
+                <div className="rounded-lg border border-chart-4/20 bg-surface px-3 py-2 text-xs text-text-secondary">
+                  <p className="font-semibold text-text">
+                    Ultimo entrenamiento:{" "}
+                    {
+                      TRAINING_OPTIONS.find(
+                        (option) =>
+                          option.value === trainingResult.model_type,
+                      )?.label
+                    }{" "}
+                    con preset {TRAINING_PRESETS[trainingResult.preset].label}
+                  </p>
+                  {trainingResult.output && (
+                    <pre className="mt-2 max-h-32 overflow-auto whitespace-pre-wrap rounded bg-muted p-2 text-[11px] leading-4 text-text-secondary">
+                      {trainingResult.output}
+                    </pre>
+                  )}
+                  {trainingResult.error_output && (
+                    <pre className="mt-2 max-h-32 overflow-auto whitespace-pre-wrap rounded bg-danger-bg p-2 text-[11px] leading-4 text-danger">
+                      {trainingResult.error_output}
+                    </pre>
+                  )}
+                </div>
+              )}
             </div>
           </div>
+          </section>
         )}
 
         {isRulesEngine && (

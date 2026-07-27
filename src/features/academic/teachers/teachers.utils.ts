@@ -1,8 +1,8 @@
 import * as Yup from "yup";
 
-export const teacherCreateSchema = Yup.object({
+const teacherPersonSchema = {
   document_number: Yup.string()
-    .required("El número de documento es obligatorio")
+    .required("El numero de documento es obligatorio")
     .max(20, "No debe exceder 20 caracteres"),
   names: Yup.string()
     .required("Los nombres son obligatorios")
@@ -11,27 +11,17 @@ export const teacherCreateSchema = Yup.object({
     .required("Los apellidos son obligatorios")
     .max(100, "No debe exceder 100 caracteres"),
   email: Yup.string()
-    .email("Debe ser un email válido")
+    .email("Debe ser un email valido")
     .required("El email es obligatorio")
     .max(254, "No debe exceder 254 caracteres"),
-  password: Yup.string()
-    .required("La contraseña es obligatoria")
-    .min(8, "La contraseña debe tener al menos 8 caracteres"),
-  role_id: Yup.number()
-    .min(1, "Debe seleccionar un rol")
-    .required("El rol es obligatorio"),
   birth_date: Yup.string(),
   phone: Yup.string().max(15, "No debe exceder 15 caracteres"),
   document_type: Yup.number().nullable(),
   parish: Yup.number().nullable(),
+};
+
+export const teacherCreateSchema = Yup.object({
+  ...teacherPersonSchema,
 });
 
-export const teacherEditSchema = Yup.object({
-  email: Yup.string()
-    .email("Debe ser un email válido")
-    .required("El email es obligatorio")
-    .max(254, "No debe exceder 254 caracteres"),
-  role_id: Yup.number()
-    .min(1, "Debe seleccionar un rol")
-    .required("El rol es obligatorio"),
-});
+export const teacherEditSchema = Yup.object(teacherPersonSchema);

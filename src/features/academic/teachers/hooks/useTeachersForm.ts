@@ -46,8 +46,6 @@ export const useTeachersForm = ({ create, update }: UseFormArgs) => {
           names: values.names,
           last_names: values.last_names,
           email: values.email,
-          password: values.password,
-          role_id: values.role_id,
           birth_date: values.birth_date || undefined,
           phone: values.phone || undefined,
           document_type: values.document_type ?? undefined,
@@ -71,7 +69,16 @@ export const useTeachersForm = ({ create, update }: UseFormArgs) => {
       const result = await unwrapMutation(
         {
           id: editingItem.id,
-          data: { email: values.email, role_id: values.role_id },
+          data: {
+            document_number: values.document_number,
+            names: values.names,
+            last_names: values.last_names,
+            email: values.email,
+            birth_date: values.birth_date || undefined,
+            phone: values.phone || undefined,
+            document_type: values.document_type ?? undefined,
+            parish: values.parish ?? undefined,
+          },
         },
         update,
       );

@@ -118,7 +118,7 @@ export const DashboardShowcase = memo(function DashboardShowcase() {
             <StatCard label="Estudiantes" value="1,234" />
             <StatCard label="Asistencia Global" value="92.5%" />
             <StatCard label="Promedio General" value="7.8" />
-            <StatCard label="Alertas Activas" value="12" />
+            <StatCard label="Alertas sin Atender" value="12" />
           </div>
         </div>
 

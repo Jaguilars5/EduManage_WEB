@@ -3,7 +3,10 @@ import { io, Socket } from "socket.io-client";
 
 import { tokenManager } from "@features/auth/auth-token.manager";
 
-const BACKEND_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const BACKEND_URL =
+  import.meta.env.VITE_SOCKET_URL ||
+  import.meta.env.VITE_API_URL ||
+  window.location.origin;
 const POLL_INTERVAL = 1000;
 
 export function useSocket() {

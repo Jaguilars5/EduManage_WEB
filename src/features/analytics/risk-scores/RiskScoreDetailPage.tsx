@@ -359,12 +359,12 @@ export default function RiskScoreDetailPage() {
         selectedScore.feature_importances.length > 0 && (
           <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
             <h3 className="text-sm font-bold uppercase tracking-wider text-text-secondary">
-              Por que este resultado? — Contribucion de cada variable
+              Por que este resultado? — Importancia global de variables
             </h3>
             <p className="mt-1 text-xs text-text-secondary">
-              Las variables con mayor peso en la decision del modelo ML. El
-              porcentaje indica cuanta influencia tuvo cada variable en el
-              puntaje final.
+              Estas importancias muestran que variables aprendio como mas
+              relevantes el modelo en el historico. No son una contribucion
+              causal exacta para este estudiante.
             </p>
             <div className="mt-4 overflow-hidden rounded-lg border border-border">
               <table className="min-w-full divide-y divide-border">
@@ -377,7 +377,7 @@ export default function RiskScoreDetailPage() {
                       Valor del estudiante
                     </th>
                     <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                      Peso en el modelo
+                      Importancia global
                     </th>
                   </tr>
                 </thead>
@@ -476,7 +476,7 @@ export default function RiskScoreDetailPage() {
             <p className="mt-1">
               Este puntaje se calculo usando{" "}
               {selectedScore.model_version.includes("sklearn")
-                ? "el modelo de Machine Learning (Random Forest) entrenado con datos historicos. Las 16 variables mostradas arriba son las caracteristicas de entrada del modelo."
+                ? "el modelo de Machine Learning (Random Forest) entrenado para estimar el riesgo academico general institucional con datos historicos. Las 16 variables mostradas arriba son las caracteristicas de entrada del modelo."
                 : "una formula ponderada basada en reglas de negocio (asistencia 35%, calificaciones 35%, conducta 30%)."}
             </p>
           </div>

@@ -3,9 +3,7 @@ import { X } from "lucide-react";
 
 import { inputClassname, selectClassname } from "@app/styles/styles";
 import { getTodayLocal } from "@features/academic/academic-period/academic-period.utils";
-import {
-    useBlockComponentOptions
-} from "@features/grading/block-components/hooks/useBlockComponentOptions";
+import { useBlockComponentOptions } from "@features/grading/block-components/hooks/useBlockComponentOptions";
 import { ErrorsInForm } from "@shared/components/ErrorsInForm";
 import { CustomInput, CustomSelect } from "@shared/components/Form";
 
@@ -22,7 +20,7 @@ const getFieldLabel = (field: string): string => {
     title: "Ti­tulo",
     teacher_subject_section: "Docente-Materia",
     activity_type: "Tipo",
-    max_score: "Punt. Mi¡x.",
+    max_score: "Punt. Minimo.",
     due_date: "Vencimiento",
     block_component: "Bloque",
     internal_weight: "Ponderacion",
@@ -252,7 +250,7 @@ export const EvaluativeActivityFormModal: React.FC<
           />
           <div className="grid grid-cols-2 gap-4">
             <CustomInput
-              label="Punt. Mi¡x."
+              label="Punt. Minimo."
               name="max_score"
               type="number"
               value={formik.values.max_score}

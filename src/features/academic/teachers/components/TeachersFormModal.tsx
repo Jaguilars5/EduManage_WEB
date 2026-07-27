@@ -3,12 +3,13 @@ import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { inputClassname, selectClassname } from "@app/styles/styles";
+import { useCityOptions } from "@features/students/student/hooks/useCityOptions";
+import { useDocumentTypeOptions } from "@features/students/student/hooks/useDocumentTypeOptions";
+import { useParishOptions } from "@features/students/student/hooks/useParishOptions";
 import { CustomInput, CustomSelect } from "@shared/components/Form";
-import { apiClient } from "@shared/services/api.client";
 
 import { teacherCreateSchema, teacherEditSchema } from "../teachers.utils";
 
-import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type {
   TeacherCreateFormValues,
@@ -18,15 +19,13 @@ import type {
 
 const getFieldLabel = (f: string): string =>
   ({
-    document_number: "N° Documento",
+    document_number: "Numero de documento",
     names: "Nombres",
     last_names: "Apellidos",
-    email: "Correo Electrónico",
-    password: "Contraseña",
-    role_id: "Rol",
-    birth_date: "Fecha de Nacimiento",
-    phone: "Teléfono",
-    document_type: "Tipo de Documento",
+    email: "Correo electronico",
+    birth_date: "Fecha de nacimiento",
+    phone: "Telefono",
+    document_type: "Tipo de documento",
     parish: "Parroquia",
     non_field_errors: "Error general",
   })[f] || f;
@@ -41,6 +40,28 @@ interface Props {
   onUpdate: (values: TeacherEditFormValues) => Promise<void>;
 }
 
+const emptyValues: TeacherCreateFormValues = {
+  document_number: "",
+  names: "",
+  last_names: "",
+  email: "",
+  birth_date: "",
+  phone: "",
+  document_type: null,
+  parish: null,
+};
+
+const buildEditValues = (teacher: TeacherT | null): TeacherEditFormValues => ({
+  document_number: teacher?.dni ?? "",
+  names: teacher?.names ?? "",
+  last_names: teacher?.last_names ?? "",
+  email: teacher?.email ?? "",
+  birth_date: teacher?.birth_date ?? "",
+  phone: teacher?.phone ?? "",
+  document_type: teacher?.document_type_id ?? null,
+  parish: teacher?.parish_id ?? null,
+});
+
 export const TeachersFormModal = ({
   isOpen,
   onClose,
@@ -50,52 +71,17 @@ export const TeachersFormModal = ({
   onCreate,
   onUpdate,
 }: Props) => {
-  const [roleOptions, setRoleOptions] = useState<SelectOptionT[]>([]);
-  const [documentTypeOptions, setDocumentTypeOptions] = useState<
-    SelectOptionT[]
-  >([]);
+  const [selectedCity, setSelectedCity] = useState("");
+  const { cityOptions } = useCityOptions();
+  const { documentTypeOptions } = useDocumentTypeOptions();
+  const { parishOptions } = useParishOptions(selectedCity);
 
   useEffect(() => {
-    apiClient
-      .get("/api/iam/roles/?page_size=100")
-      .then(({ data }) => {
-        const results = data.data?.results ?? data.data ?? [];
-        setRoleOptions(
-          results.map((r: { id: number; name: string }) => ({
-            label: r.name,
-            value: String(r.id),
-          })),
-        );
-      })
-      .catch(() => setRoleOptions([]));
-
-    apiClient
-      .get("/api/people/document-types/?page_size=100")
-      .then(({ data }) => {
-        const results = data.data?.results ?? data.data ?? [];
-        setDocumentTypeOptions(
-          results.map((d: { id: number; name: string }) => ({
-            label: d.name,
-            value: String(d.id),
-          })),
-        );
-      })
-      .catch(() => setDocumentTypeOptions([]));
-  }, []);
+    setSelectedCity(editingItem?.city_id ? String(editingItem.city_id) : "");
+  }, [editingItem?.city_id, isOpen]);
 
   const createFormik = useFormik<TeacherCreateFormValues>({
-    initialValues: {
-      document_number: "",
-      names: "",
-      last_names: "",
-      email: "",
-      password: "",
-      role_id: 0,
-      birth_date: "",
-      phone: "",
-      document_type: null,
-      parish: null,
-    },
+    initialValues: emptyValues,
     validationSchema: teacherCreateSchema,
     onSubmit: async (values) => {
       await onCreate(values);
@@ -104,10 +90,7 @@ export const TeachersFormModal = ({
   });
 
   const editFormik = useFormik<TeacherEditFormValues>({
-    initialValues: {
-      email: editingItem?.email ?? "",
-      role_id: editingItem?.role_id ?? 0,
-    },
+    initialValues: buildEditValues(editingItem),
     validationSchema: teacherEditSchema,
     onSubmit: async (values) => {
       await onUpdate(values);
@@ -162,23 +145,25 @@ export const TeachersFormModal = ({
                 </p>
                 {submitErrors.general.length > 0 && (
                   <ul>
-                    {submitErrors.general.map((e, i) => (
-                      <li key={i} className="text-sm text-danger">
-                        • {e}
+                    {submitErrors.general.map((error, index) => (
+                      <li key={index} className="text-sm text-danger">
+                        - {error}
                       </li>
                     ))}
                   </ul>
                 )}
                 {Object.keys(submitErrors.validation).length > 0 && (
                   <ul>
-                    {Object.entries(submitErrors.validation).map(([f, m]) => (
-                      <li key={f} className="text-sm text-danger">
-                        <span className="font-semibold">
-                          {getFieldLabel(f)}:
-                        </span>{" "}
-                        {m}
-                      </li>
-                    ))}
+                    {Object.entries(submitErrors.validation).map(
+                      ([field, message]) => (
+                        <li key={field} className="text-sm text-danger">
+                          <span className="font-semibold">
+                            {getFieldLabel(field)}:
+                          </span>{" "}
+                          {message}
+                        </li>
+                      ),
+                    )}
                   </ul>
                 )}
               </div>
@@ -187,143 +172,133 @@ export const TeachersFormModal = ({
         )}
 
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
-          {!isEdit && (
-            <>
-              <div className="grid grid-cols-2 gap-4">
-                <CustomInput
-                  label="N° Documento"
-                  name="document_number"
-                  value={
-                    (formik.values as TeacherCreateFormValues).document_number
-                  }
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  type="text"
-                  error={
-                    (formik.touched as unknown as TeacherCreateFormValues)
-                      .document_number
-                      ? (formik.errors as unknown as TeacherCreateFormValues)
-                          .document_number
-                      : undefined
-                  }
-                  className={inputClassname}
-                />
-                <CustomSelect
-                  label="Tipo de Documento"
-                  name="document_type"
-                  placeholder="Seleccionar"
-                  value={
-                    (formik.values as TeacherCreateFormValues).document_type !=
-                    null
-                      ? String(
-                          (formik.values as TeacherCreateFormValues)
-                            .document_type,
-                        )
-                      : ""
-                  }
-                  options={documentTypeOptions}
-                  onChange={(o) =>
-                    formik.setFieldValue(
-                      "document_type",
-                      o.value ? Number(o.value) : null,
-                    )
-                  }
-                  className={selectClassname}
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <CustomInput
-                  label="Nombres"
-                  name="names"
-                  value={(formik.values as TeacherCreateFormValues).names}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  type="text"
-                  error={
-                    (formik.touched as unknown as TeacherCreateFormValues).names
-                      ? (formik.errors as unknown as TeacherCreateFormValues)
-                          .names
-                      : undefined
-                  }
-                  className={inputClassname}
-                />
-                <CustomInput
-                  label="Apellidos"
-                  name="last_names"
-                  value={(formik.values as TeacherCreateFormValues).last_names}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  type="text"
-                  error={
-                    (formik.touched as unknown as TeacherCreateFormValues)
-                      .last_names
-                      ? (formik.errors as unknown as TeacherCreateFormValues)
-                          .last_names
-                      : undefined
-                  }
-                  className={inputClassname}
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <CustomInput
-                  label="Fecha de Nacimiento"
-                  name="birth_date"
-                  value={(formik.values as TeacherCreateFormValues).birth_date}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  type="date"
-                  className={inputClassname}
-                />
-                <CustomInput
-                  label="Teléfono"
-                  name="phone"
-                  value={(formik.values as TeacherCreateFormValues).phone}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  type="text"
-                  className={inputClassname}
-                />
-              </div>
-              <CustomInput
-                label="Contraseña"
-                name="password"
-                value={(formik.values as TeacherCreateFormValues).password}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                type="password"
-                error={
-                  (formik.touched as unknown as TeacherCreateFormValues)
-                    .password
-                    ? (formik.errors as unknown as TeacherCreateFormValues)
-                        .password
-                    : undefined
-                }
-                className={inputClassname}
-              />
-            </>
-          )}
+          <div className="grid grid-cols-2 gap-4">
+            <CustomInput
+              label="Numero de documento"
+              name="document_number"
+              value={formik.values.document_number}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              type="text"
+              error={
+                formik.touched.document_number
+                  ? formik.errors.document_number
+                  : undefined
+              }
+              className={inputClassname}
+            />
+            <CustomSelect
+              label="Tipo de documento"
+              name="document_type"
+              placeholder="Seleccionar"
+              value={
+                formik.values.document_type != null
+                  ? String(formik.values.document_type)
+                  : ""
+              }
+              options={documentTypeOptions}
+              onChange={(option) =>
+                formik.setFieldValue(
+                  "document_type",
+                  option.value ? Number(option.value) : null,
+                )
+              }
+              className={selectClassname}
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <CustomInput
+              label="Nombres"
+              name="names"
+              value={formik.values.names}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              type="text"
+              error={formik.touched.names ? formik.errors.names : undefined}
+              className={inputClassname}
+            />
+            <CustomInput
+              label="Apellidos"
+              name="last_names"
+              value={formik.values.last_names}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              type="text"
+              error={
+                formik.touched.last_names ? formik.errors.last_names : undefined
+              }
+              className={inputClassname}
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <CustomInput
+              label="Fecha de nacimiento"
+              name="birth_date"
+              value={formik.values.birth_date}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              type="date"
+              error={
+                formik.touched.birth_date ? formik.errors.birth_date : undefined
+              }
+              className={inputClassname}
+            />
+            <CustomInput
+              label="Telefono"
+              name="phone"
+              value={formik.values.phone}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              type="text"
+              error={formik.touched.phone ? formik.errors.phone : undefined}
+              className={inputClassname}
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <CustomSelect
+              name="city"
+              label="Ciudad"
+              placeholder="Seleccionar ciudad"
+              value={selectedCity}
+              options={cityOptions}
+              onChange={(option) => {
+                setSelectedCity(option.value as string);
+                formik.setFieldValue("parish", null);
+              }}
+              className={selectClassname}
+            />
+            <CustomSelect
+              name="parish"
+              label="Parroquia"
+              placeholder="Seleccionar parroquia"
+              value={
+                formik.values.parish != null ? String(formik.values.parish) : ""
+              }
+              options={selectedCity ? parishOptions : []}
+              onChange={(option) =>
+                formik.setFieldValue(
+                  "parish",
+                  option.value ? Number(option.value) : null,
+                )
+              }
+              className={selectClassname}
+            />
+          </div>
+
           <CustomInput
-            label="Correo Electrónico"
+            label="Correo electronico"
             name="email"
-            value={formik.values.email ?? ""}
+            value={formik.values.email}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             type="email"
             error={formik.touched.email ? formik.errors.email : undefined}
             className={inputClassname}
           />
-          <CustomSelect
-            name="role_id"
-            label="Rol"
-            placeholder="Seleccionar rol"
-            value={formik.values.role_id ? String(formik.values.role_id) : ""}
-            options={roleOptions}
-            onChange={(o) =>
-              formik.setFieldValue("role_id", o.value ? Number(o.value) : 0)
-            }
-            className={selectClassname}
-            error={formik.touched.role_id ? formik.errors.role_id : undefined}
-          />
+
           <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"

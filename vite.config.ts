@@ -4,6 +4,8 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 
+const proxyTarget = process.env.VITE_DEV_PROXY_TARGET || "http://127.0.0.1:8000";
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -19,9 +21,15 @@ export default defineConfig({
     },
   },
   server: {
+    allowedHosts: true,
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8000',
+        target: proxyTarget,
+        changeOrigin: true,
+      },
+      '/socket.io': {
+        target: proxyTarget,
+        ws: true,
         changeOrigin: true,
       },
     },

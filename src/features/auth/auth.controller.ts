@@ -15,22 +15,45 @@ import { loginSchema } from "./auth.utils";
 interface AuthFormValues {
   username: string;
   password: string;
+  rememberMe: boolean;
 }
-const initialValues: AuthFormValues = { username: "", password: "" };
+
+const REMEMBERED_USERNAME_KEY = "auth_remembered_username";
+
+const getRememberedUsername = (): string => {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem(REMEMBERED_USERNAME_KEY) ?? "";
+};
+
+const setRememberedUsername = (username: string, rememberMe: boolean): void => {
+  if (typeof window === "undefined") return;
+  if (rememberMe) {
+    localStorage.setItem(REMEMBERED_USERNAME_KEY, username);
+    return;
+  }
+  localStorage.removeItem(REMEMBERED_USERNAME_KEY);
+};
 
 export const useAuthForm = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const status = useAppSelector(selectAuthStatus);
   const authError = useAppSelector(selectAuthError);
+  const rememberedUsername = getRememberedUsername();
 
   const formik = useCustomFormik<AuthFormValues>({
-    initialValues,
+    initialValues: {
+      username: rememberedUsername,
+      password: "",
+      rememberMe: Boolean(rememberedUsername),
+    },
     validationSchema: loginSchema,
     onSubmit: async (values, helpers) => {
       try {
         dispatch(loginPending());
-        const result = await authService.login(values);
+        const { rememberMe, ...credentials } = values;
+        const result = await authService.login(credentials);
+        setRememberedUsername(credentials.username, rememberMe);
         dispatch(loginSuccess({ user: result.user }));
         if (result.user.must_change_password) {
           navigate("/change-password", { replace: true });

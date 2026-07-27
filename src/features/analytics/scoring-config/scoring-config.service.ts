@@ -9,6 +9,8 @@ import type {
   ScoringConfigServiceT,
   ScoringConfigUpdateDataT,
   ScoringPresetT,
+  TrainRiskModelRequestT,
+  TrainRiskModelResultT,
 } from "./scoring-config.types";
 
 // DRF serializa DecimalField como string (COERCE_DECIMAL_TO_STRING); normalizamos
@@ -67,6 +69,23 @@ class ScoringConfigService implements ScoringConfigServiceT {
         { preset },
       );
       return normalize(data.data);
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), { cause: error });
+    }
+  }
+
+  async trainModel(
+    request: TrainRiskModelRequestT,
+  ): Promise<TrainRiskModelResultT> {
+    try {
+      const { data } = await apiClient.post<
+        ResponseApi<TrainRiskModelResultT>
+      >(SCORING_CONFIG_ENDPOINTS.TRAIN_MODEL, {
+        model_type: request.model_type,
+        preset: request.preset,
+        ...(request.training_params ?? {}),
+      });
+      return data.data;
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }

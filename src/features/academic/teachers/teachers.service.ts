@@ -17,6 +17,41 @@ import type {
   TeacherUpdateParamsT,
 } from "./teachers.types";
 
+type RoleOptionResponseT = {
+  id: number;
+  name: string;
+  code?: string | null;
+};
+
+const normalizeText = (value: string): string =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+
+const getTeacherRoleId = async (): Promise<number> => {
+  const { data } = await apiClient.get<
+    ResponseApi<PaginatedData<RoleOptionResponseT> | RoleOptionResponseT[]>
+  >(`${TEACHERS_ENDPOINTS.ROLES}?page_size=100`);
+  const roles = Array.isArray(data.data) ? data.data : data.data.results;
+  const teacherRoleCodes = new Set(["docente", "teacher"]);
+  const teacherRoleNames = new Set(["docente", "teacher", "profesor"]);
+  const teacherRole = roles.find(
+    (role) =>
+      (role.code ? teacherRoleCodes.has(normalizeText(role.code)) : false) ||
+      teacherRoleNames.has(normalizeText(role.name)),
+  );
+
+  if (!teacherRole) {
+    throw new Error(
+      "No se encontro un rol de docente en el catalogo de roles",
+    );
+  }
+
+  return teacherRole.id;
+};
+
 class TeacherService implements TeacherServiceT {
   async list(params?: TeacherListParamsT): Promise<TeacherT[]> {
     try {
@@ -53,13 +88,14 @@ class TeacherService implements TeacherServiceT {
 
   async create(data: TeacherCreateDataT): Promise<TeacherT> {
     try {
+      const teacherRoleId = await getTeacherRoleId();
       const body: Record<string, unknown> = {
         document_number: data.document_number,
         names: data.names,
         last_names: data.last_names,
         email: data.email,
-        password: data.password,
-        role_id: data.role_id,
+        password: data.document_number,
+        role_id: teacherRoleId,
       };
       if (data.birth_date) body.birth_date = data.birth_date;
       if (data.phone) body.phone = data.phone;

@@ -152,7 +152,7 @@ export function TeacherDashboard({ userName = "" }: TeacherDashboardProps) {
           }
         />
         <StatCard
-          label="Alertas Activas"
+          label="Alertas sin Atender"
           value={formatNumber(d.active_alerts)}
           icon={AlertTriangle}
         />

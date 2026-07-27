@@ -97,3 +97,58 @@ export interface SimulateResponseT {
   config_usada: ConfigUsadaT;
   config_institucional: ConfigUsadaT;
 }
+
+export interface ModelFactorT {
+  feature: string;
+  label: string;
+  importance: number;
+  value: number;
+}
+
+export interface ProbabilityModelResultT {
+  probability?: number | null;
+  risk_level?: "bajo" | "medio" | "alto" | "desconocido";
+  model_type?: string;
+  factors?: ModelFactorT[];
+  error?: string;
+}
+
+export interface SimulateSubjectParamsT {
+  subject_code: string;
+  grade_in_subject: number;
+  grade_trend_in_subject: number;
+  attendance_in_subject: number;
+  formative_avg_in_subject: number;
+  summative_avg_in_subject: number;
+  prev_period_grade_in_subject: number;
+  attendance_rate: number;
+  consecutive_absences_max: number;
+  tardiness_count: number;
+  conduct_score: number;
+  severe_incidents_count: number;
+  age_grade_gap: number;
+  is_repeat: boolean;
+  has_special_needs: boolean;
+}
+
+export interface SimulateAnnualParamsT {
+  period_index: number;
+  attendance_rate: number;
+  consecutive_absences_max: number;
+  tardiness_count: number;
+  justified_absences: number;
+  unjustified_absences: number;
+  formative_avg_normalized: number;
+  summative_avg_normalized: number;
+  grade_trend_slope: number;
+  failing_subjects_count: number;
+  conduct_score: number;
+  severe_incidents_count: number;
+  family_notified_ratio: number;
+  prev_period_avg_grade: number;
+  age_grade_gap: number;
+  is_repeat: boolean;
+  has_special_needs: boolean;
+}
+
+export type SimulateDropoutParamsT = SimulateAnnualParamsT;
