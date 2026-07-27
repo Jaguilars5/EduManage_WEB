@@ -167,7 +167,7 @@ export default function RiskScoreListPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold text-text">
             Riesgo Academico
@@ -175,6 +175,25 @@ export default function RiskScoreListPage() {
           <p className="mt-1 text-sm text-text-secondary">
             {activePeriod.name} - {RISK_TYPE_LABELS[selectedRiskType]}
           </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <label
+            htmlFor="risk-type-view"
+            className="text-sm font-medium text-text-secondary"
+          >
+            Riesgo:
+          </label>
+          <select
+            id="risk-type-view"
+            value={selectedRiskType}
+            onChange={(e) => setSelectedRiskType(e.target.value as RiskTypeT)}
+            className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            disabled={isLoading || calcStatus === "running"}
+          >
+            <option value="general">{RISK_TYPE_LABELS.general}</option>
+            <option value="annual">{RISK_TYPE_LABELS.annual}</option>
+            <option value="dropout">{RISK_TYPE_LABELS.dropout}</option>
+          </select>
         </div>
       </div>
 
