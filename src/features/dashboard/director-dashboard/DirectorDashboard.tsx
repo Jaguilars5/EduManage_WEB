@@ -8,6 +8,7 @@ import { useAcademicPeriodController } from "@features/academic/academic-period"
 import type { AcademicPeriodT } from "@features/academic/academic-period";
 import { useDirectorDashboard } from "@features/analytics";
 import { analyticsService } from "@features/analytics/analytics.service";
+import { RISK_TYPE_LABELS } from "@features/analytics/analytics.utils";
 import { selectScoringConfig } from "@features/analytics/scoring-config/scoring-config.slice";
 import { Badge } from "@shared/components/Badge";
 import { PageHeader } from "@shared/components/PageHeader";
@@ -24,6 +25,7 @@ import {
 
 import type {
   CumulativeEnrollmentPointT,
+  RiskTypeT,
   SchoolYearEnrollmentT,
 } from "@features/analytics/analytics.types";
 export function DirectorDashboard() {
@@ -35,6 +37,8 @@ export function DirectorDashboard() {
   const scoringConfig = useAppSelector(selectScoringConfig);
 
   const [selectedPeriodId, setSelectedPeriodId] = useState<number | null>(null);
+  const [selectedRiskType, setSelectedRiskType] =
+    useState<RiskTypeT>("general");
   const [includeCity, setIncludeCity] = useState(false);
   const [includeParish, setIncludeParish] = useState(false);
   const [includeNeeds, setIncludeNeeds] = useState(false);
@@ -70,6 +74,7 @@ export function DirectorDashboard() {
     if (effectivePeriodId !== null) {
       loadDirectorDashboard({
         period_id: effectivePeriodId,
+        risk_type: selectedRiskType,
         include_risk_by_city: includeCity,
         include_risk_by_parish: includeParish,
         include_special_needs_gap: includeNeeds,
@@ -77,6 +82,7 @@ export function DirectorDashboard() {
     }
   }, [
     effectivePeriodId,
+    selectedRiskType,
     includeCity,
     includeParish,
     includeNeeds,
@@ -151,7 +157,29 @@ export function DirectorDashboard() {
           title="Dashboard"
           description="Resumen general del año escolar en curso"
         />
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label
+            htmlFor="risk-type-select"
+            className="text-sm font-medium text-text-secondary"
+          >
+            Riesgo:
+          </label>
+          <select
+            id="risk-type-select"
+            value={selectedRiskType}
+            onChange={(e) => {
+              setSelectedRiskType(e.target.value as RiskTypeT);
+              setIncludeCity(false);
+              setIncludeParish(false);
+              setIncludeNeeds(false);
+            }}
+            className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            disabled={isLoading}
+          >
+            <option value="general">{RISK_TYPE_LABELS.general}</option>
+            <option value="annual">{RISK_TYPE_LABELS.annual}</option>
+            <option value="dropout">{RISK_TYPE_LABELS.dropout}</option>
+          </select>
           <label
             htmlFor="period-select"
             className="text-sm font-medium text-text-secondary"

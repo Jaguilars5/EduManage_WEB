@@ -1,4 +1,5 @@
 export type RiskLabelT = "rojo" | "amarillo" | "verde";
+export type RiskTypeT = "general" | "annual" | "dropout";
 export type AlertTypeT =
   | "low_attendance"
   | "failing_grades"
@@ -173,6 +174,7 @@ export interface RiskScoreListParamsT {
   pageSize?: number;
   search?: string;
   risk_label?: RiskLabelT;
+  risk_type?: RiskTypeT;
   academic_period?: number;
   ordering?: string;
 }
@@ -184,6 +186,7 @@ export interface FeatureSnapshotListParamsT {
 
 export interface RecalculatePeriodParamsT {
   academic_period_id: number;
+  risk_type?: RiskTypeT;
 }
 
 export interface CalculateRiskParamsT {
@@ -257,6 +260,7 @@ export interface CriticalAlertT {
 export interface DirectorDashboardParamsT {
   period_id: number;
   school_year_id?: number;
+  risk_type?: RiskTypeT;
   include_risk_by_city?: boolean;
   include_risk_by_parish?: boolean;
   include_special_needs_gap?: boolean;

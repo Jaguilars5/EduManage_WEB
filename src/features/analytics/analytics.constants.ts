@@ -25,6 +25,7 @@ export const ANALYTICS_ENDPOINTS = {
   DASHBOARD_DIRECTOR: (params: {
     period_id: number;
     school_year_id?: number;
+    risk_type?: string;
     include_risk_by_city?: boolean;
     include_risk_by_parish?: boolean;
     include_special_needs_gap?: boolean;
@@ -32,6 +33,7 @@ export const ANALYTICS_ENDPOINTS = {
     const qs = new URLSearchParams({ period_id: String(params.period_id) });
     if (params.school_year_id)
       qs.set("school_year_id", String(params.school_year_id));
+    if (params.risk_type) qs.set("risk_type", params.risk_type);
     if (params.include_risk_by_city) qs.set("include_risk_by_city", "true");
     if (params.include_risk_by_parish) qs.set("include_risk_by_parish", "true");
     if (params.include_special_needs_gap)

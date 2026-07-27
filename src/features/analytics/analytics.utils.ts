@@ -1,4 +1,10 @@
-import type { RiskLabelT } from "./analytics.types";
+import type { RiskLabelT, RiskTypeT } from "./analytics.types";
+
+export const RISK_TYPE_LABELS: Record<RiskTypeT, string> = {
+  general: "Riesgo general",
+  annual: "Perdida anual",
+  dropout: "Desercion",
+};
 
 export const RISK_LABEL_CONFIG: Record<
   RiskLabelT,
@@ -62,6 +68,8 @@ export const ML_ENGINE_LABEL = "ML (Modelo predictivo)";
 
 export function getModelVersionLabel(version: string): string {
   if (!version) return "—";
+  if (version.startsWith("annual-risk")) return RISK_TYPE_LABELS.annual;
+  if (version.startsWith("dropout-risk")) return RISK_TYPE_LABELS.dropout;
   if (version.includes("rules-fallback")) return RULES_ENGINE_LABEL;
   if (version.includes("sklearn")) return ML_ENGINE_LABEL;
   return version;

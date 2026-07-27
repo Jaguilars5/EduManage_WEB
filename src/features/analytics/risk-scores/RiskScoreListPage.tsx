@@ -9,6 +9,9 @@ import { useAppDispatch } from "@shared/redux/hooks";
 import { RiskScoreTable } from "./components/RiskScoreTable";
 import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import { addCompletedTaskId } from "./risk-scores.slice";
+import { RISK_TYPE_LABELS } from "../analytics.utils";
+
+import type { RiskTypeT } from "../analytics.types";
 
 const SOCKET_FALLBACK_TIMEOUT_MS = 30_000;
 
@@ -30,6 +33,8 @@ export default function RiskScoreListPage() {
   } = useRiskScoreController();
 
   const [showConfirm, setShowConfirm] = useState(false);
+  const [selectedRiskType, setSelectedRiskType] =
+    useState<RiskTypeT>("general");
   const notifiedRef = useRef(false);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -53,9 +58,14 @@ export default function RiskScoreListPage() {
 
   useEffect(() => {
     if (activePeriodId !== null) {
-      loadScores({ academic_period: activePeriodId, page: 1, pageSize: 10 });
+      loadScores({
+        academic_period: activePeriodId,
+        risk_type: selectedRiskType,
+        page: 1,
+        pageSize: 10,
+      });
     }
-  }, [activePeriodId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activePeriodId, selectedRiskType]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (calcStatus === "done" && !notifiedRef.current) {
@@ -63,10 +73,15 @@ export default function RiskScoreListPage() {
       toast("Calculo completado. Los puntajes se han actualizado.", "success");
       resetCalc();
       if (activePeriodId !== null) {
-        loadScores({ academic_period: activePeriodId, page: 1, pageSize: 10 });
+        loadScores({
+          academic_period: activePeriodId,
+          risk_type: selectedRiskType,
+          page: 1,
+          pageSize: 10,
+        });
       }
     }
-  }, [calcStatus, activePeriodId, loadScores, resetCalc]);
+  }, [calcStatus, activePeriodId, loadScores, resetCalc, selectedRiskType]);
 
   useEffect(() => {
     if (calcStatus === "failed" && !notifiedRef.current) {
@@ -110,15 +125,23 @@ export default function RiskScoreListPage() {
   const handleRecalculate = useCallback(() => {
     if (!activePeriodId) return;
     notifiedRef.current = false;
-    recalculate({ academic_period_id: activePeriodId });
+    recalculate({
+      academic_period_id: activePeriodId,
+      risk_type: selectedRiskType,
+    });
     setShowConfirm(false);
-  }, [activePeriodId, recalculate]);
+  }, [activePeriodId, recalculate, selectedRiskType]);
 
   const retryLoad = useCallback(() => {
     if (activePeriodId !== null) {
-      loadScores({ academic_period: activePeriodId, page: 1, pageSize: 10 });
+      loadScores({
+        academic_period: activePeriodId,
+        risk_type: selectedRiskType,
+        page: 1,
+        pageSize: 10,
+      });
     }
-  }, [activePeriodId, loadScores]);
+  }, [activePeriodId, loadScores, selectedRiskType]);
 
   if (!activePeriod) {
     return (
@@ -150,7 +173,7 @@ export default function RiskScoreListPage() {
             Riesgo Academico
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            {activePeriod.name} — Puntaje = riesgo academico general institucional
+            {activePeriod.name} - {RISK_TYPE_LABELS[selectedRiskType]}
           </p>
         </div>
       </div>
@@ -186,6 +209,7 @@ export default function RiskScoreListPage() {
         isLoading={isLoading}
         loadScores={loadScores}
         academicPeriodId={activePeriodId ?? undefined}
+        riskType={selectedRiskType}
         onViewDetail={handleViewDetail}
         onRecalculate={() => setShowConfirm(true)}
         isCalculating={calcStatus === "running"}
@@ -195,8 +219,27 @@ export default function RiskScoreListPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="w-full max-w-md rounded-xl bg-surface p-6 shadow-xl">
             <h3 className="text-lg font-bold text-text">Recalcular riesgos</h3>
+            <div className="mt-4">
+              <label
+                htmlFor="risk-type-recalculate"
+                className="mb-1 block text-sm font-medium text-text-secondary"
+              >
+                Tipo de riesgo
+              </label>
+              <select
+                id="risk-type-recalculate"
+                value={selectedRiskType}
+                onChange={(e) => setSelectedRiskType(e.target.value as RiskTypeT)}
+                className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                disabled={calcStatus === "running"}
+              >
+                <option value="general">{RISK_TYPE_LABELS.general}</option>
+                <option value="annual">{RISK_TYPE_LABELS.annual}</option>
+                <option value="dropout">{RISK_TYPE_LABELS.dropout}</option>
+              </select>
+            </div>
             <p className="mt-2 text-sm text-text-secondary">
-              Estas seguro de recalcular los puntajes de riesgo para
+              Estas seguro de recalcular {RISK_TYPE_LABELS[selectedRiskType]} para
               <strong> {activePeriod.name}</strong>? Esta operacion puede tomar
               unos segundos dependiendo de la cantidad de estudiantes.
             </p>
@@ -214,7 +257,9 @@ export default function RiskScoreListPage() {
                 disabled={calcStatus === "running"}
                 className="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-fg transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {calcStatus === "running" ? "Calculando..." : "Recalcular"}
+                {calcStatus === "running"
+                  ? "Calculando..."
+                  : `Recalcular ${RISK_TYPE_LABELS[selectedRiskType]}`}
               </button>
             </div>
           </div>

@@ -15,7 +15,11 @@ import {
 } from "../../analytics.utils";
 
 import type { TableColumnProps } from "@shared/components/Table";
-import type { RiskLabelT, StudentRiskScoreT } from "../../analytics.types";
+import type {
+  RiskLabelT,
+  RiskTypeT,
+  StudentRiskScoreT,
+} from "../../analytics.types";
 import type { RiskScoreListParamsT } from "../../analytics.types";
 
 type RiskScoreTableProps = {
@@ -24,6 +28,7 @@ type RiskScoreTableProps = {
   isLoading: boolean;
   loadScores: (params?: RiskScoreListParamsT) => void;
   academicPeriodId?: number;
+  riskType: RiskTypeT;
   onViewDetail: (id: number) => void;
   onRecalculate: () => void;
   isCalculating: boolean;
@@ -35,6 +40,7 @@ export const RiskScoreTable = ({
   isLoading,
   loadScores,
   academicPeriodId,
+  riskType,
   onViewDetail,
   onRecalculate,
   isCalculating,
@@ -65,14 +71,23 @@ export const RiskScoreTable = ({
             ? ((overrides.risk_label || undefined) as RiskLabelT | undefined)
             : ((riskLabelFilter || undefined) as RiskLabelT | undefined),
         academic_period: academicPeriodId,
+        risk_type: riskType,
       });
     },
-    [loadScores, page, pageSize, search, riskLabelFilter, academicPeriodId],
+    [
+      loadScores,
+      page,
+      pageSize,
+      search,
+      riskLabelFilter,
+      academicPeriodId,
+      riskType,
+    ],
   );
 
   useEffect(() => {
     fetchData();
-  }, [academicPeriodId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [academicPeriodId, riskType]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearchChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -116,7 +131,7 @@ export const RiskScoreTable = ({
       label: "Puntaje",
       className: tableColumnsClassname,
       render: (s) => {
-        const label = deriveRiskLabelFromScore(s.risk_score);
+        const label = s.risk_label || deriveRiskLabelFromScore(s.risk_score);
         return (
           <div className="flex items-center gap-2">
             <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
@@ -137,7 +152,7 @@ export const RiskScoreTable = ({
       label: "Nivel",
       className: tableColumnsClassname,
       render: (s) => {
-        const label = deriveRiskLabelFromScore(s.risk_score);
+        const label = s.risk_label || deriveRiskLabelFromScore(s.risk_score);
         const config = RISK_LABEL_CONFIG[label];
         return <Badge variant={config.badgeVariant}>{config.label}</Badge>;
       },

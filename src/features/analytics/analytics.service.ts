@@ -193,6 +193,7 @@ class AnalyticsService {
       });
       if (params?.search) qs.set("search", params.search);
       if (params?.risk_label) qs.set("risk_label", params.risk_label);
+      if (params?.risk_type) qs.set("risk_type", params.risk_type);
       if (params?.academic_period)
         qs.set("academic_period", String(params.academic_period));
       if (params?.ordering) qs.set("ordering", params.ordering);
@@ -241,7 +242,10 @@ class AnalyticsService {
     try {
       const { data } = await apiClient.post<ResponseApi<BatchCalcResultT>>(
         RISK_SCORE_ENDPOINTS.RECALCULATE_PERIOD,
-        { academic_period_id: params.academic_period_id },
+        {
+          academic_period_id: params.academic_period_id,
+          risk_type: params.risk_type ?? "general",
+        },
       );
       return data.data;
     } catch (error) {
