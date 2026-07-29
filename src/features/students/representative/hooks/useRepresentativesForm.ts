@@ -51,6 +51,7 @@ export const useRepresentativesForm = ({
           phone,
           address,
           city,
+          parish,
           document_type,
           is_active,
         } = values;
@@ -65,6 +66,7 @@ export const useRepresentativesForm = ({
               phone,
               address,
               city,
+              parish,
               document_type,
               is_active,
             },
@@ -78,6 +80,8 @@ export const useRepresentativesForm = ({
         setSubmitErrors(r.errors);
       } else {
         const {
+          student,
+          kinship,
           dni,
           names,
           last_names,
@@ -85,17 +89,21 @@ export const useRepresentativesForm = ({
           phone,
           address,
           city,
+          parish,
           document_type,
         } = values;
         const r = await unwrapMutation(
           {
-            dni,
+            student,
+            kinship,
+            document_number: dni,
             names,
             last_names,
             email,
             phone,
             address,
             city,
+            parish,
             document_type,
           },
           create,

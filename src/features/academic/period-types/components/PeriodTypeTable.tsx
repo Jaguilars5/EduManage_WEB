@@ -50,6 +50,9 @@ export const PeriodTypeTable: React.FC<PeriodTypeTableProps> = ({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [ordering, setOrdering] = useState<PeriodTypeOrderingT>("name");
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasSearched, setHasSearched] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -78,10 +81,13 @@ export const PeriodTypeTable: React.FC<PeriodTypeTableProps> = ({
           pageSize,
           search: value || undefined,
           ordering,
+          filters: isActiveFilter !== undefined
+            ? { is_active: isActiveFilter }
+            : undefined,
         });
       }, 400);
     },
-    [fetchData, pageSize, ordering],
+    [fetchData, pageSize, ordering, isActiveFilter],
   );
 
   const handleOrdering = useCallback(
@@ -93,9 +99,28 @@ export const PeriodTypeTable: React.FC<PeriodTypeTableProps> = ({
         pageSize,
         search: search || undefined,
         ordering: value,
+        filters: isActiveFilter !== undefined
+          ? { is_active: isActiveFilter }
+          : undefined,
       });
     },
-    [fetchData, pageSize, search],
+    [fetchData, pageSize, search, isActiveFilter],
+  );
+
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        search: search || undefined,
+        ordering,
+        filters: parsed !== undefined ? { is_active: parsed } : undefined,
+      });
+    },
+    [fetchData, pageSize, search, ordering],
   );
 
   const hasNextPage = totalCount > page * pageSize;
@@ -135,6 +160,20 @@ export const PeriodTypeTable: React.FC<PeriodTypeTableProps> = ({
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar tipos de periodo..."
+        />
+
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
+          className={filterSelectClassname}
         />
 
         <CustomSelect
@@ -209,6 +248,9 @@ export const PeriodTypeTable: React.FC<PeriodTypeTableProps> = ({
             pageSize,
             search: search || undefined,
             ordering,
+            filters: isActiveFilter !== undefined
+              ? { is_active: isActiveFilter }
+              : undefined,
           });
         }}
         onPageSizeChange={(newSize) => {
@@ -219,6 +261,9 @@ export const PeriodTypeTable: React.FC<PeriodTypeTableProps> = ({
             pageSize: newSize,
             search: search || undefined,
             ordering,
+            filters: isActiveFilter !== undefined
+              ? { is_active: isActiveFilter }
+              : undefined,
           });
         }}
       />

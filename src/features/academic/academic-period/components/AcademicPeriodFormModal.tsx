@@ -50,17 +50,19 @@ const buildInitialCards = (
   schoolYearId: number,
 ): AcademicPeriodFormValues[] => {
   const divisions = Math.max(1, type.divisions_per_year);
-  const weight = Number((100 / divisions).toFixed(2));
+  const baseWeight = Math.floor((100 / divisions) * 100) / 100;
+  const remainder = Number((100 - baseWeight * divisions).toFixed(2));
   const abbrev = buildAbbreviation(type.name);
   return Array.from({ length: divisions }, (_, i) => {
     const seq = i + 1;
+    const year_weight = i === 0 ? baseWeight + remainder : baseWeight;
     return {
       code: `${abbrev}${seq}`,
       name: `${type.name} ${seq}`,
       period_type: type.id,
       start_date: "",
       end_date: "",
-      year_weight: weight,
+      year_weight,
       is_regular_period: true,
       school_year: schoolYearId,
       is_active: true,

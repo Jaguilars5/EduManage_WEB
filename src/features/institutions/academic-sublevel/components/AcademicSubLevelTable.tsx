@@ -31,6 +31,7 @@ interface AcademicSubLevelTableProps {
   isLoading: boolean;
   loadAcademicSubLevels: (p?: AcademicSubLevelListParamsT) => void;
   academicLevelOptions: { label: string; value: string }[];
+  defaultAcademicLevelId?: number;
   onEdit: (s: AcademicSubLevelT) => void;
   onView: (s: AcademicSubLevelT) => void;
   onDelete: (s: AcademicSubLevelT) => void;
@@ -43,6 +44,7 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
   isLoading,
   loadAcademicSubLevels,
   academicLevelOptions,
+  defaultAcademicLevelId,
   onEdit,
   onView,
   onDelete,
@@ -61,6 +63,7 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
   );
   const [hasSearched, setHasSearched] = useState(false);
   const dr = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const initialExecuted = useRef(false);
 
   const buildParams = useCallback(
     (
@@ -91,8 +94,17 @@ export const AcademicSubLevelTable: React.FC<AcademicSubLevelTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (initialExecuted.current) return;
+    if (defaultAcademicLevelId === undefined) return;
+    initialExecuted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAcademicLevel(defaultAcademicLevelId);
+    fetchData({
+      page: 1,
+      pageSize,
+      filters: { academic_level: defaultAcademicLevelId },
+    });
+  }, [defaultAcademicLevelId, fetchData, pageSize]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {

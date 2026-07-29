@@ -18,7 +18,10 @@ import { SUBJECT_ACADEMIC_CONFIG_PERMISSIONS } from "./subject-academic-config.c
 import type { SubjectAcademicConfigT } from "./subject-academic-config.types";
 
 export default function SubjectAcademicConfigsPage() {
+  const { allSubjectOptions } = useSubjectOptions(false);
   const { subjectOptions } = useSubjectOptions();
+
+  const { allAcademicGradeOptions } = useAcademicGradeOptions(false);
   const { academicGradeOptions } = useAcademicGradeOptions();
 
   const {
@@ -113,8 +116,8 @@ export default function SubjectAcademicConfigsPage() {
         totalCount={totalCount}
         isLoading={isLoading}
         loadSubjectAcademicConfigs={loadSubjectAcademicConfigs}
-        subjectOptions={subjectOptions}
-        academicGradeOptions={academicGradeOptions}
+        allSubjectOptions={allSubjectOptions}
+        allAcademicGradeOptions={allAcademicGradeOptions}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

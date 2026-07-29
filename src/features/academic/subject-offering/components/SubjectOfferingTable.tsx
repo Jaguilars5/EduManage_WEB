@@ -29,6 +29,7 @@ interface SubjectOfferingTableProps {
   schoolYearOptions: { label: string; value: string }[];
   sectionOptions: { label: string; value: string }[];
   subjectAcademicConfigOptions: { label: string; value: string }[];
+  defaultSchoolYearId?: number;
   onEdit: (offering: SubjectOfferingT) => void;
   onView: (offering: SubjectOfferingT) => void;
   onDelete: (offering: SubjectOfferingT) => void;
@@ -44,6 +45,7 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
   schoolYearOptions,
   sectionOptions,
   subjectAcademicConfigOptions,
+  defaultSchoolYearId,
   onEdit,
   onView,
   onDelete,
@@ -59,15 +61,20 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
   const [subjectAcademicConfig, setSubjectAcademicConfig] = useState<
     number | undefined
   >(undefined);
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasSearched, setHasSearched] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const initialExecuted = useRef(false);
 
   const buildFilters = useCallback(
     (overrides?: {
       school_year?: number;
       section?: number;
       subject_academic_config?: number;
+      is_active?: boolean;
     }): SubjectOfferingListParamsT["filters"] => {
       const nextSchoolYear =
         overrides?.school_year !== undefined
@@ -79,14 +86,17 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
         overrides?.subject_academic_config !== undefined
           ? overrides.subject_academic_config
           : subjectAcademicConfig;
+      const nextIsActive =
+        overrides?.is_active !== undefined ? overrides.is_active : isActiveFilter;
       const filters: NonNullable<SubjectOfferingListParamsT["filters"]> = {};
       if (nextSchoolYear) filters.school_year = nextSchoolYear;
       if (nextSection) filters.section = nextSection;
       if (nextSubjectAcademicConfig)
         filters.subject_academic_config = nextSubjectAcademicConfig;
+      if (nextIsActive !== undefined) filters.is_active = nextIsActive;
       return Object.keys(filters).length > 0 ? filters : undefined;
     },
-    [schoolYear, section, subjectAcademicConfig],
+    [schoolYear, section, subjectAcademicConfig, isActiveFilter],
   );
 
   const fetchData = useCallback(
@@ -97,8 +107,17 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData({ page: 1, pageSize: 10, ordering: "-id" });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (initialExecuted.current) return;
+    if (defaultSchoolYearId === undefined) return;
+    initialExecuted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYear(defaultSchoolYearId);
+    fetchData({
+      page: 1,
+      pageSize,
+      filters: { school_year: defaultSchoolYearId },
+    });
+  }, [defaultSchoolYearId, fetchData, pageSize]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -175,6 +194,22 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
         search: search || undefined,
         ordering,
         filters: buildFilters({ subject_academic_config: value ?? 0 }),
+      });
+    },
+    [fetchData, pageSize, search, ordering, buildFilters],
+  );
+
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        search: search || undefined,
+        ordering,
+        filters: buildFilters({ is_active: parsed }),
       });
     },
     [fetchData, pageSize, search, ordering, buildFilters],
@@ -258,6 +293,20 @@ export const SubjectOfferingTable: React.FC<SubjectOfferingTableProps> = ({
               option.value ? Number(option.value) : undefined,
             )
           }
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
 

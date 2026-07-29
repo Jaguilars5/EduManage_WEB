@@ -18,6 +18,7 @@ export interface AttendanceStatusListParamsT {
   pageSize?: number;
   search?: string;
   ordering?: AttendanceStatusOrderingT;
+  filters?: { is_active?: boolean };
 }
 
 export interface AttendanceStatusFormValues {

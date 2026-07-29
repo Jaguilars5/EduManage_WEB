@@ -28,6 +28,7 @@ export interface SubjectAcademicConfigListParamsT {
   filters?: {
     subject?: number;
     academic_grade?: number;
+    is_active?: boolean;
   };
   ordering?: SubjectAcademicConfigOrderingT;
 }

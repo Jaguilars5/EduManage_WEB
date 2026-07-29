@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
     filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
+import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
@@ -136,6 +137,17 @@ export const QualitativeScalesTable: React.FC<Props> = ({
       key: "numeric_equivalence",
       label: "Equivalencia",
       className: tableColumnsClassname,
+    },
+    {
+      key: "is_active",
+      label: "Estado",
+      className: tableColumnsClassname,
+      render: (s) =>
+        s.is_active ? (
+          <Badge variant="default">Activo</Badge>
+        ) : (
+          <Badge variant="outline">Inactivo</Badge>
+        ),
     },
   ];
 

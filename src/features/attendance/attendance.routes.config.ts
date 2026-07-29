@@ -38,7 +38,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         title: "Tomar Asistencia",
         isVisibleInNavbar: true,
         icon: null,
-        order: 0,
+        order: 1,
       },
       {
         key: "attendance-summary",
@@ -51,7 +51,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         title: "Resumen de Asistencia",
         isVisibleInNavbar: true,
         icon: null,
-        order: 1,
+        order: 2,
       },
       {
         key: "attendances",
@@ -64,7 +64,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         title: "Asistencias",
         isVisibleInNavbar: true,
         icon: null,
-        order: 0,
+        order: 3,
       },
       {
         key: "attendance-statuses",
@@ -78,7 +78,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         title: "Estados de Asistencia",
         isVisibleInNavbar: true,
         icon: null,
-        order: 0,
+        order: 4,
       },
       {
         key: "absence-types",
@@ -91,7 +91,7 @@ export const attendanceRoutes: RoutesConfigItem[] = [
         title: "Tipos de Ausencia",
         isVisibleInNavbar: true,
         icon: null,
-        order: 1,
+        order: 5,
       },
       {
         key: "student-attendance",

@@ -51,6 +51,7 @@ export interface AcademicPeriodListParamsT {
   filters?: {
     school_year?: number;
     period_type?: number;
+    is_active?: boolean;
   };
   ordering?: AcademicPeriodOrderingT;
 }

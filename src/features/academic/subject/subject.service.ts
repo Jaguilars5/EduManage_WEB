@@ -31,10 +31,15 @@ class SubjectService implements SubjectServiceT {
       const orderingQuery = params?.ordering
         ? `&ordering=${encodeURIComponent(params.ordering)}`
         : "";
+      const filters = params?.filters ?? {};
+      const fq = Object.entries(filters)
+        .filter(([, v]) => v !== undefined && v !== null)
+        .map(([k, v]) => `&${k}=${encodeURIComponent(String(v))}`)
+        .join("");
       const { data } = await apiClient.get<
         ResponseApi<PaginatedData<SubjectT>>
       >(
-        `${SUBJECT_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}`,
+        `${SUBJECT_ENDPOINTS.LIST}?page=${page}&page_size=${pageSize}${searchQuery}${orderingQuery}${fq}`,
       );
       return { items: data.data.results, count: data.data.count };
     } catch (error) {

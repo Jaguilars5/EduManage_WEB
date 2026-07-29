@@ -13,6 +13,7 @@ import authReducer from "@features/auth/auth.slice";
 import {
     behaviorEvaluationReducer, conductIncidentReducer, incidentTypeReducer, severityReducer
 } from "@features/behavior";
+import { catalogsReducer } from "@features/catalogs";
 import {
     activityTypesReducer, blockComponentsReducer, evaluationBlocksReducer,
     evaluativeActivityReducer, gradeHistoryReducer, periodGradeSummariesReducer,
@@ -96,6 +97,7 @@ export const store = configureStore({
       scoringConfig: scoringConfigReducer,
       earlyAlerts: earlyAlertReducer,
     }),
+    catalogs: catalogsReducer,
     attendance: attendanceCombinedReducer,
     behavior: behaviorReducer,
     teacher: teacherReducer,

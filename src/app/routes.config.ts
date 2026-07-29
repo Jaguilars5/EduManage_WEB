@@ -9,6 +9,7 @@ import { SCORING_CONFIG_PERMISSIONS } from "@features/analytics/scoring-config";
 import { attendanceRoutes } from "@features/attendance/attendance.routes.config";
 import { UserRoleEnum } from "@features/auth/auth.constants";
 import { behaviorRoutes } from "@features/behavior/behavior.routes.config";
+import { catalogsRoutes } from "@features/catalogs/catalogs.routes.config";
 import { designSystemRoutes } from "@features/design-system";
 import { gradingRoutes } from "@features/grading/grading.routes.config";
 import { iamRoutes } from "@features/iam/iam.routes.config";
@@ -102,6 +103,7 @@ export const protectedRoutes: RoutesConfigItem[] = [
   ...gradingRoutes,
   ...attendanceRoutes,
   ...behaviorRoutes,
+  ...catalogsRoutes,
   ...studentsRoutes,
   ...representativeRoutes,
   ...iamRoutes,
@@ -111,7 +113,7 @@ export const protectedRoutes: RoutesConfigItem[] = [
     isVisibleInNavbar: true,
     icon: BarChart3,
     title: "Analítica",
-    order: 6,
+    order: 9,
     permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
     roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.COUNSELOR],
     children: [

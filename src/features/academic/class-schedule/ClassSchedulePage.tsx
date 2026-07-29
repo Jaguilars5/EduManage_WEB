@@ -12,11 +12,14 @@ import { ClassScheduleTable } from "./components/ClassScheduleTable";
 import { ClassScheduleViewModal } from "./components/ClassScheduleViewModal";
 import { useClassScheduleController } from "./hooks/useClassScheduleController";
 import { useClassScheduleForm } from "./hooks/useClassScheduleForm";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 import { useTeacherSubjectSectionOptions } from "./hooks/useTeacherSubjectSectionOptions";
 
 import type { ClassScheduleT } from "./class-schedule.types";
 
 export default function ClassSchedulesPage() {
+  const { allSchoolYearOptions, activeSchoolYearId } = useSchoolYearOptions();
+  const { teacherSubjectSectionOptions: allTeacherSubjectSectionOptions } = useTeacherSubjectSectionOptions(false);
   const { teacherSubjectSectionOptions } = useTeacherSubjectSectionOptions();
 
   const {
@@ -109,7 +112,9 @@ export default function ClassSchedulesPage() {
         totalCount={totalCount}
         isLoading={isLoading}
         loadClassSchedules={loadClassSchedules}
-        teacherSubjectSectionOptions={teacherSubjectSectionOptions}
+        allTeacherSubjectSectionOptions={allTeacherSubjectSectionOptions}
+        allSchoolYearOptions={allSchoolYearOptions}
+        defaultSchoolYearId={activeSchoolYearId}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

@@ -4,11 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
     filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
+import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
 import { useBlockComponentFilterCatalogs } from "../hooks/useBlockComponentOptions";
+import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -34,6 +37,7 @@ interface BlockComponentsTableProps {
   onDelete: (s: BlockComponentT) => void;
   canEdit?: boolean;
   canDelete?: boolean;
+  defaultSchoolYearId?: number;
 }
 
 export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
@@ -46,6 +50,7 @@ export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
   onDelete,
   canEdit = true,
   canDelete = true,
+  defaultSchoolYearId,
 }) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -55,10 +60,14 @@ export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
   const [evalBlockFilter, setEvalBlockFilter] = useState<number | 0>(0);
   const [periodFilter, setPeriodFilter] = useState<number | 0>(0);
   const [statusFilter, setStatusFilter] = useState<string>("");
+  const [schoolYearFilter, setSchoolYearFilter] = useState<number | undefined>(defaultSchoolYearId);
 
-  const { evaluationBlockOptions, academicPeriodOptions, statusOptions } =
+  const { evaluationBlockOptions, statusOptions } =
     useBlockComponentFilterCatalogs();
+  const { allSchoolYearOptions } = useSchoolYearOptions(false);
+  const { academicPeriodOptions, activeAcademicPeriodId } = useAcademicPeriodOptions(false, schoolYearFilter);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const periodPreset = useRef(false);
 
   const buildFilters = useCallback(() => {
     const f: {
@@ -89,6 +98,28 @@ export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
       filters: buildFilters(),
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (periodPreset.current) return;
+    if (!activeAcademicPeriodId) return;
+    periodPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPeriodFilter(activeAcademicPeriodId);
+    fetchData({
+      page: 1,
+      pageSize,
+      filters: {
+        academic_period: activeAcademicPeriodId,
+        evaluation_block: evalBlockFilter || undefined,
+        is_active:
+          statusFilter === "active"
+            ? true
+            : statusFilter === "inactive"
+              ? false
+              : undefined,
+      },
+    });
+  }, [activeAcademicPeriodId, fetchData, pageSize, evalBlockFilter, statusFilter]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -197,6 +228,17 @@ export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
     [fetchData, pageSize, ordering, search, evalBlockFilter, periodFilter],
   );
 
+  const handleSchoolYearChange = useCallback(
+    (value: string) => {
+      const parsed = value ? Number(value) : undefined;
+      setSchoolYearFilter(parsed);
+      setPeriodFilter(0);
+      setPage(1);
+      fetchData({ page: 1, pageSize, ordering, filters: { ...buildFilters(), academic_period: 0 } });
+    },
+    [fetchData, pageSize, ordering, buildFilters],
+  );
+
   const hasNextPage = totalCount > page * pageSize;
 
   const columns: TableColumnProps<BlockComponentT>[] = [
@@ -217,6 +259,17 @@ export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
       label: "Ponderación",
       className: tableColumnsClassname,
       render: (s) => <span>{s.internal_weight}%</span>,
+    },
+    {
+      key: "is_active",
+      label: "Estado",
+      className: tableColumnsClassname,
+      render: (s) =>
+        s.is_active ? (
+          <Badge variant="default">Activo</Badge>
+        ) : (
+          <Badge variant="outline">Inactivo</Badge>
+        ),
     },
   ];
 
@@ -240,6 +293,15 @@ export const BlockComponentsTable: React.FC<BlockComponentsTableProps> = ({
           onChange={(option) =>
             handleEvalBlockFilterChange(option.value ? Number(option.value) : 0)
           }
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="filter-school-year"
+          label=""
+          placeholder="Año lectivo"
+          value={schoolYearFilter ? String(schoolYearFilter) : ""}
+          options={[{ label: "Todos", value: "" }, ...allSchoolYearOptions]}
+          onChange={(option) => handleSchoolYearChange(option.value as string)}
           className={filterSelectClassname}
         />
         <CustomSelect

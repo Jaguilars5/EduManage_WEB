@@ -37,6 +37,7 @@ export default function AcademicGradePage() {
     create: createAcademicGrade,
     update: updateAcademicGrade,
   });
+  const { allAcademicSubLevelOptions, activeAcademicSubLevelId } = useAcademicSubLevelOptions(false);
   const { academicSubLevelOptions } = useAcademicSubLevelOptions();
   const permissions = useAppSelector(selectUserPermissions);
   const canCreate = hasPermission(
@@ -97,7 +98,8 @@ export default function AcademicGradePage() {
         academicGrades={academicGrades}
         isLoading={isLoading}
         loadAcademicGrades={loadAcademicGrades}
-        academicSubLevelOptions={academicSubLevelOptions}
+        academicSubLevelOptions={allAcademicSubLevelOptions}
+        defaultAcademicSubLevelId={activeAcademicSubLevelId ?? undefined}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

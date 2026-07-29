@@ -13,9 +13,12 @@ interface Option {
   value: string;
 }
 
-export const useUserOptions = () => {
+export const useUserOptions = (activeOnly = true) => {
   const [userOptions, setUserOptions] = useState<Option[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingUsers, setLoading] = useState(true);
+  const [activeUserId, setActiveUserId] = useState<number | null>(null);
+
+  const [allUserOptions, setAllUserOptions] = useState<Option[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -23,15 +26,22 @@ export const useUserOptions = () => {
       .get<ResponseApi<UserT[]>>(`${TEACHER_ENDPOINTS.LIST}`)
       .then(({ data }) => {
         if (!cancelled) {
-          setUserOptions(
-            data.data.map((i) => {
+          const rawItems = data.data;
+          const filtered = activeOnly
+            ? rawItems.filter((i) => i.is_active)
+            : rawItems;
+          const buildOpts = (source: typeof rawItems) =>
+            source.map((i) => {
               const fullName = `${i.names} ${i.last_names}`.trim();
               return {
                 label: fullName || i.email || `Usuario ${i.id}`,
                 value: String(i.id),
               };
-            }),
-          );
+            });
+          setUserOptions(buildOpts(filtered));
+          setAllUserOptions(buildOpts(rawItems));
+          const active = rawItems.find((i) => i.is_active);
+          setActiveUserId(active?.id ?? null);
           setLoading(false);
         }
       })
@@ -41,7 +51,7 @@ export const useUserOptions = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [activeOnly]);
 
-  return { userOptions, loading };
+  return { userOptions, allUserOptions, loadingUsers, activeUserId };
 };

@@ -1,13 +1,8 @@
 import { useEffect, useReducer } from "react";
 
-import { apiClient } from "@shared/services/api.client";
+import { catalogService } from "@features/catalogs";
 
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
-
-interface ParishT {
-  id: number;
-  name: string;
-}
 
 export const useParishOptions = (cityId: string) => {
   const [options, dispatch] = useReducer(
@@ -43,14 +38,18 @@ export const useParishOptions = (cityId: string) => {
     }
     let cancelled = false;
     setLoading({ type: "loading" });
-    apiClient
-      .get(`/api/people/parishes/?city=${cityId}&page_size=100`)
-      .then(({ data }) => {
+    catalogService
+      .list("parishes", {
+        page: 1,
+        pageSize: 100,
+        isActive: true,
+        city: Number(cityId),
+      })
+      .then(({ items }) => {
         if (!cancelled) {
-          const results = data.data?.results ?? data.data ?? [];
           dispatch({
             type: "success",
-            options: results.map((p: ParishT) => ({
+            options: items.map((p) => ({
               label: p.name,
               value: String(p.id),
             })),

@@ -32,7 +32,7 @@ export const useAbsenceTypeOptions = () => {
     let cancelled = false;
     dispatch({ type: "loading" });
     absenceTypeService
-      .list({ page: 1, pageSize: 100 })
+      .list({ page: 1, pageSize: 100, filters: { is_active: true } })
       .then(({ items }) => {
         if (!cancelled)
           dispatch({

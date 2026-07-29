@@ -14,9 +14,6 @@ export const userCreateSchema = Yup.object({
     .email("Debe ser un email válido")
     .required("El email es obligatorio")
     .max(254, "No debe exceder 254 caracteres"),
-  password: Yup.string()
-    .required("La contraseña es obligatoria")
-    .min(8, "La contraseña debe tener al menos 8 caracteres"),
   role_id: Yup.number()
     .min(1, "Debe seleccionar un rol")
     .required("El rol es obligatorio"),

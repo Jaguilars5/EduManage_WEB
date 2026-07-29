@@ -141,7 +141,7 @@ export default function BehaviorEvaluationPage() {
                   Calcular Evaluacion
                 </h3>
                 <p className="mt-0.5 text-sm text-text-secondary">
-                  Seleccione la matricula y periodo para calcular
+                  Seleccione el estudiante y periodo para calcular
                 </p>
               </div>
               <button
@@ -154,7 +154,7 @@ export default function BehaviorEvaluationPage() {
             </div>
             <div className="space-y-4 p-5">
               <CustomSelect
-                label="Matrícula"
+                label="Estudiante"
                 name="enrollment_id"
                 value={calculateEnrollmentId ?? ""}
                 onChange={(option) =>

@@ -10,6 +10,7 @@ import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect"
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
@@ -59,8 +60,12 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
   const [hasSearched, setHasSearched] = useState(false);
   const [periodFilter, setPeriodFilter] = useState<number | 0>(0);
 
-  const { academicPeriodOptions } = useAcademicPeriodOptions();
+  const [schoolYearFilter, setSchoolYearFilter] = useState<number | undefined>(undefined);
+  const { allSchoolYearOptions, activeSchoolYearId } = useSchoolYearOptions(false);
+  const { academicPeriodOptions, activeAcademicPeriodId } = useAcademicPeriodOptions(false, schoolYearFilter);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const yearPreset = useRef(false);
+  const periodPreset = useRef(false);
 
   const buildFilters = useCallback(() => {
     const filters: Record<string, string | number | boolean> = {};
@@ -89,8 +94,13 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
   );
 
   useEffect(() => {
-    fetchData();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (yearPreset.current) return;
+    if (!activeSchoolYearId) return;
+    yearPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYearFilter(activeSchoolYearId);
+    fetchData({ page: 1 });
+  }, [activeSchoolYearId, fetchData]);
 
   const handleSearch = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -116,6 +126,17 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
     [fetchData],
   );
 
+  const handleSchoolYearChange = useCallback(
+    (option: SelectOptionT) => {
+      const parsed = option.value ? Number(option.value) : undefined;
+      setSchoolYearFilter(parsed);
+      setPeriodFilter(0);
+      setPage(1);
+      fetchData({ page: 1, filters: { academic_period: 0 } });
+    },
+    [fetchData],
+  );
+
   const handlePeriodChange = useCallback((option: SelectOptionT) => {
     setPeriodFilter(Number(option.value) || 0);
     setPage(1);
@@ -124,6 +145,18 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
   useEffect(() => {
     fetchData({ page: 1 });
   }, [periodFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (periodPreset.current) return;
+    if (!activeAcademicPeriodId) return;
+    periodPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPeriodFilter(activeAcademicPeriodId);
+    fetchData({
+      page: 1,
+      filters: { academic_period: activeAcademicPeriodId },
+    });
+  }, [activeAcademicPeriodId, fetchData]);
 
   const hasNextPage = totalCount > page * pageSize;
 
@@ -184,6 +217,15 @@ export const PeriodGradeSummariesTable: React.FC<Props> = ({
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar..."
+        />
+        <CustomSelect
+          name="filter-school-year"
+          label=""
+          placeholder="Año lectivo"
+          value={schoolYearFilter ? String(schoolYearFilter) : ""}
+          options={[{ label: "Todos", value: "" } as SelectOptionT, ...allSchoolYearOptions.map((o) => ({ label: o.label, value: o.value } as SelectOptionT))]}
+          onChange={handleSchoolYearChange}
+          className={filterSelectClassname}
         />
         <CustomSelect
           name="filter-period"

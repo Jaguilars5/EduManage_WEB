@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
     filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
 } from "@app/styles/styles";
+import { Badge } from "@shared/components/Badge";
 import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
@@ -33,6 +34,7 @@ interface AcademicPeriodTableProps {
   loadAcademicPeriods: (params?: AcademicPeriodListParamsT) => void;
   schoolYearOptions: { label: string; value: string }[];
   periodTypeOptions: { label: string; value: string }[];
+  defaultSchoolYearId?: number;
   onEdit: (academicPeriod: AcademicPeriodT) => void;
   onView: (academicPeriod: AcademicPeriodT) => void;
   onDelete: (academicPeriod: AcademicPeriodT) => void;
@@ -47,6 +49,7 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
   loadAcademicPeriods,
   schoolYearOptions,
   periodTypeOptions,
+  defaultSchoolYearId,
   onEdit,
   onView,
   onDelete,
@@ -59,19 +62,39 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
   const [ordering, setOrdering] = useState<AcademicPeriodOrderingT>("name");
   const [schoolYear, setSchoolYear] = useState<number | undefined>(undefined);
   const [periodType, setPeriodType] = useState<number | undefined>(undefined);
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasSearched, setHasSearched] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const initialExecuted = useRef(false);
 
   const buildFilters = useCallback(
-    (overrides?: { school_year?: number; period_type?: number }) => {
-      const next = {
-        school_year: overrides?.school_year ?? schoolYear,
-        period_type: overrides?.period_type ?? periodType,
-      };
-      return next;
+    (overrides?: {
+      school_year?: number;
+      period_type?: number;
+      is_active?: boolean;
+    }): AcademicPeriodListParamsT["filters"] => {
+      const nextSchoolYear =
+        overrides?.school_year !== undefined
+          ? overrides.school_year
+          : schoolYear;
+      const nextPeriodType =
+        overrides?.period_type !== undefined
+          ? overrides.period_type
+          : periodType;
+      const nextActive =
+        overrides?.is_active !== undefined
+          ? overrides.is_active
+          : isActiveFilter;
+      const filters: NonNullable<AcademicPeriodListParamsT["filters"]> = {};
+      if (nextSchoolYear) filters.school_year = nextSchoolYear;
+      if (nextPeriodType) filters.period_type = nextPeriodType;
+      if (nextActive !== undefined) filters.is_active = nextActive;
+      return Object.keys(filters).length > 0 ? filters : undefined;
     },
-    [schoolYear, periodType],
+    [schoolYear, periodType, isActiveFilter],
   );
 
   const fetchData = useCallback(
@@ -82,8 +105,17 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData({ page: 1, pageSize });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (initialExecuted.current) return;
+    if (defaultSchoolYearId === undefined) return;
+    initialExecuted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYear(defaultSchoolYearId);
+    fetchData({
+      page: 1,
+      pageSize,
+      filters: { school_year: defaultSchoolYearId },
+    });
+  }, [defaultSchoolYearId, fetchData, pageSize]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -150,6 +182,22 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
     [fetchData, pageSize, search, ordering, buildFilters],
   );
 
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        search: search || undefined,
+        ordering,
+        filters: buildFilters({ is_active: parsed }),
+      });
+    },
+    [fetchData, pageSize, search, ordering, buildFilters],
+  );
+
   const hasNextPage = totalCount > page * pageSize;
 
   const columns: TableColumnProps<AcademicPeriodT>[] = [
@@ -179,6 +227,17 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
       key: "end_date",
       label: "Fin",
       className: tableColumnsClassname,
+    },
+    {
+      key: "is_active",
+      label: "Estado",
+      className: tableColumnsClassname,
+      render: (p) =>
+        p.is_active ? (
+          <Badge variant="default">Activo</Badge>
+        ) : (
+          <Badge variant="outline">Inactivo</Badge>
+        ),
     },
   ];
 
@@ -219,6 +278,20 @@ export const AcademicPeriodTable: React.FC<AcademicPeriodTableProps> = ({
               option.value ? Number(option.value) : undefined,
             )
           }
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
 

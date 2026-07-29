@@ -12,6 +12,7 @@ export interface KinshipListParamsT {
   pageSize?: number;
   search?: string;
   ordering?: KinshipOrderingT;
+  filters?: { is_active?: boolean };
 }
 export type KinshipGetParamsT = number;
 import type { PaginatedResult } from "@shared/types/api.response.types";

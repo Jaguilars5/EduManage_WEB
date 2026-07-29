@@ -64,7 +64,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   // --- Estados derivados (sin efectos secundarios) ---
 
   const selectedOption = useMemo(
-    () => options.find((opt) => opt.value === value) ?? null,
+    () => options.find((opt) => String(opt.value) === String(value)) ?? null,
     [options, value],
   );
 

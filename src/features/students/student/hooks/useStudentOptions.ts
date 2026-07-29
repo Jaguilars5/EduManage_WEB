@@ -34,7 +34,7 @@ export const useStudentOptions = () => {
     let cancelled = false;
     setLoading({ type: "loading" });
     studentService
-      .list({ page: 1, pageSize: 100 })
+      .list({ page: 1, pageSize: 100, is_active: true })
       .then(({ items }) => {
         if (!cancelled) {
           dispatch({

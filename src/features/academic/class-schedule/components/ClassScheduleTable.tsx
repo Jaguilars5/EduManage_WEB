@@ -40,7 +40,9 @@ interface ClassScheduleTableProps {
   totalCount: number;
   isLoading: boolean;
   loadClassSchedules: (params?: ClassScheduleListParamsT) => void;
-  teacherSubjectSectionOptions: { label: string; value: string }[];
+  allTeacherSubjectSectionOptions: { label: string; value: string }[];
+  allSchoolYearOptions: { label: string; value: string }[];
+  defaultSchoolYearId?: number | null;
   onEdit: (schedule: ClassScheduleT) => void;
   onView: (schedule: ClassScheduleT) => void;
   onDelete: (schedule: ClassScheduleT) => void;
@@ -53,7 +55,9 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
   totalCount,
   isLoading,
   loadClassSchedules,
-  teacherSubjectSectionOptions,
+  allTeacherSubjectSectionOptions,
+  allSchoolYearOptions,
+  defaultSchoolYearId,
   onEdit,
   onView,
   onDelete,
@@ -69,6 +73,12 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
     number | undefined
   >(undefined);
   const [dayOfWeek, setDayOfWeek] = useState<number | undefined>(undefined);
+  const [schoolYearFilter, setSchoolYearFilter] = useState<
+    number | undefined
+  >(defaultSchoolYearId ?? undefined);
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasSearched, setHasSearched] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -77,12 +87,16 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
     (overrides?: {
       teacher_subject_section?: number;
       day_of_week?: number;
+      school_year?: number;
+      is_active?: boolean;
     }) => ({
       teacher_subject_section:
         overrides?.teacher_subject_section ?? teacherSubjectSection,
       day_of_week: overrides?.day_of_week ?? dayOfWeek,
+      school_year: overrides?.school_year ?? schoolYearFilter,
+      is_active: overrides?.is_active ?? isActiveFilter,
     }),
-    [teacherSubjectSection, dayOfWeek],
+    [teacherSubjectSection, dayOfWeek, schoolYearFilter, isActiveFilter],
   );
 
   const fetchData = useCallback(
@@ -146,6 +160,23 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
     [fetchData, pageSize, search, ordering, buildFilters],
   );
 
+  const handleSchoolYearChange = useCallback(
+    (value: string) => {
+      const parsed = value ? Number(value) : undefined;
+      setSchoolYearFilter(parsed);
+      setTeacherSubjectSection(undefined);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        search: search || undefined,
+        ordering,
+        filters: buildFilters({ school_year: parsed, teacher_subject_section: undefined }),
+      });
+    },
+    [fetchData, pageSize, search, ordering, buildFilters],
+  );
+
   const handleDayOfWeekChange = useCallback(
     (value: number | undefined) => {
       setDayOfWeek(value);
@@ -156,6 +187,22 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
         search: search || undefined,
         ordering,
         filters: buildFilters({ day_of_week: value }),
+      });
+    },
+    [fetchData, pageSize, search, ordering, buildFilters],
+  );
+
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        search: search || undefined,
+        ordering,
+        filters: buildFilters({ is_active: parsed }),
       });
     },
     [fetchData, pageSize, search, ordering, buildFilters],
@@ -218,13 +265,26 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
         />
 
         <CustomSelect
+          name="school_year"
+          label=""
+          placeholder="Año lectivo"
+          value={schoolYearFilter ? String(schoolYearFilter) : ""}
+          options={[
+            { label: "Todos", value: "" },
+            ...allSchoolYearOptions,
+          ]}
+          onChange={(option) => handleSchoolYearChange(option.value as string)}
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
           name="teacher_subject_section"
           label=""
           placeholder="Asignación"
           value={teacherSubjectSection ? String(teacherSubjectSection) : ""}
           options={[
             { label: "Todos", value: "" },
-            ...teacherSubjectSectionOptions,
+            ...allTeacherSubjectSectionOptions,
           ]}
           onChange={(option) =>
             handleTeacherSubjectSectionChange(
@@ -245,6 +305,20 @@ export const ClassScheduleTable: React.FC<ClassScheduleTableProps> = ({
               option.value ? Number(option.value) : undefined,
             )
           }
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
 

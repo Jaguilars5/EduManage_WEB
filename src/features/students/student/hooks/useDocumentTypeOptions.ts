@@ -1,13 +1,8 @@
 import { useEffect, useReducer } from "react";
 
-import { apiClient } from "@shared/services/api.client";
+import { catalogService } from "@features/catalogs";
 
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
-
-interface DocumentTypeT {
-  id: number;
-  name: string;
-}
 
 export const useDocumentTypeOptions = () => {
   const [options, dispatch] = useReducer(
@@ -39,14 +34,13 @@ export const useDocumentTypeOptions = () => {
   useEffect(() => {
     let cancelled = false;
     setLoading({ type: "loading" });
-    apiClient
-      .get("/api/people/document-types/?page_size=100")
-      .then(({ data }) => {
+    catalogService
+      .list("documentTypes", { page: 1, pageSize: 100, isActive: true })
+      .then(({ items }) => {
         if (!cancelled) {
-          const results = data.data?.results ?? data.data ?? [];
           dispatch({
             type: "success",
-            options: results.map((d: DocumentTypeT) => ({
+            options: items.map((d) => ({
               label: d.name,
               value: String(d.id),
             })),

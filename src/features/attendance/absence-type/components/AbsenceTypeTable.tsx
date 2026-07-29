@@ -50,15 +50,35 @@ export const AbsenceTypeTable: React.FC<AbsenceTypeTableProps> = ({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [ordering, setOrdering] = useState<AbsenceTypeOrderingT>("name");
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasSearched, setHasSearched] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const fetchData = useCallback(
-    (params?: AbsenceTypeListParamsT) => {
-      loadAbsenceTypes(params);
+  const buildParams = useCallback(
+    (overrides?: Partial<AbsenceTypeListParamsT>): AbsenceTypeListParamsT => {
+      const filters: { is_active?: boolean } = {};
+      const active = overrides?.filters?.is_active ?? isActiveFilter;
+      if (active !== undefined) filters.is_active = active;
+
+      return {
+        page: overrides?.page ?? page,
+        pageSize: overrides?.pageSize ?? pageSize,
+        search: (overrides?.search ?? search) || undefined,
+        ordering: overrides?.ordering ?? ordering,
+        ...(Object.keys(filters).length > 0 && { filters }),
+      };
     },
-    [loadAbsenceTypes],
+    [search, page, pageSize, ordering, isActiveFilter],
+  );
+
+  const fetchData = useCallback(
+    (overrides?: Partial<AbsenceTypeListParamsT>) => {
+      loadAbsenceTypes(buildParams(overrides));
+    },
+    [loadAbsenceTypes, buildParams],
   );
 
   useEffect(() => {
@@ -86,6 +106,16 @@ export const AbsenceTypeTable: React.FC<AbsenceTypeTableProps> = ({
       fetchData({ page: 1, pageSize, ordering: newOrdering });
     },
     [fetchData, pageSize],
+  );
+
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+      fetchData({ filters: { is_active: parsed } });
+    },
+    [fetchData],
   );
 
   const hasNextPage = totalCount > page * pageSize;
@@ -130,6 +160,19 @@ export const AbsenceTypeTable: React.FC<AbsenceTypeTableProps> = ({
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar tipos de ausencia..."
+        />
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
+          className={filterSelectClassname}
         />
         <CustomSelect
           name="ordering"

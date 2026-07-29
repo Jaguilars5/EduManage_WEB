@@ -1,8 +1,14 @@
 import { useFormik } from "formik";
 import { X } from "lucide-react";
+import { useState } from "react";
 
-import { checkboxClassname, inputClassname } from "@app/styles/styles";
-import { CustomCheckbox, CustomInput } from "@shared/components/Form";
+import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
+import { useKinshipOptions } from "@features/students";
+import { useCityOptions } from "@features/students/student/hooks/useCityOptions";
+import { useDocumentTypeOptions } from "@features/students/student/hooks/useDocumentTypeOptions";
+import { useParishOptions } from "@features/students/student/hooks/useParishOptions";
+import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
+import { useStudentOptions } from "@shared/hooks/useStudentOptions";
 
 import { representativeSchema } from "../representative.utils";
 
@@ -15,6 +21,8 @@ import type { SubmitErrorState } from "@shared/utils/validationErrors";
 
 const getFieldLabel = (f: string): string =>
   ({
+    student: "Estudiante",
+    kinship: "Parentesco",
     dni: "DNI",
     names: "Nombres",
     last_names: "Apellidos",
@@ -22,6 +30,7 @@ const getFieldLabel = (f: string): string =>
     phone: "Teléfono",
     address: "Dirección",
     city: "Ciudad",
+    parish: "Parroquia",
     document_type: "Tipo documento",
     non_field_errors: "Error general",
   })[f] || f;
@@ -41,9 +50,18 @@ export const RepresentativeFormModal = ({
   onSubmit,
   submitErrors,
 }: Props) => {
+  const [selectedCity, setSelectedCity] = useState<string>("");
+  const { studentOptions } = useStudentOptions();
+  const { kinshipOptions } = useKinshipOptions();
+  const { cityOptions } = useCityOptions();
+  const { parishOptions } = useParishOptions(selectedCity);
+  const { documentTypeOptions } = useDocumentTypeOptions();
+
   const getIV = (): RepresentativeFormValues => {
     if (editingRepresentative)
       return {
+        student: null,
+        kinship: "",
         dni: editingRepresentative.dni,
         names: editingRepresentative.names,
         last_names: editingRepresentative.last_names,
@@ -51,10 +69,13 @@ export const RepresentativeFormModal = ({
         phone: editingRepresentative.phone,
         address: editingRepresentative.address,
         city: editingRepresentative.city,
-        document_type: editingRepresentative.document_type,
+        parish: null,
+        document_type: null,
         is_active: editingRepresentative.is_active,
       };
     return {
+      student: null,
+      kinship: "",
       dni: "",
       names: "",
       last_names: "",
@@ -62,7 +83,8 @@ export const RepresentativeFormModal = ({
       phone: "",
       address: "",
       city: null,
-      document_type: "",
+      parish: null,
+      document_type: null,
       is_active: true,
     };
   };
@@ -136,6 +158,34 @@ export const RepresentativeFormModal = ({
           </div>
         )}
         <form onSubmit={formik.handleSubmit} className="space-y-4 p-5">
+          {!isEdit && (
+            <>
+              <CustomSelect
+                label="Estudiante *"
+                name="student"
+                placeholder="Seleccionar estudiante..."
+                value={formik.values.student != null ? String(formik.values.student) : ""}
+                onChange={(o) =>
+                  formik.setFieldValue("student", o.value ? Number(o.value) : null)
+                }
+                error={formik.touched.student ? formik.errors.student : undefined}
+                options={studentOptions}
+                className={selectClassname}
+              />
+              <CustomSelect
+                label="Parentesco *"
+                name="kinship"
+                placeholder="Seleccionar parentesco..."
+                value={formik.values.kinship}
+                onChange={(o) =>
+                  formik.setFieldValue("kinship", String(o.value))
+                }
+                error={formik.touched.kinship ? formik.errors.kinship : undefined}
+                options={kinshipOptions}
+                className={selectClassname}
+              />
+            </>
+          )}
           <div className="grid grid-cols-2 gap-4">
             <CustomInput
               label="DNI"
@@ -147,19 +197,17 @@ export const RepresentativeFormModal = ({
               error={formik.touched.dni ? formik.errors.dni : undefined}
               className={inputClassname}
             />
-            <CustomInput
+            <CustomSelect
               label="Tipo Documento"
               name="document_type"
-              value={formik.values.document_type}
-              onBlur={formik.handleBlur}
-              onChange={formik.handleChange}
-              type="text"
-              error={
-                formik.touched.document_type
-                  ? formik.errors.document_type
-                  : undefined
+              placeholder="Seleccionar"
+              value={formik.values.document_type != null ? String(formik.values.document_type) : ""}
+              onChange={(o) =>
+                formik.setFieldValue("document_type", o.value ? Number(o.value) : null)
               }
-              className={inputClassname}
+              error={formik.touched.document_type ? formik.errors.document_type : undefined}
+              options={documentTypeOptions}
+              className={selectClassname}
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -206,6 +254,31 @@ export const RepresentativeFormModal = ({
               type="text"
               error={formik.touched.phone ? formik.errors.phone : undefined}
               className={inputClassname}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <CustomSelect
+              label="Ciudad"
+              name="city"
+              placeholder="Seleccionar ciudad"
+              value={selectedCity}
+              options={cityOptions}
+              onChange={(o) => {
+                setSelectedCity(o.value as string);
+                formik.setFieldValue("parish", null);
+              }}
+              className={selectClassname}
+            />
+            <CustomSelect
+              label="Parroquia"
+              name="parish"
+              placeholder="Seleccionar parroquia"
+              value={formik.values.parish != null ? String(formik.values.parish) : ""}
+              options={selectedCity ? parishOptions : []}
+              onChange={(o) =>
+                formik.setFieldValue("parish", o.value ? Number(o.value) : null)
+              }
+              className={selectClassname}
             />
           </div>
           <CustomInput

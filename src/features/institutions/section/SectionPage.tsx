@@ -35,7 +35,9 @@ export default function SectionsPage() {
     closeModal,
     handleSubmit,
   } = useSectionForm({ create: createSection, update: updateSection });
+  const { allSchoolYearOptions, activeSchoolYearId } = useSchoolYearOptions(false);
   const { schoolYearOptions } = useSchoolYearOptions();
+  const { allAcademicGradeOptions } = useAcademicGradeOptions(false);
   const { academicGradeOptions } = useAcademicGradeOptions();
   const permissions = useAppSelector(selectUserPermissions);
   const canCreate = hasPermission(permissions, SECTION_PERMISSIONS.CREATE);
@@ -90,8 +92,9 @@ export default function SectionsPage() {
         sections={sections}
         isLoading={isLoading}
         loadSections={loadSections}
-        schoolYearOptions={schoolYearOptions}
-        academicGradeOptions={academicGradeOptions}
+        schoolYearOptions={allSchoolYearOptions}
+        academicGradeOptions={allAcademicGradeOptions}
+        defaultSchoolYearId={activeSchoolYearId ?? undefined}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

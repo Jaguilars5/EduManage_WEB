@@ -23,6 +23,9 @@ export interface PeriodTypeListParamsT {
   page?: number;
   pageSize?: number;
   search?: string;
+  filters?: {
+    is_active?: boolean;
+  };
   ordering?: PeriodTypeOrderingT;
 }
 

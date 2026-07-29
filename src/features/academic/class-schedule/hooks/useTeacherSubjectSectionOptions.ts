@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useState } from "react";
 
 import {
     teacherSubjectSectionService
@@ -9,7 +9,7 @@ interface Option {
   value: string;
 }
 
-export const useTeacherSubjectSectionOptions = () => {
+export const useTeacherSubjectSectionOptions = (activeOnly = true) => {
   const [teacherSubjectSectionOptions, dispatch] = useReducer(
     (
       _state: Option[],
@@ -22,6 +22,10 @@ export const useTeacherSubjectSectionOptions = () => {
       action.type === "loading",
     true,
   );
+  const [activeTeacherSubjectSectionId, setActiveId] = useState<number | null>(
+    null,
+  );
+  const [allTeacherSubjectSectionOptions, setAllTeacherSubjectSectionOptions] = useState<Option[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -30,9 +34,12 @@ export const useTeacherSubjectSectionOptions = () => {
       .list({ page: 1, pageSize: 100 })
       .then(({ items }) => {
         if (!cancelled) {
-          dispatch({
-            type: "success",
-            options: items.map((item) => ({
+          const rawItems = items;
+          const filtered = activeOnly
+            ? rawItems.filter((item) => item.is_active)
+            : rawItems;
+          const buildOpts = (source: typeof rawItems) =>
+            source.map((item) => ({
               label:
                 [
                   item.user_name,
@@ -43,8 +50,14 @@ export const useTeacherSubjectSectionOptions = () => {
                   .filter(Boolean)
                   .join(" · ") || `Asignación ${item.id}`,
               value: String(item.id),
-            })),
+            }));
+          dispatch({
+            type: "success",
+            options: buildOpts(filtered),
           });
+          setAllTeacherSubjectSectionOptions(buildOpts(rawItems));
+          const active = rawItems.find((item) => item.is_active);
+          setActiveId(active?.id ?? null);
           setLoading({ type: "done" });
         }
       })
@@ -57,7 +70,12 @@ export const useTeacherSubjectSectionOptions = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [activeOnly]);
 
-  return { teacherSubjectSectionOptions, loadingTeacherSubjectSections };
+  return {
+    teacherSubjectSectionOptions,
+    allTeacherSubjectSectionOptions,
+    loadingTeacherSubjectSections,
+    activeTeacherSubjectSectionId,
+  };
 };

@@ -19,7 +19,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
     isVisibleInNavbar: true,
     icon: GraduationCap,
     title: "Calificaciones",
-    order: 4,
+    order: 6,
     permission: [EVALUATIVE_ACTIVITY_PERMISSIONS.GET],
     roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER, UserRoleEnum.STUDENT],
     children: [
@@ -35,7 +35,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Tipos de Actividad",
         isVisibleInNavbar: true,
         icon: null,
-        order: 1,
+        order: 5,
       },
       {
         key: "qualitative-scales",
@@ -49,7 +49,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Escalas Cualitativas",
         isVisibleInNavbar: true,
         icon: null,
-        order: 2,
+        order: 6,
       },
       // ===================== MAESTRAS =====================
       {
@@ -64,7 +64,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Bloques de Evaluación",
         isVisibleInNavbar: true,
         icon: null,
-        order: 4,
+        order: 7,
       },
       {
         key: "block-components",
@@ -78,7 +78,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Componentes de Bloque",
         isVisibleInNavbar: true,
         icon: null,
-        order: 5,
+        order: 8,
       },
       // ===================== TRANSACCIONALES =====================
       {
@@ -93,7 +93,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Actividades Evaluativas",
         isVisibleInNavbar: true,
         icon: null,
-        order: 6,
+        order: 1,
       },
       {
         key: "gradebook",
@@ -106,7 +106,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Calificar",
         isVisibleInNavbar: true,
         icon: null,
-        order: 7,
+        order: 2,
       },
       {
         key: "student-notes",
@@ -119,7 +119,7 @@ export const gradingRoutes: RoutesConfigItem[] = [
         title: "Notas de Estudiantes",
         isVisibleInNavbar: true,
         icon: null,
-        order: 8,
+        order: 3,
       },
       {
         key: "period-grade-summaries",

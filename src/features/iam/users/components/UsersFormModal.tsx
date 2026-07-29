@@ -46,7 +46,6 @@ const createInitialValues: UserCreateFormValues = {
   names: "",
   last_names: "",
   email: "",
-  password: "",
   role_id: 0,
 };
 
@@ -186,21 +185,10 @@ export const UsersFormModal: React.FC<Props> = ({
                   disabled={isSubmitting}
                 />
               </div>
-              <CustomInput
-                label="Contrasena"
-                name="password"
-                value={(formValues as UserCreateFormValues).password}
-                onBlur={formik.handleBlur}
-                onChange={formik.handleChange}
-                type="password"
-                error={
-                  (formik.touched as Record<string, boolean>).password
-                    ? (formik.errors as Record<string, string>).password
-                    : undefined
-                }
-                className={inputClassname}
-                disabled={isSubmitting}
-              />
+              <p className="text-xs text-text-secondary">
+                La contraseña se generará automáticamente usando el número de documento.
+                Deberá cambiarla en el primer inicio de sesión.
+              </p>
             </>
           )}
           <CustomInput

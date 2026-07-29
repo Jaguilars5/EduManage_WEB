@@ -1,3 +1,4 @@
+import { School } from "lucide-react";
 import { lazy } from "react";
 
 import { UserRoleEnum } from "@features/auth";
@@ -14,7 +15,7 @@ export const institutionsRoutes: RoutesConfigItem[] = [
   {
     key: "institutions",
     isVisibleInNavbar: true,
-    icon: null,
+    icon: School,
     title: "Institución",
     order: 2,
     permission: [SCHOOL_YEAR_PERMISSIONS.GET],

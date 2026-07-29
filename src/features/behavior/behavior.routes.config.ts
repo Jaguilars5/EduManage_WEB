@@ -18,7 +18,7 @@ export const behaviorRoutes: RoutesConfigItem[] = [
     isVisibleInNavbar: true,
     icon: ClipboardCheck,
     title: "Conducta",
-    order: 6,
+    order: 8,
     permission: [
       BEHAVIOR_EVALUATION_PERMISSIONS.GET,
       CONDUCT_INCIDENT_PERMISSIONS.GET,
@@ -37,7 +37,7 @@ export const behaviorRoutes: RoutesConfigItem[] = [
         title: "Incidentes de Conducta",
         isVisibleInNavbar: true,
         icon: null,
-        order: 0,
+        order: 1,
       },
       {
         key: "severities",
@@ -48,7 +48,7 @@ export const behaviorRoutes: RoutesConfigItem[] = [
         title: "Severidades",
         isVisibleInNavbar: true,
         icon: null,
-        order: 0,
+        order: 4,
       },
       {
         key: "incident-types",
@@ -61,7 +61,7 @@ export const behaviorRoutes: RoutesConfigItem[] = [
         title: "Tipos de Incidente",
         isVisibleInNavbar: true,
         icon: null,
-        order: 1,
+        order: 3,
       },
       {
         key: "behavior-evaluations",
@@ -73,7 +73,7 @@ export const behaviorRoutes: RoutesConfigItem[] = [
         permission: [BEHAVIOR_EVALUATION_PERMISSIONS.GET],
         roles: [UserRoleEnum.DIRECTOR],
         title: "Evaluaciones de Conducta",
-        isVisibleInNavbar: false,
+        isVisibleInNavbar: true,
         icon: null,
         order: 2,
       },

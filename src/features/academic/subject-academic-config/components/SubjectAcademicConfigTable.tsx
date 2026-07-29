@@ -31,8 +31,8 @@ interface SubjectAcademicConfigTableProps {
   loadSubjectAcademicConfigs: (
     params?: SubjectAcademicConfigListParamsT,
   ) => void;
-  subjectOptions: { label: string; value: string }[];
-  academicGradeOptions: { label: string; value: string }[];
+  allSubjectOptions: { label: string; value: string }[];
+  allAcademicGradeOptions: { label: string; value: string }[];
   onEdit: (config: SubjectAcademicConfigT) => void;
   onView: (config: SubjectAcademicConfigT) => void;
   onDelete: (config: SubjectAcademicConfigT) => void;
@@ -47,8 +47,8 @@ export const SubjectAcademicConfigTable: React.FC<
   totalCount,
   isLoading,
   loadSubjectAcademicConfigs,
-  subjectOptions,
-  academicGradeOptions,
+  allSubjectOptions,
+  allAcademicGradeOptions,
   onEdit,
   onView,
   onDelete,
@@ -64,6 +64,9 @@ export const SubjectAcademicConfigTable: React.FC<
   const [academicGrade, setAcademicGrade] = useState<number | undefined>(
     undefined,
   );
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasSearched, setHasSearched] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -72,6 +75,7 @@ export const SubjectAcademicConfigTable: React.FC<
     (overrides?: {
       subject?: number;
       academic_grade?: number;
+      is_active?: boolean;
     }): SubjectAcademicConfigListParamsT["filters"] => {
       const nextSubject =
         overrides?.subject !== undefined ? overrides.subject : subject;
@@ -79,13 +83,16 @@ export const SubjectAcademicConfigTable: React.FC<
         overrides?.academic_grade !== undefined
           ? overrides.academic_grade
           : academicGrade;
+      const nextIsActive =
+        overrides?.is_active !== undefined ? overrides.is_active : isActiveFilter;
       const filters: NonNullable<SubjectAcademicConfigListParamsT["filters"]> =
         {};
       if (nextSubject) filters.subject = nextSubject;
       if (nextAcademicGrade) filters.academic_grade = nextAcademicGrade;
+      if (nextIsActive !== undefined) filters.is_active = nextIsActive;
       return Object.keys(filters).length > 0 ? filters : undefined;
     },
-    [subject, academicGrade],
+    [subject, academicGrade, isActiveFilter],
   );
 
   const fetchData = useCallback(
@@ -96,7 +103,7 @@ export const SubjectAcademicConfigTable: React.FC<
   );
 
   useEffect(() => {
-    fetchData({ page: 1, pageSize: 10, ordering: "weekly_hours" });
+    fetchData({ page: 1, pageSize, ordering: "weekly_hours" });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearch = useCallback(
@@ -164,6 +171,22 @@ export const SubjectAcademicConfigTable: React.FC<
     [fetchData, pageSize, search, ordering, buildFilters],
   );
 
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        search: search || undefined,
+        ordering,
+        filters: buildFilters({ is_active: parsed }),
+      });
+    },
+    [fetchData, pageSize, search, ordering, buildFilters],
+  );
+
   const hasNextPage = totalCount > page * pageSize;
 
   const columns: TableColumnProps<SubjectAcademicConfigT>[] = [
@@ -223,7 +246,7 @@ export const SubjectAcademicConfigTable: React.FC<
           label=""
           placeholder="Materia"
           value={subject ? String(subject) : ""}
-          options={[{ label: "Todos", value: "" }, ...subjectOptions]}
+          options={[{ label: "Todos", value: "" }, ...allSubjectOptions]}
           onChange={(option) =>
             handleSubjectChange(option.value ? Number(option.value) : undefined)
           }
@@ -235,12 +258,26 @@ export const SubjectAcademicConfigTable: React.FC<
           label=""
           placeholder="Grado"
           value={academicGrade ? String(academicGrade) : ""}
-          options={[{ label: "Todos", value: "" }, ...academicGradeOptions]}
+          options={[{ label: "Todos", value: "" }, ...allAcademicGradeOptions]}
           onChange={(option) =>
             handleAcademicGradeChange(
               option.value ? Number(option.value) : undefined,
             )
           }
+          className={filterSelectClassname}
+        />
+
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
 

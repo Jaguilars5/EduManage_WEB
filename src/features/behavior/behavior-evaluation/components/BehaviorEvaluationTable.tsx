@@ -9,9 +9,9 @@ import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
-import {
-    useAcademicPeriodOptions, useEnrollmentOptions
-} from "../../conduct-incident/hooks/useConductIncidentOptions";
+import { useEnrollmentOptions } from "../../conduct-incident/hooks/useConductIncidentOptions";
+import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
@@ -38,6 +38,7 @@ interface BehaviorEvaluationTableProps {
   onEdit: (e: BehaviorEvaluationT) => void;
   onView: (e: BehaviorEvaluationT) => void;
   canEdit?: boolean;
+  defaultSchoolYearId?: number;
 }
 
 export const BehaviorEvaluationTable: React.FC<
@@ -50,6 +51,7 @@ export const BehaviorEvaluationTable: React.FC<
   onEdit,
   onView,
   canEdit = true,
+  defaultSchoolYearId,
 }) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -58,9 +60,12 @@ export const BehaviorEvaluationTable: React.FC<
   const [hasSearched, setHasSearched] = useState(false);
   const [enrollmentFilter, setEnrollmentFilter] = useState<number | 0>(0);
   const [periodFilter, setPeriodFilter] = useState<number | 0>(0);
+  const [schoolYearFilter, setSchoolYearFilter] = useState<number | undefined>(defaultSchoolYearId);
   const { enrollmentOptions } = useEnrollmentOptions();
-  const { academicPeriodOptions } = useAcademicPeriodOptions();
+  const { allSchoolYearOptions } = useSchoolYearOptions(false);
+  const { academicPeriodOptions, activeAcademicPeriodId } = useAcademicPeriodOptions(false, schoolYearFilter);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const periodPreset = useRef(false);
 
   const buildFilters = useCallback(() => {
     const filters: { enrollment?: number; academic_period?: number } = {};
@@ -85,6 +90,22 @@ export const BehaviorEvaluationTable: React.FC<
       filters: buildFilters(),
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (periodPreset.current) return;
+    if (!activeAcademicPeriodId) return;
+    periodPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPeriodFilter(activeAcademicPeriodId);
+    fetchData({
+      page: 1,
+      pageSize,
+      filters: {
+        academic_period: activeAcademicPeriodId,
+        enrollment: enrollmentFilter || undefined,
+      },
+    });
+  }, [activeAcademicPeriodId, fetchData, pageSize, enrollmentFilter]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -155,6 +176,17 @@ export const BehaviorEvaluationTable: React.FC<
       });
     },
     [fetchData, pageSize, ordering, search, enrollmentFilter],
+  );
+
+  const handleSchoolYearChange = useCallback(
+    (value: string) => {
+      const parsed = value ? Number(value) : undefined;
+      setSchoolYearFilter(parsed);
+      setPeriodFilter(0);
+      setPage(1);
+      fetchData({ page: 1, pageSize, ordering, filters: { ...buildFilters(), academic_period: 0 } });
+    },
+    [fetchData, pageSize, ordering, buildFilters],
   );
 
   const hasNextPage = totalCount > page * pageSize;
@@ -233,11 +265,20 @@ export const BehaviorEvaluationTable: React.FC<
           className={filterSelectClassname}
         />
         <CustomSelect
+          name="filter-school-year"
+          label=""
+          placeholder="Año lectivo"
+          value={schoolYearFilter ? String(schoolYearFilter) : ""}
+          options={[{ label: "Todos", value: "" }, ...allSchoolYearOptions]}
+          onChange={(option) => handleSchoolYearChange(option.value as string)}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
           name="filter-period"
           label=""
           placeholder="Todos los períodos"
           value={periodFilter}
-          options={academicPeriodOptions}
+          options={[{ label: "Todos", value: "" }, ...academicPeriodOptions]}
           onChange={(option) =>
             handlePeriodFilterChange(option.value ? Number(option.value) : 0)
           }

@@ -31,6 +31,7 @@ interface SectionTableProps {
   loadSections: (params?: SectionListParamsT) => void;
   schoolYearOptions: { label: string; value: string }[];
   academicGradeOptions: { label: string; value: string }[];
+  defaultSchoolYearId?: number;
   onEdit: (section: SectionT) => void;
   onView: (section: SectionT) => void;
   onDelete: (section: SectionT) => void;
@@ -44,6 +45,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
   loadSections,
   schoolYearOptions,
   academicGradeOptions,
+  defaultSchoolYearId,
   onEdit,
   onView,
   onDelete,
@@ -63,6 +65,7 @@ export const SectionTable: React.FC<SectionTableProps> = ({
   );
   const [hasSearched, setHasSearched] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const initialExecuted = useRef(false);
 
   const buildFilters = useCallback(
     (overrides?: {
@@ -99,8 +102,17 @@ export const SectionTable: React.FC<SectionTableProps> = ({
   );
 
   useEffect(() => {
-    fetchData({ page: 1, pageSize });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (initialExecuted.current) return;
+    if (defaultSchoolYearId === undefined) return;
+    initialExecuted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYear(defaultSchoolYearId);
+    fetchData({
+      page: 1,
+      pageSize,
+      filters: { school_year: defaultSchoolYearId },
+    });
+  }, [defaultSchoolYearId, fetchData, pageSize]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {

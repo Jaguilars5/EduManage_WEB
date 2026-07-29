@@ -34,7 +34,7 @@ export const useAttendanceStatusOptions = () => {
     let cancelled = false;
     dispatch({ type: "loading" });
     attendanceStatusService
-      .list({ page: 1, pageSize: 100 })
+      .list({ page: 1, pageSize: 100, filters: { is_active: true } })
       .then(({ items }) => {
         if (!cancelled)
           dispatch({

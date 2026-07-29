@@ -1,6 +1,6 @@
 import { useEffect, useReducer } from "react";
 
-import { specialNeedsTypeService } from "../special-needs-type.service";
+import { catalogService } from "@features/catalogs";
 
 export const useSpecialNeedsTypeOptions = () => {
   const [options, dispatch] = useReducer(
@@ -34,8 +34,8 @@ export const useSpecialNeedsTypeOptions = () => {
   useEffect(() => {
     let cancelled = false;
     setLoading({ type: "loading" });
-    specialNeedsTypeService
-      .list({ page: 1, pageSize: 100 })
+    catalogService
+      .list("specialNeedsTypes", { page: 1, pageSize: 100, isActive: true })
       .then(({ items }) => {
         if (!cancelled) {
           dispatch({

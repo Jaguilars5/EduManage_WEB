@@ -18,7 +18,7 @@ const getFieldLabel = (field: string): string => {
     incident_type: "Tipo de incidente",
     severity: "Severidad",
     academic_period: "Periodo academico",
-    enrollment: "Matricula",
+    enrollment: "Estudiante",
     incident_date: "Fecha",
     description: "Descripcion",
     actions_taken: "Acciones tomadas",
@@ -161,7 +161,7 @@ export const ConductIncidentFormModal: React.FC<
           </div>
           <div className="grid grid-cols-2 gap-4">
             <CustomSelect
-              label="Matricula"
+              label="Estudiante"
               name="enrollment"
               value={formik.values.enrollment ?? ""}
               onBlur={formik.handleBlur}

@@ -9,8 +9,6 @@ import { CustomSelect, SearchInput } from "@shared/components/Form";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
-import { useEnrollmentOptions } from "../hooks/useConductIncidentOptions";
-
 import type { TableColumnProps } from "@shared/components/Table";
 import type {
   ConductIncidentListParamsT,
@@ -31,6 +29,8 @@ interface ConductIncidentTableProps {
   onEdit: (e: ConductIncidentT) => void;
   onView: (e: ConductIncidentT) => void;
   canEdit?: boolean;
+  allEnrollmentOptions?: { label: string; value: string }[];
+  defaultEnrollmentId?: number | null;
 }
 
 export const ConductIncidentTable: React.FC<ConductIncidentTableProps> = ({
@@ -41,6 +41,8 @@ export const ConductIncidentTable: React.FC<ConductIncidentTableProps> = ({
   onEdit,
   onView,
   canEdit = true,
+  allEnrollmentOptions = [],
+  defaultEnrollmentId,
 }) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -48,9 +50,11 @@ export const ConductIncidentTable: React.FC<ConductIncidentTableProps> = ({
   const [ordering, setOrdering] =
     useState<ConductIncidentOrderingT>("-incident_date");
   const [hasSearched, setHasSearched] = useState(false);
-  const [enrollmentFilter, setEnrollmentFilter] = useState<number | 0>(0);
-  const { enrollmentOptions } = useEnrollmentOptions();
+  const [enrollmentFilter, setEnrollmentFilter] = useState<
+    number | undefined
+  >(undefined);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const initialExecuted = useRef(false);
 
   const buildFilters = useCallback(() => {
     const filters: { enrollment?: number } = {};
@@ -66,14 +70,21 @@ export const ConductIncidentTable: React.FC<ConductIncidentTableProps> = ({
   );
 
   useEffect(() => {
+    if (initialExecuted.current) return;
+    if (
+      defaultEnrollmentId === undefined ||
+      defaultEnrollmentId === null
+    )
+      return;
+    initialExecuted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEnrollmentFilter(defaultEnrollmentId);
     fetchData({
       page: 1,
       pageSize,
-      ordering,
-      search: search || undefined,
-      filters: buildFilters(),
+      filters: { enrollment: defaultEnrollmentId },
     });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [defaultEnrollmentId, fetchData, pageSize]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -173,8 +184,8 @@ export const ConductIncidentTable: React.FC<ConductIncidentTableProps> = ({
           name="filter-enrollment"
           label=""
           placeholder="Todos los estudiantes"
-          value={enrollmentFilter}
-          options={enrollmentOptions}
+           value={enrollmentFilter ?? ""}
+          options={allEnrollmentOptions}
           onChange={(option) =>
             handleEnrollmentFilterChange(
               option.value ? Number(option.value) : 0,

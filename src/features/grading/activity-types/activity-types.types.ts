@@ -18,6 +18,7 @@ export interface ActivityTypeListParamsT {
   pageSize?: number;
   search?: string;
   ordering?: ActivityTypeOrderingT;
+  filters?: { is_active?: boolean };
 }
 
 export interface ActivityTypeFormValues {

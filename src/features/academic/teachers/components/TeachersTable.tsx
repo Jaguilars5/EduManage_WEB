@@ -9,7 +9,6 @@ import { SearchInput } from "@shared/components/Form";
 import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect";
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
-import { STATUS_OPTIONS } from "@shared/hooks/useStatusOptions";
 
 import type { SelectOptionT } from "@shared/components/Form/CustomSelect/CustomSelectProps";
 import type { TableColumnProps } from "@shared/components/Table";
@@ -52,7 +51,9 @@ export const TeachersTable: React.FC<Props> = ({
   const [pageSize, setPageSize] = useState(10);
   const [ordering, setOrdering] = useState<TeacherOrderingT>("username");
   const [hasSearched, setHasSearched] = useState(false);
-  const [isActiveFilter, setIsActiveFilter] = useState<string>("");
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -62,7 +63,11 @@ export const TeachersTable: React.FC<Props> = ({
       pageSize?: number;
       search?: string;
       ordering?: TeacherOrderingT;
+      filters?: { is_active?: boolean };
     }) => {
+      const filters = overrides?.filters ?? (isActiveFilter !== undefined
+        ? { is_active: isActiveFilter }
+        : undefined);
       loadData({
         page: overrides?.page ?? page,
         pageSize: overrides?.pageSize ?? pageSize,
@@ -71,9 +76,10 @@ export const TeachersTable: React.FC<Props> = ({
             ? overrides.search
             : search || undefined,
         ordering: overrides?.ordering ?? ordering,
+        ...(filters ? { filters } : {}),
       });
     },
-    [loadData, page, pageSize, search, ordering],
+    [loadData, page, pageSize, search, ordering, isActiveFilter],
   );
 
   useEffect(() => {
@@ -105,12 +111,13 @@ export const TeachersTable: React.FC<Props> = ({
   );
 
   const handleIsActiveChange = useCallback((option: SelectOptionT) => {
-    setIsActiveFilter(option.value as string);
+    const parsed = option.value === "" ? undefined : option.value === "true";
+    setIsActiveFilter(parsed);
     setPage(1);
   }, []);
 
   useEffect(() => {
-    fetchData({ page: 1 });
+    fetchData({ page: 1, filters: isActiveFilter !== undefined ? { is_active: isActiveFilter } : undefined });
   }, [isActiveFilter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hasNextPage = (data ?? []).length >= pageSize;
@@ -157,9 +164,13 @@ export const TeachersTable: React.FC<Props> = ({
         <CustomSelect
           name="filter-is_active"
           label=""
-          placeholder="Todos"
-          value={isActiveFilter}
-          options={STATUS_OPTIONS}
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
           onChange={handleIsActiveChange}
           className={filterSelectClassname}
         />

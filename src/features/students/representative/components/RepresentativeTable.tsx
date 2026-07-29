@@ -57,13 +57,17 @@ export const RepresentativeTable = ({
   const [studentFilter, setStudentFilter] = useState<number | 0>(0);
   const [isPrimaryFilter, setIsPrimaryFilter] = useState<string>("");
   const { studentOptions } = useStudentOptions();
+  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(
+    undefined,
+  );
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const buildFilters = useCallback(() => {
     const f: Record<string, string | number | boolean> = {};
     if (studentFilter) f.student = studentFilter;
     if (isPrimaryFilter) f.is_primary = isPrimaryFilter === "1";
+    if (isActiveFilter !== undefined) f.is_active = isActiveFilter;
     return Object.keys(f).length > 0 ? f : undefined;
-  }, [studentFilter, isPrimaryFilter]);
+  }, [studentFilter, isPrimaryFilter, isActiveFilter]);
   const fetchData = useCallback(
     (o?: {
       page?: number;
@@ -115,9 +119,17 @@ export const RepresentativeTable = ({
     setIsPrimaryFilter(o.value as string);
     setPage(1);
   }, []);
+  const handleIsActiveChange = useCallback(
+    (value: string) => {
+      const parsed = value === "" ? undefined : value === "true";
+      setIsActiveFilter(parsed);
+      setPage(1);
+    },
+    [],
+  );
   useEffect(() => {
     fetchData({ page: 1 });
-  }, [studentFilter, isPrimaryFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [studentFilter, isPrimaryFilter, isActiveFilter]); // eslint-disable-line react-hooks/exhaustive-deps
   const hasNextPage = totalCount > page * pageSize;
   const cols: TableColumnProps<RepresentativeT>[] = [
     { key: "names", label: "Nombres", className: tableFirstColumnClassname },
@@ -164,6 +176,19 @@ export const RepresentativeTable = ({
           value={isPrimaryFilter}
           options={IS_PRIMARY_OPTIONS}
           onChange={handleIsPrimaryChange}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
+          name="is_active"
+          label=""
+          placeholder="Estado"
+          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
+          options={[
+            { label: "Todos", value: "" },
+            { label: "Activos", value: "true" },
+            { label: "Inactivos", value: "false" },
+          ]}
+          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
         <select

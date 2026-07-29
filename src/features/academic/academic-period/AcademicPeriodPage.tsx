@@ -19,7 +19,7 @@ import type { AcademicPeriodT } from "./academic-period.types";
 
 export default function AcademicPeriodsPage() {
   const { periodTypeOptions } = usePeriodTypeOptions();
-  const { schoolYearOptions } = useSchoolYearOptions();
+  const { schoolYearOptions, activeSchoolYearId } = useSchoolYearOptions();
 
   const {
     academicPeriods,
@@ -117,6 +117,7 @@ export default function AcademicPeriodsPage() {
         loadAcademicPeriods={loadAcademicPeriods}
         schoolYearOptions={schoolYearOptions}
         periodTypeOptions={periodTypeOptions}
+        defaultSchoolYearId={activeSchoolYearId}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

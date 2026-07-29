@@ -9,7 +9,7 @@ export const behaviorEvaluationSchema = Yup.object({
 });
 
 export const behaviorEvaluationCalculateSchema = Yup.object({
-  enrollment_id: Yup.number().nullable().required("La matrícula es requerida"),
+  enrollment_id: Yup.number().nullable().required("El estudiante es requerido"),
   academic_period_id: Yup.number()
     .nullable()
     .required("El período académico es requerido"),

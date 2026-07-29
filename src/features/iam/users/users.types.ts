@@ -29,7 +29,7 @@ export interface UserCreateDataT {
   names: string;
   last_names: string;
   email: string;
-  password: string;
+  password?: string;
   role_id: number;
 }
 
@@ -67,7 +67,7 @@ export interface UserCreateFormValues {
   names: string;
   last_names: string;
   email: string;
-  password: string;
+  password?: string;
   role_id: number;
 }
 

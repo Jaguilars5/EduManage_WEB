@@ -2,6 +2,8 @@ import { useCallback, useState } from "react";
 
 import { unwrapMutation } from "@shared/utils/validationErrors";
 
+import { roleService } from "../roles.service";
+
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type { RoleFormValues, RoleT } from "../roles.types";
 import type { RoleControllerT } from "./useRoleController";
@@ -21,8 +23,17 @@ export const useRoleForm = ({ create, update }: UseFormArgs) => {
 
   const isEdit = !!editingItem;
 
-  const openModal = useCallback((entity?: RoleT) => {
-    setEditingItem(entity ?? null);
+  const openModal = useCallback(async (entity?: RoleT) => {
+    if (entity) {
+      try {
+        const detail = await roleService.get({ id: entity.id });
+        setEditingItem(detail);
+      } catch {
+        setEditingItem(entity);
+      }
+    } else {
+      setEditingItem(null);
+    }
     setSubmitErrors({ general: [], validation: {} });
     setIsOpen(true);
   }, []);

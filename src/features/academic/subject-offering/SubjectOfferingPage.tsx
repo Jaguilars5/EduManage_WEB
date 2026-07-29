@@ -19,8 +19,11 @@ import { SUBJECT_OFFERING_PERMISSIONS } from "./subject-offering.constants";
 import type { SubjectOfferingT } from "./subject-offering.types";
 
 export default function SubjectOfferingsPage() {
+  const { allSchoolYearOptions, activeSchoolYearId } = useSchoolYearOptions(false);
   const { schoolYearOptions } = useSchoolYearOptions();
+  const { allSectionOptions } = useSectionOptions(false);
   const { sectionOptions } = useSectionOptions();
+  const { allSubjectAcademicConfigOptions } = useSubjectAcademicConfigOptions(false);
   const { subjectAcademicConfigOptions } = useSubjectAcademicConfigOptions();
 
   const {
@@ -116,9 +119,10 @@ export default function SubjectOfferingsPage() {
         totalCount={totalCount}
         isLoading={isLoading}
         loadSubjectOfferings={loadSubjectOfferings}
-        schoolYearOptions={schoolYearOptions}
-        sectionOptions={sectionOptions}
-        subjectAcademicConfigOptions={subjectAcademicConfigOptions}
+        schoolYearOptions={allSchoolYearOptions}
+        sectionOptions={allSectionOptions}
+        subjectAcademicConfigOptions={allSubjectAcademicConfigOptions}
+        defaultSchoolYearId={activeSchoolYearId ?? undefined}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

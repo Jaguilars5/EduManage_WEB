@@ -54,10 +54,16 @@ const usePeriodTypeFetch = <T>(transform: (items: PeriodTypeT[]) => T) => {
   return data;
 };
 
-export const usePeriodTypeOptions = () => {
-  const { data: periodTypeOptions, loading: loadingPeriodTypes } =
-    usePeriodTypeFetch(buildOptions);
-  return { periodTypeOptions, loadingPeriodTypes };
+export const usePeriodTypeOptions = (activeOnly = true) => {
+  const { data: periodTypes, loading: loadingPeriodTypes } =
+    usePeriodTypeFetch((items) => items);
+  const allPeriodTypeOptions = buildOptions(periodTypes);
+  const periodTypeOptions = buildOptions(
+    activeOnly ? periodTypes.filter((pt) => pt.is_active) : periodTypes,
+  );
+  const activePeriodTypeId =
+    periodTypes.find((pt) => pt.is_active)?.id ?? null;
+  return { periodTypeOptions, allPeriodTypeOptions, loadingPeriodTypes, activePeriodTypeId };
 };
 
 export const usePeriodTypeList = () => {

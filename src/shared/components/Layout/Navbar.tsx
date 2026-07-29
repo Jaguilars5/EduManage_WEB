@@ -20,6 +20,12 @@ const isNavGroup = (route: RoutesConfigItem): route is RoutesConfigGroup => {
   return "children" in route && Array.isArray(route.children);
 };
 
+const sortByOrder = <T extends { order: number }>(items: T[]): T[] =>
+  items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => a.item.order - b.item.order || a.index - b.index)
+    .map(({ item }) => item);
+
 const useActiveKey = () => {
   const { pathname } = useLocation();
   for (const entry of protectedRoutes) {
@@ -76,18 +82,20 @@ export const Navbar = ({ onClose }: NavbarProps) => {
       return allowedPaths.has(route.path);
     };
 
-    return protectedRoutes
+    const routes = protectedRoutes
       .filter((route) => route.isVisibleInNavbar)
       .filter((route) => hasRoleAccess(route.roles) && hasPathAccess(route))
       .map((route) => {
         if (!isNavGroup(route)) return route;
         return {
           ...route,
-          children: route.children.filter(
-            (child) =>
-              child.isVisibleInNavbar &&
-              allowedPaths.has(child.path) &&
-              hasRoleAccess(child.roles),
+          children: sortByOrder(
+            route.children.filter(
+              (child) =>
+                child.isVisibleInNavbar &&
+                allowedPaths.has(child.path) &&
+                hasRoleAccess(child.roles),
+            ),
           ),
         };
       })
@@ -95,6 +103,8 @@ export const Navbar = ({ onClose }: NavbarProps) => {
         if (!isNavGroup(route)) return true;
         return route.children.length > 0;
       });
+
+    return sortByOrder(routes);
   }, [allowedPaths, user]);
 
   const toggle = (key: string) =>

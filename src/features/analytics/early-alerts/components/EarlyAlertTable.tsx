@@ -8,9 +8,12 @@ import { CustomSelect } from "@shared/components/Form/CustomSelect/CustomSelect"
 import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
+import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
+
 import {
     alertTypeLabels, alertTypeOptions, attendedOptions, orderingOptions, urgencyLabels,
-    urgencyOptions, useEarlyAlertFilterCatalogs
+    urgencyOptions
 } from "../early-alerts.options";
 
 import type { TableColumnProps } from "@shared/components/Table";
@@ -73,8 +76,12 @@ export const EarlyAlertTable = ({
   const [urgencyFilter, setUrgencyFilter] = useState<string>("");
   const [alertTypeFilter, setAlertTypeFilter] = useState<string>("");
   const [periodFilter, setPeriodFilter] = useState<number | "">("");
+  const [schoolYearFilter, setSchoolYearFilter] = useState<number | undefined>(undefined);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const { academicPeriodOptions } = useEarlyAlertFilterCatalogs();
+  const yearPreset = useRef(false);
+  const periodPreset = useRef(false);
+  const { allSchoolYearOptions, activeSchoolYearId } = useSchoolYearOptions(false);
+  const { academicPeriodOptions, activeAcademicPeriodId } = useAcademicPeriodOptions(false, schoolYearFilter);
 
   const buildFilters = useCallback((): EarlyAlertFiltersT | undefined => {
     const f: EarlyAlertFiltersT = {};
@@ -110,8 +117,25 @@ export const EarlyAlertTable = ({
   );
 
   useEffect(() => {
-    fetchData();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (yearPreset.current) return;
+    if (!activeSchoolYearId) return;
+    yearPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYearFilter(activeSchoolYearId);
+    fetchData({ page: 1 });
+  }, [activeSchoolYearId, fetchData]);
+
+  useEffect(() => {
+    if (periodPreset.current) return;
+    if (!activeAcademicPeriodId) return;
+    periodPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPeriodFilter(activeAcademicPeriodId);
+    fetchData({
+      page: 1,
+      filters: { academic_period: activeAcademicPeriodId },
+    });
+  }, [activeAcademicPeriodId, fetchData]);
 
   const handleSearchChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -156,6 +180,16 @@ export const EarlyAlertTable = ({
       setPage(1);
       fetchData({ page: 1 });
     };
+
+  const handleSchoolYearChange = useCallback(
+    (option: SelectOptionT) => {
+      setSchoolYearFilter(option.value ? Number(option.value) : undefined);
+      setPeriodFilter("");
+      setPage(1);
+      fetchData({ page: 1 });
+    },
+    [fetchData],
+  );
 
   const hasNextPage = data.length >= pageSize;
 
@@ -220,6 +254,15 @@ export const EarlyAlertTable = ({
           value={search}
           className="relative min-w-50 flex-1"
           placeholder="Filtrar alertas..."
+        />
+        <CustomSelect
+          name="filter-school-year"
+          label="Año Lectivo"
+          placeholder="Seleccionar año"
+          value={schoolYearFilter ? String(schoolYearFilter) : ""}
+          options={[{ label: "Todos", value: "" } as SelectOptionT, ...allSchoolYearOptions.map((o) => ({ label: o.label, value: o.value } as SelectOptionT))]}
+          onChange={handleSchoolYearChange}
+          className={selectClassNames}
         />
         <CustomSelect
           name="filter-period"

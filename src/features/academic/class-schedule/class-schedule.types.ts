@@ -35,6 +35,8 @@ export interface ClassScheduleListParamsT {
   filters?: {
     teacher_subject_section?: number;
     day_of_week?: number;
+    school_year?: number;
+    is_active?: boolean;
   };
   ordering?: ClassScheduleOrderingT;
 }

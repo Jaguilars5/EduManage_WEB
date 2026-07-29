@@ -28,6 +28,7 @@ export interface SubjectOfferingListParamsT {
     school_year?: number;
     section?: number;
     subject_academic_config?: number;
+    is_active?: boolean;
   };
   ordering?: SubjectOfferingOrderingT;
 }

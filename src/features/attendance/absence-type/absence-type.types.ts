@@ -18,6 +18,7 @@ export interface AbsenceTypeListParamsT {
   pageSize?: number;
   search?: string;
   ordering?: AbsenceTypeOrderingT;
+  filters?: { is_active?: boolean };
 }
 
 export interface AbsenceTypeFormValues {

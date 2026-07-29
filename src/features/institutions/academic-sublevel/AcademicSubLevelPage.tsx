@@ -37,6 +37,7 @@ export default function AcademicSubLevelsPage() {
     create: createAcademicSubLevel,
     update: updateAcademicSubLevel,
   });
+  const { allAcademicLevelOptions, activeAcademicLevelId } = useAcademicLevelOptions(false);
   const { academicLevelOptions } = useAcademicLevelOptions();
   const permissions = useAppSelector(selectUserPermissions);
   const canCreate = hasPermission(
@@ -102,7 +103,8 @@ export default function AcademicSubLevelsPage() {
         academicSubLevels={academicSubLevels}
         isLoading={isLoading}
         loadAcademicSubLevels={loadAcademicSubLevels}
-        academicLevelOptions={academicLevelOptions}
+        academicLevelOptions={allAcademicLevelOptions}
+        defaultAcademicLevelId={activeAcademicLevelId ?? undefined}
         onEdit={openModal}
         onView={openViewModal}
         onDelete={openDeleteModal}

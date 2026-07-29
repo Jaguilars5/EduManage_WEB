@@ -1,5 +1,6 @@
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
 
 import {
     filterSelectClassname, tableClassname, tableColumnsClassname, tableFirstColumnClassname
@@ -38,8 +39,9 @@ interface EvaluationBlockTableProps {
   onDelete: (s: EvaluationBlockT) => void;
   canEdit?: boolean;
   canDelete?: boolean;
-  academicPeriodOptions: { label: string; value: string }[];
-  subjectOfferingOptions: { label: string; value: string }[];
+  allSchoolYearOptions: { label: string; value: string }[];
+  defaultSchoolYearId?: number | null;
+  allSubjectOfferingOptions: { label: string; value: string }[];
 }
 
 export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
@@ -52,20 +54,30 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
   onDelete,
   canEdit = true,
   canDelete = true,
-  academicPeriodOptions,
-  subjectOfferingOptions,
+  allSchoolYearOptions,
+  defaultSchoolYearId,
+  allSubjectOfferingOptions,
 }) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [ordering, setOrdering] = useState<EvaluationBlockOrderingT>("name");
   const [hasSearched, setHasSearched] = useState(false);
-  const [periodFilter, setPeriodFilter] = useState<number | 0>(0);
+  const [periodFilter, setPeriodFilter] = useState<number | undefined>(
+    undefined,
+  );
   const [offeringFilter, setOfferingFilter] = useState<number | 0>(0);
   const [typeFilter, setTypeFilter] = useState<string>("");
   const [statusFilter, setStatusFilter] = useState<string>("");
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const initialExecuted = useRef(false);
   const { blockTypeOptions } = useBlockTypeOptions();
+
+  const [schoolYearFilter, setSchoolYearFilter] = useState<number | undefined>(
+    defaultSchoolYearId ?? undefined,
+  );
+  const { academicPeriodOptions, activeAcademicPeriodId } = useAcademicPeriodOptions(false, schoolYearFilter);
+  const periodPreset = useRef(false);
 
   const blockTypeFilterOptions = [
     { label: "Todos", value: "" },
@@ -95,14 +107,30 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
   );
 
   useEffect(() => {
+    if (initialExecuted.current) return;
+    if (
+      defaultSchoolYearId === undefined ||
+      defaultSchoolYearId === null
+    )
+      return;
+    initialExecuted.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYearFilter(defaultSchoolYearId);
+    fetchData({ page: 1, pageSize });
+  }, [defaultSchoolYearId, fetchData, pageSize]);
+
+  useEffect(() => {
+    if (periodPreset.current) return;
+    if (!activeAcademicPeriodId) return;
+    periodPreset.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPeriodFilter(activeAcademicPeriodId);
     fetchData({
       page: 1,
       pageSize,
-      ordering,
-      search: search || undefined,
-      filters: buildFilters(),
+      filters: { academic_period: activeAcademicPeriodId },
     });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeAcademicPeriodId, fetchData, pageSize]);
 
   const handleSearch = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -170,6 +198,21 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
       typeFilter,
       statusFilter,
     ],
+  );
+
+  const handleSchoolYearChange = useCallback(
+    (value: string) => {
+      const parsed = value ? Number(value) : undefined;
+      setSchoolYearFilter(parsed);
+      setPeriodFilter(undefined);
+      setPage(1);
+      fetchData({
+        page: 1,
+        pageSize,
+        filters: { academic_period: undefined, subject_offering: offeringFilter || undefined, block_type: typeFilter || undefined },
+      });
+    },
+    [fetchData, pageSize, offeringFilter, typeFilter],
   );
 
   const handleOfferingFilter = useCallback(
@@ -321,6 +364,15 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
           placeholder="Filtrar bloques..."
         />
         <CustomSelect
+          name="filter-school-year"
+          label=""
+          placeholder="Año lectivo"
+          value={schoolYearFilter ? String(schoolYearFilter) : ""}
+          options={[{ label: "Todos", value: "" }, ...allSchoolYearOptions]}
+          onChange={(option) => handleSchoolYearChange(option.value as string)}
+          className={filterSelectClassname}
+        />
+        <CustomSelect
           name="filter-period"
           label=""
           placeholder="Todos los períodos"
@@ -336,7 +388,7 @@ export const EvaluationBlockTable: React.FC<EvaluationBlockTableProps> = ({
           label=""
           placeholder="Todas las ofertas"
           value={offeringFilter || ""}
-          options={[{ label: "Todos", value: "" }, ...subjectOfferingOptions]}
+          options={[{ label: "Todos", value: "" }, ...allSubjectOfferingOptions]}
           onChange={(option) =>
             handleOfferingFilter(option.value ? Number(option.value) : 0)
           }

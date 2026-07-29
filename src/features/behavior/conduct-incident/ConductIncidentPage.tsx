@@ -42,7 +42,10 @@ export default function ConductIncidentsPage() {
 
   const { incidentTypeOptions } = useIncidentTypeOptions();
   const { severityOptions } = useSeverityOptions();
+
+  const { enrollmentOptions: allEnrollmentOptions, activeId: defaultEnrollmentId } = useEnrollmentOptions(false);
   const { enrollmentOptions } = useEnrollmentOptions();
+
   const { academicPeriodOptions } = useAcademicPeriodOptions();
 
   const [viewingId, setViewingId] = useState<number | null>(null);
@@ -88,6 +91,8 @@ export default function ConductIncidentsPage() {
         onEdit={openModal}
         onView={openViewModal}
         canEdit={canEdit}
+        allEnrollmentOptions={allEnrollmentOptions}
+        defaultEnrollmentId={defaultEnrollmentId}
       />
 
       <ConductIncidentFormModal

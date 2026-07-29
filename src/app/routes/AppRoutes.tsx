@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
+import { PROTECTED_ROUTES } from "@app/routes";
 import { publicRoutes } from "@app/routes.config";
 import { Layout } from "@shared/components/Layout/Layout";
 
@@ -60,6 +61,7 @@ export const AppRoutes = () => {
           </Route>
         </Route>
 
+        <Route path="/" element={<Navigate to={PROTECTED_ROUTES.DASHBOARD} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>

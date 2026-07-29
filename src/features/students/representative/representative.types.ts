@@ -23,12 +23,34 @@ export interface RepresentativeListParamsT {
   ordering?: RepresentativeOrderingT;
   filters?: Record<string, string | number | boolean>;
 }
-export type RepresentativeCreateDataT = Omit<
-  RepresentativeT,
-  "id" | "user" | "is_active" | "user_name" | "created_at" | "updated_at"
->;
+export interface RepresentativeCreateDataT {
+  student?: number | null;
+  kinship?: string;
+  document_number?: string;
+  dni?: string;
+  names?: string;
+  last_names?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  city?: number | null;
+  parish?: number | null;
+  document_type?: number | null;
+  user?: number | null;
+}
 export type RepresentativeCreateParamsT = RepresentativeCreateDataT;
-export type RepresentativeUpdateDataT = Partial<Omit<RepresentativeT, "id">>;
+export interface RepresentativeUpdateDataT {
+  dni?: string;
+  names?: string;
+  last_names?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  city?: number | null;
+  parish?: number | null;
+  document_type?: number | null;
+  is_active?: boolean;
+}
 export interface RepresentativeUpdateParamsT {
   id: number;
   data: RepresentativeUpdateDataT;
@@ -50,6 +72,8 @@ export interface RepresentativeServiceT {
   softDelete(params: RepresentativeDeleteParamsT): Promise<SoftDeleteResponseT>;
 }
 export interface RepresentativeFormValues {
+  student: number | null;
+  kinship: string;
   dni: string;
   names: string;
   last_names: string;
@@ -57,6 +81,7 @@ export interface RepresentativeFormValues {
   phone: string;
   address: string;
   city: number | null;
-  document_type: string;
+  parish: number | null;
+  document_type: number | null;
   is_active: boolean;
 }

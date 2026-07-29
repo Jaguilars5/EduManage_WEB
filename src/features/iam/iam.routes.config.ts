@@ -16,7 +16,7 @@ export const iamRoutes: RoutesConfigItem[] = [
     isVisibleInNavbar: true,
     icon: Shield,
     title: "Seguridad",
-    order: 8,
+    order: 11,
     permission: [USER_PERMISSIONS.GET],
     roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.RECTOR],
     children: [

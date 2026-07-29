@@ -34,7 +34,7 @@ export const useKinshipOptions = () => {
     let cancelled = false;
     setLoading({ type: "loading" });
     kinshipService
-      .list({ page: 1, pageSize: 100 })
+      .list({ page: 1, pageSize: 100, filters: { is_active: true } })
       .then(({ items }) => {
         if (!cancelled) {
           dispatch({

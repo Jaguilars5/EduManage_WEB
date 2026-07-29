@@ -18,6 +18,7 @@ export interface SeverityListParamsT {
   pageSize?: number;
   search?: string;
   ordering?: SeverityOrderingT;
+  filters?: { is_active?: boolean };
 }
 
 export interface SeverityFormValues {

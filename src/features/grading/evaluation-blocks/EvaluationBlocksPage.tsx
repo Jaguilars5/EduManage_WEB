@@ -14,6 +14,7 @@ import { useAcademicPeriodOptions } from "./hooks/useAcademicPeriodOptions";
 import { useEvaluationBlockController } from "./hooks/useEvaluationBlockController";
 import { useEvaluationBlockForm } from "./hooks/useEvaluationBlockForm";
 import { useSubjectOfferingOptions } from "./hooks/useSubjectOfferingOptions";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 
 import type { EvaluationBlockT } from "./evaluation-blocks.types";
 export default function EvaluationBlocksPage() {
@@ -51,7 +52,10 @@ export default function EvaluationBlocksPage() {
     handleSubmit,
   } = useEvaluationBlockForm({ create: createItem, update: updateItem });
 
+  const { allSchoolYearOptions, activeSchoolYearId } = useSchoolYearOptions();
   const { academicPeriodOptions } = useAcademicPeriodOptions();
+
+  const { subjectOfferingOptions: allSubjectOfferingOptions } = useSubjectOfferingOptions(false);
   const { subjectOfferingOptions } = useSubjectOfferingOptions();
 
   const [viewingItem, setViewingItem] = useState<EvaluationBlockT | null>(null);
@@ -111,8 +115,9 @@ export default function EvaluationBlocksPage() {
         onDelete={openDeleteModal}
         canEdit={canEdit}
         canDelete={canDelete}
-        academicPeriodOptions={academicPeriodOptions}
-        subjectOfferingOptions={subjectOfferingOptions}
+        allSchoolYearOptions={allSchoolYearOptions}
+        defaultSchoolYearId={activeSchoolYearId}
+        allSubjectOfferingOptions={allSubjectOfferingOptions}
       />
 
       <EvaluationBlockFormModal

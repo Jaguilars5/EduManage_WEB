@@ -18,6 +18,7 @@ export interface IncidentTypeListParamsT {
   pageSize?: number;
   search?: string;
   ordering?: IncidentTypeOrderingT;
+  filters?: { is_active?: boolean };
 }
 
 export interface IncidentTypeFormValues {
