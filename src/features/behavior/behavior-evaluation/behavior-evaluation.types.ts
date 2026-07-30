@@ -83,9 +83,18 @@ export interface BehaviorEvaluationGetRelatedIncidentsParamsT {
   id: number;
 }
 export interface BehaviorEvaluationCalculateDataT {
-  enrollment_id: number;
+  enrollment_id?: number | null;
   academic_period_id: number;
 }
+
+export interface BehaviorEvaluationBulkCalculateResultT {
+  count: number;
+  results: BehaviorEvaluationT[];
+}
+
+export type BehaviorEvaluationCalculateResultT =
+  | BehaviorEvaluationT
+  | BehaviorEvaluationBulkCalculateResultT;
 
 import type { PaginatedResult } from "@shared/types/api.response.types";
 
@@ -97,7 +106,7 @@ export interface BehaviorEvaluationServiceT {
   update(params: BehaviorEvaluationUpdateParamsT): Promise<BehaviorEvaluationT>;
   calculate(
     data: BehaviorEvaluationCalculateDataT,
-  ): Promise<BehaviorEvaluationT>;
+  ): Promise<BehaviorEvaluationCalculateResultT>;
   getRelatedIncidents(
     params: BehaviorEvaluationGetRelatedIncidentsParamsT,
   ): Promise<RelatedConductIncidentT[]>;

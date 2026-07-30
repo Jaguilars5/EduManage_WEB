@@ -5,13 +5,14 @@ import { toRejectValue } from "@shared/utils/validationErrors";
 
 import { behaviorEvaluationService } from "../behavior-evaluation.service";
 import {
-    currentEvaluationLoaded, entityUpdated, evaluationCalculated, loadError, loadPending,
+    currentEvaluationLoaded, entityUpdated, evaluationCalculated, evaluationsCalculated, loadError, loadPending,
     loadSuccess, mutationError, selectCurrentBehaviorEvaluation, selectError, selectItems,
     selectStatus, selectTotalCount
 } from "../behavior-evaluation.slice";
 
 import type {
   BehaviorEvaluationCalculateDataT,
+  BehaviorEvaluationCalculateResultT,
   BehaviorEvaluationGetParamsT,
   BehaviorEvaluationListParamsT,
   BehaviorEvaluationT,
@@ -83,10 +84,14 @@ export const useBehaviorEvaluationController = () => {
   const calculate = useCallback(
     async (
       data: BehaviorEvaluationCalculateDataT,
-    ): Promise<BehaviorEvaluationT> => {
+    ): Promise<BehaviorEvaluationCalculateResultT> => {
       try {
         const result = await behaviorEvaluationService.calculate(data);
-        dispatch(evaluationCalculated(result));
+        if ("results" in result) {
+          dispatch(evaluationsCalculated(result.results));
+        } else {
+          dispatch(evaluationCalculated(result));
+        }
         return result;
       } catch (err) {
         const rv = toRejectValue(err);

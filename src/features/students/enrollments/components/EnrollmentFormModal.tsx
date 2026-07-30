@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import { checkboxClassname, inputClassname, selectClassname } from "@app/styles/styles";
 import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
+import { ENROLLMENT_STATUS_SELECT_OPTIONS } from "../enrollments.utils";
+
 import type { SubmitErrorState } from "@shared/utils/validationErrors";
 import type { EnrollmentFormValues, EnrollmentT } from "../enrollments.types";
 
@@ -48,7 +50,6 @@ export const EnrollmentFormModal = ({
         cellphone: editingEnrollment.cellphone,
         email: editingEnrollment.email,
         observations: editingEnrollment.observations,
-        is_active: editingEnrollment.is_active,
       };
     return {
       section: 0,
@@ -58,7 +59,6 @@ export const EnrollmentFormModal = ({
       cellphone: "",
       email: "",
       observations: "",
-      is_active: true,
     };
   };
   const formik = useFormik<EnrollmentFormValues>({
@@ -146,11 +146,7 @@ export const EnrollmentFormModal = ({
             onChange={(o) =>
               formik.setFieldValue("enrollment_status", String(o.value))
             }
-            options={[
-              { label: "Activo", value: "ACT" },
-              { label: "Retirado", value: "WITHDRAWN" },
-              { label: "Egresado", value: "GRADUATED" },
-            ]}
+            options={ENROLLMENT_STATUS_SELECT_OPTIONS}
             className={selectClassname}
             error={
               formik.touched.enrollment_status
@@ -202,16 +198,6 @@ export const EnrollmentFormModal = ({
             label="Estudiante repite el año"
             className={checkboxClassname}
           />
-          {isEdit && (
-            <CustomCheckbox
-              name="is_active"
-              checked={formik.values.is_active}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              label="Activo"
-              className={checkboxClassname}
-            />
-          )}
           <div className="flex items-center justify-end gap-3 border-t border-border pt-4">
             <button
               type="button"

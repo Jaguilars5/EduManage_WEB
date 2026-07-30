@@ -1,3 +1,5 @@
+import axios from "axios";
+
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import { tokenManager } from "./auth-token.manager";
@@ -31,6 +33,10 @@ class AuthService {
       tokenManager.setTokens(data.data.access, data.data.refresh);
       return result;
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        throw new Error("Credenciales incorrectas", { cause: error });
+      }
+
       throw new Error(getApiErrorMessage(error), { cause: error });
     }
   }

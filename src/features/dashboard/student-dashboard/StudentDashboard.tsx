@@ -1,5 +1,13 @@
-import { AlertTriangle, BookOpen, CalendarCheck, Loader2, TrendingUp } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  CalendarCheck,
+  Loader2,
+  TrendingUp,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
+import { PROTECTED_ROUTES } from "@app/routes";
 import { averageBadge } from "@features/student/student.utils";
 import { Badge } from "@shared/components/Badge";
 import { PageHeader } from "@shared/components/PageHeader";
@@ -11,6 +19,7 @@ interface StudentDashboardProps {
 }
 
 export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
+  const navigate = useNavigate();
   const { data, loading, error } = useStudentDashboard();
 
   if (loading)
@@ -61,7 +70,20 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
     recoverySubjects,
     subjects,
     conductEval,
+    activePeriodId,
   } = data;
+
+  const handleViewRisk = () => {
+    const params = new URLSearchParams({
+      enrollment_id: String(data.enrollment.id),
+    });
+    if (activePeriodId) {
+      params.set("academic_period_id", String(activePeriodId));
+    }
+    navigate(
+      `${PROTECTED_ROUTES.ANALYTICS_ACADEMIC_RISK}?${params.toString()}`,
+    );
+  };
 
   const stats = [
     {
@@ -102,6 +124,16 @@ export function StudentDashboard({ userName = "" }: StudentDashboardProps) {
         title={`Hola, ${userName}`}
         description={`Sección: ${data.enrollment.section_name}`}
       />
+      <div className="mb-4 flex justify-end">
+        <button
+          type="button"
+          onClick={handleViewRisk}
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-text shadow-sm transition hover:bg-muted"
+        >
+          <TrendingUp className="size-4" />
+          Ver riesgo académico
+        </button>
+      </div>
       <div className="grid gap-4 md:grid-cols-4 mb-6">
         {stats.map((stat, index) => {
           const Icon = stat.icon;

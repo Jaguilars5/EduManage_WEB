@@ -1,5 +1,6 @@
 export interface RepresentadoDashboardT {
   studentId: number;
+  enrollmentId: number | null;
   studentName: string;
   sectionName: string | null;
   attendanceRate: number | null;
@@ -19,4 +20,5 @@ export interface RepresentadoDashboardT {
 export interface RepresentativeDashboardDataT {
   representados: RepresentadoDashboardT[];
   totalRepresentados: number;
+  activePeriodId: number | null;
 }

@@ -25,7 +25,9 @@ import type { UserRoleT } from "@features/auth/auth.types";
 const DashboardPage = lazy(() => import("@features/dashboard/DashboardPage"));
 
 const LoginPage = lazy(() => import("@features/auth/LoginPage"));
-const ResetPasswordPage = lazy(() => import("@features/auth/ResetPasswordPage"));
+const ResetPasswordPage = lazy(
+  () => import("@features/auth/ResetPasswordPage"),
+);
 export interface BaseRoutesConfig {
   key: string;
   icon: LucideIcon | null;
@@ -115,7 +117,14 @@ export const protectedRoutes: RoutesConfigItem[] = [
     title: "Analítica",
     order: 9,
     permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
-    roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.COUNSELOR],
+    roles: [
+      UserRoleEnum.DIRECTOR,
+      UserRoleEnum.COUNSELOR,
+      UserRoleEnum.RECTOR,
+      UserRoleEnum.TEACHER,
+      UserRoleEnum.STUDENT,
+      UserRoleEnum.REPRESENTATIVE,
+    ],
     children: [
       {
         key: "early-alerts",
@@ -141,7 +150,13 @@ export const protectedRoutes: RoutesConfigItem[] = [
           () => import("@features/analytics/risk-scores/RiskScoreListPage"),
         ),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
-        roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
+        roles: [
+          UserRoleEnum.DIRECTOR,
+          UserRoleEnum.COUNSELOR,
+          UserRoleEnum.TEACHER,
+          UserRoleEnum.STUDENT,
+          UserRoleEnum.REPRESENTATIVE,
+        ],
         title: "Riesgo Académico",
         isVisibleInNavbar: true,
         icon: null,
@@ -154,7 +169,13 @@ export const protectedRoutes: RoutesConfigItem[] = [
           () => import("@features/analytics/risk-scores/RiskScoreDetailPage"),
         ),
         permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
-        roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.TEACHER],
+        roles: [
+          UserRoleEnum.DIRECTOR,
+          UserRoleEnum.COUNSELOR,
+          UserRoleEnum.TEACHER,
+          UserRoleEnum.STUDENT,
+          UserRoleEnum.REPRESENTATIVE,
+        ],
         title: "Detalle de Riesgo",
         isVisibleInNavbar: false,
         icon: null,
@@ -182,12 +203,8 @@ export const protectedRoutes: RoutesConfigItem[] = [
           () =>
             import("@features/analytics/model-evaluator/ModelEvaluatorPage"),
         ),
-        permission: [ANALYTICS_RISK_PERMISSIONS.VIEW],
-        roles: [
-          UserRoleEnum.DIRECTOR,
-          UserRoleEnum.RECTOR,
-          UserRoleEnum.TEACHER,
-        ],
+        permission: [SCORING_CONFIG_PERMISSIONS.VIEW],
+        roles: [UserRoleEnum.DIRECTOR, UserRoleEnum.RECTOR],
         title: "Simulador de Riesgo",
         isVisibleInNavbar: true,
         icon: Beaker,

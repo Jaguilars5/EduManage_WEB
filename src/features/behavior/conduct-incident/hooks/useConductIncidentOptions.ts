@@ -54,7 +54,9 @@ export const useEnrollmentOptions = (activeOnly = true) => {
   const { options, allOptions, loading, activeId } = useOptions(() =>
     enrollmentService.list({ page: 1, pageSize: 100 }).then(({ items }) => {
       const rawItems = items;
-      const filtered = activeOnly ? rawItems.filter((i) => i.is_active) : rawItems;
+      const filtered = activeOnly
+        ? rawItems.filter((i) => i.enrollment_status === "ACT")
+        : rawItems;
       const buildOpts = (source: typeof rawItems) =>
         source.map((i) => ({
           label: i.student_name ?? `Estudiante #${i.id}`,
@@ -63,7 +65,7 @@ export const useEnrollmentOptions = (activeOnly = true) => {
       return {
         options: buildOpts(filtered),
         allOptions: buildOpts(rawItems),
-        activeId: rawItems.find((i) => i.is_active)?.id ?? null,
+        activeId: rawItems.find((i) => i.enrollment_status === "ACT")?.id ?? null,
       };
     }),
     [activeOnly],

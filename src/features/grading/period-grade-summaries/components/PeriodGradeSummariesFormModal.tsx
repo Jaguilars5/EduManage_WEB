@@ -260,7 +260,7 @@ export const PeriodGradeSummariesFormModal: React.FC<Props> = ({
               onChange={() =>
                 formik.setFieldValue("is_failing", !formik.values.is_failing)
               }
-              label="Esti¡ Reprobando"
+              label="Esta Reprobando"
               className={checkboxClassname}
             />
           </div>

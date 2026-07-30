@@ -73,30 +73,7 @@ function pageReducer(state: PageState, action: PageAction): PageState {
   }
 }
 
-const SUBJECT_CODES = [
-  "MAT",
-  "FIS",
-  "QUI",
-  "BIO",
-  "LEN",
-  "ING",
-  "SOC",
-  "FIL",
-  "EDU_FIS",
-  "EDU_ART",
-];
-const SUBJECT_NAMES: Record<string, string> = {
-  MAT: "Matemática",
-  FIS: "Física",
-  QUI: "Química",
-  BIO: "Biología",
-  LEN: "Lengua y Literatura",
-  ING: "Inglés",
-  SOC: "Historia y CC.SS.",
-  FIL: "Filosofía",
-  EDU_FIS: "Educación Física",
-  EDU_ART: "Educación Cultural y Artística",
-};
+
 
 function riskBadge(
   level: string,
@@ -164,16 +141,20 @@ export default function AcademicRiskPage() {
 
   useEffect(() => {
     if (!enrollmentId || !periodId || activeTab !== "subject-risk") return;
+    if (!annualReport) return;
+
     dispatch({ type: "LOADING" });
 
     Promise.all(
-      SUBJECT_CODES.map((code) =>
+      annualReport.subjects.map((s) =>
         analyticsService
-          .predictSubjectRisk(Number(enrollmentId), code, Number(periodId))
+          .predictSubjectRisk(Number(enrollmentId), s.subject_code, Number(periodId))
+          .then((result) => ({ ...result, subject_name: s.subject_name }))
           .catch(
             () =>
               ({
-                subject_code: code,
+                subject_code: s.subject_code,
+                subject_name: s.subject_name,
                 probability: null,
                 risk_level: "desconocido",
               }) as SubjectRiskPredictionT,
@@ -182,7 +163,7 @@ export default function AcademicRiskPage() {
     )
       .then((data) => dispatch({ type: "SUBJECT_PREDICTIONS", data }))
       .catch((e) => dispatch({ type: "ERROR", error: e.message }));
-  }, [enrollmentId, periodId, activeTab]);
+  }, [enrollmentId, periodId, activeTab, annualReport]);
 
   useEffect(() => {
     if (!enrollmentId || !periodId || activeTab !== "annual-risk") return;
@@ -343,11 +324,9 @@ function AnnualSummaryTab({ report }: { report: StudentAnnualReportT }) {
               const sb = subjectRiskBadge(s.is_failing);
               return (
                 <tr key={s.subject_code} className={tableClassname.trBody}>
-                  <td className={tableFirstColumnClassname.td}>
-                    {SUBJECT_NAMES[s.subject_code] ||
-                      s.subject_name ||
-                      s.subject_code}
-                  </td>
+                    <td className={tableFirstColumnClassname.td}>
+                      {s.subject_name || s.subject_code}
+                    </td>
                   <td className={tableColumnsClassname.td}>
                     {s.annual_final_avg}
                   </td>
@@ -386,7 +365,7 @@ function SubjectRiskTab({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {predictions.map((p) => {
           const prob = p.probability ?? 0;
-          const name = SUBJECT_NAMES[p.subject_code] || p.subject_code;
+          const name = p.subject_name || p.subject_code;
           const isOpen = expanded === p.subject_code;
           return (
             <div

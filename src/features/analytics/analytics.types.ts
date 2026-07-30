@@ -176,6 +176,7 @@ export interface RiskScoreListParamsT {
   risk_label?: RiskLabelT;
   risk_type?: RiskTypeT;
   academic_period?: number;
+  enrollment?: number;
   ordering?: string;
 }
 
@@ -374,6 +375,7 @@ export interface FactorDetailT {
 
 export interface SubjectRiskPredictionT {
   subject_code: string;
+  subject_name?: string;
   probability: number | null;
   risk_level: string;
   error?: string;

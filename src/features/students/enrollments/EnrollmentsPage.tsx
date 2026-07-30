@@ -85,7 +85,6 @@ export default function EnrollmentsPage() {
       cellphone: string;
       email: string;
       observations: string;
-      is_active: boolean;
     }) => {
       if (!isEditing) return;
       setSubmitErrors({ general: [], validation: {} });

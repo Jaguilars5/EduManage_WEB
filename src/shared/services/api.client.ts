@@ -14,6 +14,12 @@ let unauthorizedHandler: (() => void) | null = null;
 
 const apiBaseUrl = import.meta.env.VITE_API_URL || "";
 const refreshTokenEndpoint = `${apiBaseUrl}${AUTH_ENDPOINTS.REFRESH}`;
+const AUTH_ENDPOINTS_WITHOUT_REFRESH = new Set<string>([
+  AUTH_ENDPOINTS.LOGIN,
+  AUTH_ENDPOINTS.REFRESH,
+  AUTH_ENDPOINTS.PASSWORD_RESET_REQUEST,
+  AUTH_ENDPOINTS.PASSWORD_RESET_CONFIRM,
+]);
 
 export function setUnauthorizedHandler(handler: () => void) {
   unauthorizedHandler = handler;
@@ -58,6 +64,13 @@ async function handleTokenRefresh(): Promise<string> {
   return newAccessToken;
 }
 
+function shouldSkipTokenRefresh(url?: string): boolean {
+  if (!url) return false;
+  return Array.from(AUTH_ENDPOINTS_WITHOUT_REFRESH).some((endpoint) =>
+    url.endsWith(endpoint),
+  );
+}
+
 apiClient.interceptors.request.use(
   async (config: InternalAxiosRequestConfig) => {
     const token = tokenManager.getAccessToken();
@@ -77,7 +90,11 @@ apiClient.interceptors.response.use(
       _retry?: boolean;
     };
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry &&
+      !shouldSkipTokenRefresh(originalRequest.url)
+    ) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });

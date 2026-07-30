@@ -1,15 +1,13 @@
 import { useSectionOptions } from "@shared/hooks/useSectionOptions";
 import { useStudentOptions } from "@shared/hooks/useStudentOptions";
 
+import { ENROLLMENT_STATUS_SELECT_OPTIONS } from "./enrollments.utils";
+
 export const useEnrollmentFilterCatalogs = () => {
   const { sectionOptions } = useSectionOptions();
   const { studentOptions } = useStudentOptions();
 
-  const statusOptions = [
-    { label: "Activo", value: "ACT" },
-    { label: "Retirado", value: "WIT" },
-    { label: "Egresado", value: "GRD" },
-  ];
+  const statusOptions = ENROLLMENT_STATUS_SELECT_OPTIONS;
 
   return { sectionOptions, studentOptions, statusOptions };
 };

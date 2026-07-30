@@ -1,15 +1,15 @@
 import { Calculator, Plus } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { selectClassname } from "@app/styles/styles";
 import { selectUserPermissions } from "@features/auth/auth.slice";
 import { CustomSelect } from "@shared/components/Form";
+import { useAcademicPeriodOptions } from "@shared/hooks/useAcademicPeriodOptions";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
-import {
-    useAcademicPeriodOptions, useEnrollmentOptions
-} from "../conduct-incident/hooks/useConductIncidentOptions";
+import { useEnrollmentOptions } from "../conduct-incident/hooks/useConductIncidentOptions";
 import { BEHAVIOR_EVALUATION_PERMISSIONS } from "./behavior-evaluation.constants";
 import { BehaviorEvaluationFormModal } from "./components/BehaviorEvaluationFormModal";
 import { BehaviorEvaluationTable } from "./components/BehaviorEvaluationTable";
@@ -42,11 +42,15 @@ export default function BehaviorEvaluationPage() {
   } = useBehaviorEvaluationForm({ update: updateItem });
 
   const { enrollmentOptions } = useEnrollmentOptions();
-  const { academicPeriodOptions } = useAcademicPeriodOptions();
+  const { allSchoolYearOptions, activeSchoolYearId } =
+    useSchoolYearOptions(false);
 
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
   const [isCalculateOpen, setIsCalculateOpen] = useState(false);
+  const [calculateSchoolYearId, setCalculateSchoolYearId] = useState<
+    number | null
+  >(null);
   const [calculateEnrollmentId, setCalculateEnrollmentId] = useState<
     number | null
   >(null);
@@ -54,6 +58,10 @@ export default function BehaviorEvaluationPage() {
     null,
   );
   const [isCalculating, setIsCalculating] = useState(false);
+  const {
+    academicPeriodOptions: calculateAcademicPeriodOptions,
+    activeAcademicPeriodId: calculateActiveAcademicPeriodId,
+  } = useAcademicPeriodOptions(false, calculateSchoolYearId ?? undefined);
 
   const openViewModal = useCallback((evaluation: BehaviorEvaluationT) => {
     setViewingId(evaluation.id);
@@ -68,12 +76,13 @@ export default function BehaviorEvaluationPage() {
   }, []);
   const closeCalculateModal = useCallback(() => {
     setIsCalculateOpen(false);
+    setCalculateSchoolYearId(null);
     setCalculateEnrollmentId(null);
     setCalculatePeriodId(null);
   }, []);
 
   const handleCalculate = useCallback(async () => {
-    if (!calculateEnrollmentId || !calculatePeriodId) return;
+    if (!calculatePeriodId) return;
     setIsCalculating(true);
     await calculateItem({
       enrollment_id: calculateEnrollmentId,
@@ -95,6 +104,19 @@ export default function BehaviorEvaluationPage() {
     [openModal],
   );
 
+  const handleOpenCalculateModal = useCallback(() => {
+    setCalculateSchoolYearId(activeSchoolYearId);
+    setCalculatePeriodId(null);
+    openCalculateModal();
+  }, [activeSchoolYearId, openCalculateModal]);
+
+  useEffect(() => {
+    if (!isCalculateOpen || calculatePeriodId || !calculateActiveAcademicPeriodId) {
+      return;
+    }
+    setCalculatePeriodId(calculateActiveAcademicPeriodId);
+  }, [isCalculateOpen, calculatePeriodId, calculateActiveAcademicPeriodId]);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
@@ -109,7 +131,7 @@ export default function BehaviorEvaluationPage() {
         {canCreate && (
           <button
             type="button"
-            onClick={openCalculateModal}
+            onClick={handleOpenCalculateModal}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-fg shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Calculator className="size-4" />
@@ -126,6 +148,7 @@ export default function BehaviorEvaluationPage() {
         onEdit={handleOverride}
         onView={openViewModal}
         canEdit={canEdit}
+        defaultSchoolYearId={activeSchoolYearId ?? undefined}
       />
 
       {isCalculateOpen && (
@@ -154,6 +177,19 @@ export default function BehaviorEvaluationPage() {
             </div>
             <div className="space-y-4 p-5">
               <CustomSelect
+                label="Ano lectivo"
+                name="school_year_id"
+                value={calculateSchoolYearId ?? ""}
+                onChange={(option) => {
+                  setCalculateSchoolYearId(
+                    option.value ? Number(option.value) : null,
+                  );
+                  setCalculatePeriodId(null);
+                }}
+                options={allSchoolYearOptions}
+                className={selectClassname}
+              />
+              <CustomSelect
                 label="Estudiante"
                 name="enrollment_id"
                 value={calculateEnrollmentId ?? ""}
@@ -162,7 +198,7 @@ export default function BehaviorEvaluationPage() {
                     option.value ? Number(option.value) : null,
                   )
                 }
-                options={enrollmentOptions}
+                options={[{ label: "Todos", value: "" }, ...enrollmentOptions]}
                 className={selectClassname}
               />
               <CustomSelect
@@ -174,7 +210,7 @@ export default function BehaviorEvaluationPage() {
                     option.value ? Number(option.value) : null,
                   )
                 }
-                options={academicPeriodOptions}
+                options={calculateAcademicPeriodOptions}
                 className={selectClassname}
               />
             </div>
@@ -190,7 +226,7 @@ export default function BehaviorEvaluationPage() {
                 type="button"
                 onClick={handleCalculate}
                 disabled={
-                  isCalculating || !calculateEnrollmentId || !calculatePeriodId
+                  isCalculating || !calculatePeriodId
                 }
                 className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >

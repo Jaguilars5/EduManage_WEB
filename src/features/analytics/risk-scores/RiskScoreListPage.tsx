@@ -3,12 +3,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAcademicPeriodController } from "@features/academic/academic-period";
+import { UserRoleEnum } from "@features/auth/auth.constants";
+import {
+  selectAuthUser,
+  selectUserPermissions,
+} from "@features/auth/auth.slice";
+import { representativeSelfService } from "@features/representative/representative.service";
+import { studentApiService } from "@features/student/student.service";
 import { toast } from "@shared/components/toastUtils";
-import { useAppDispatch } from "@shared/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@shared/redux/hooks";
+import { hasPermission } from "@shared/utils/permissions";
 
 import { RiskScoreTable } from "./components/RiskScoreTable";
 import { useRiskScoreController } from "./hooks/useRiskScoreController";
 import { addCompletedTaskId } from "./risk-scores.slice";
+import { ANALYTICS_RISK_PERMISSIONS } from "../analytics.constants";
 import { RISK_TYPE_LABELS } from "../analytics.utils";
 
 import type { RiskTypeT } from "../analytics.types";
@@ -18,6 +27,8 @@ const SOCKET_FALLBACK_TIMEOUT_MS = 30_000;
 export default function RiskScoreListPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const user = useAppSelector(selectAuthUser);
+  const permissions = useAppSelector(selectUserPermissions);
   const { academicPeriods, loadAcademicPeriods } =
     useAcademicPeriodController();
   const {
@@ -27,6 +38,7 @@ export default function RiskScoreListPage() {
     calcTaskId,
     error,
     loadScores,
+    loadScoresForEnrollments,
     recalculate,
     resetCalc,
     isLoading,
@@ -35,8 +47,23 @@ export default function RiskScoreListPage() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedRiskType, setSelectedRiskType] =
     useState<RiskTypeT>("general");
+  const [studentEnrollmentId, setStudentEnrollmentId] = useState<number | null>(
+    null,
+  );
+  const [studentEnrollmentError, setStudentEnrollmentError] = useState<
+    string | null
+  >(null);
+  const [representativeEnrollmentIds, setRepresentativeEnrollmentIds] =
+    useState<number[]>([]);
+  const [representativeEnrollmentLoading, setRepresentativeEnrollmentLoading] =
+    useState(false);
+  const [representativeEnrollmentError, setRepresentativeEnrollmentError] =
+    useState<string | null>(null);
   const notifiedRef = useRef(false);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const isStudent = user?.role === UserRoleEnum.STUDENT;
+  const isRepresentative = user?.role === UserRoleEnum.REPRESENTATIVE;
 
   const activePeriod = useMemo(() => {
     if (academicPeriods.length === 0) return null;
@@ -51,21 +78,134 @@ export default function RiskScoreListPage() {
   }, [academicPeriods]);
 
   const activePeriodId = activePeriod?.id ?? null;
+  const canRecalculate = hasPermission(
+    permissions,
+    ANALYTICS_RISK_PERMISSIONS.CREATE_STUDENT_RISK_FACTOR,
+  );
 
   useEffect(() => {
     loadAcademicPeriods({ page: 1, pageSize: 100 });
   }, [loadAcademicPeriods]);
 
   useEffect(() => {
-    if (activePeriodId !== null) {
-      loadScores({
+    if (!isStudent) {
+      setStudentEnrollmentId(null);
+      setStudentEnrollmentError(null);
+      return;
+    }
+
+    if (!user?.student_id) {
+      setStudentEnrollmentError("No se encontro un estudiante asociado.");
+      return;
+    }
+
+    let cancelled = false;
+    setStudentEnrollmentError(null);
+    studentApiService
+      .getActiveEnrollment(user.student_id)
+      .then((enrollment) => {
+        if (!cancelled) setStudentEnrollmentId(enrollment.id);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setStudentEnrollmentId(null);
+          setStudentEnrollmentError("No se pudo cargar tu matricula activa.");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isStudent, user?.student_id]);
+
+  useEffect(() => {
+    if (!isRepresentative) {
+      setRepresentativeEnrollmentIds([]);
+      setRepresentativeEnrollmentError(null);
+      setRepresentativeEnrollmentLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setRepresentativeEnrollmentLoading(true);
+    setRepresentativeEnrollmentError(null);
+
+    (async () => {
+      try {
+        const representados =
+          await representativeSelfService.getRepresentados();
+        const enrollments = await Promise.all(
+          representados.map(async (rep) => {
+            try {
+              const enrollment = await studentApiService.getActiveEnrollment(
+                rep.studentId,
+              );
+              return enrollment.id;
+            } catch {
+              return null;
+            }
+          }),
+        );
+        const ids = Array.from(
+          new Set(
+            enrollments.filter((id): id is number => typeof id === "number"),
+          ),
+        );
+        if (!cancelled) setRepresentativeEnrollmentIds(ids);
+      } catch {
+        if (!cancelled) {
+          setRepresentativeEnrollmentIds([]);
+          setRepresentativeEnrollmentError(
+            "No se pudieron cargar las matriculas de tus representados.",
+          );
+        }
+      } finally {
+        if (!cancelled) setRepresentativeEnrollmentLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isRepresentative]);
+
+  const scopeReady =
+    (!isStudent || studentEnrollmentId !== null) &&
+    (!isRepresentative || !representativeEnrollmentLoading);
+
+  const loadScopedScores = useCallback(
+    (params?: Parameters<typeof loadScores>[0]) => {
+      if (isRepresentative) {
+        return loadScoresForEnrollments(params, representativeEnrollmentIds);
+      }
+
+      return loadScores({
+        ...params,
+        enrollment: isStudent
+          ? (studentEnrollmentId ?? undefined)
+          : params?.enrollment,
+      });
+    },
+    [
+      isRepresentative,
+      isStudent,
+      loadScores,
+      loadScoresForEnrollments,
+      representativeEnrollmentIds,
+      studentEnrollmentId,
+    ],
+  );
+
+  useEffect(() => {
+    if (activePeriodId !== null && scopeReady) {
+      loadScopedScores({
         academic_period: activePeriodId,
         risk_type: selectedRiskType,
         page: 1,
         pageSize: 10,
       });
     }
-  }, [activePeriodId, selectedRiskType]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activePeriodId, loadScopedScores, scopeReady, selectedRiskType]);
 
   useEffect(() => {
     if (calcStatus === "done" && !notifiedRef.current) {
@@ -73,7 +213,7 @@ export default function RiskScoreListPage() {
       toast("Calculo completado. Los puntajes se han actualizado.", "success");
       resetCalc();
       if (activePeriodId !== null) {
-        loadScores({
+        loadScopedScores({
           academic_period: activePeriodId,
           risk_type: selectedRiskType,
           page: 1,
@@ -81,7 +221,13 @@ export default function RiskScoreListPage() {
         });
       }
     }
-  }, [calcStatus, activePeriodId, loadScores, resetCalc, selectedRiskType]);
+  }, [
+    calcStatus,
+    activePeriodId,
+    loadScopedScores,
+    resetCalc,
+    selectedRiskType,
+  ]);
 
   useEffect(() => {
     if (calcStatus === "failed" && !notifiedRef.current) {
@@ -133,15 +279,15 @@ export default function RiskScoreListPage() {
   }, [activePeriodId, recalculate, selectedRiskType]);
 
   const retryLoad = useCallback(() => {
-    if (activePeriodId !== null) {
-      loadScores({
+    if (activePeriodId !== null && scopeReady) {
+      loadScopedScores({
         academic_period: activePeriodId,
         risk_type: selectedRiskType,
         page: 1,
         pageSize: 10,
       });
     }
-  }, [activePeriodId, loadScores, selectedRiskType]);
+  }, [activePeriodId, loadScopedScores, scopeReady, selectedRiskType]);
 
   if (!activePeriod) {
     return (
@@ -197,10 +343,12 @@ export default function RiskScoreListPage() {
         </div>
       </div>
 
-      {error && (
+      {(error || studentEnrollmentError || representativeEnrollmentError) && (
         <div className="flex items-center gap-2 rounded-lg border border-danger/30 bg-danger-bg px-4 py-3 text-sm text-danger">
           <AlertTriangle className="size-4 shrink-0" />
-          <span className="flex-1">{error}</span>
+          <span className="flex-1">
+            {studentEnrollmentError ?? representativeEnrollmentError ?? error}
+          </span>
           <button
             type="button"
             onClick={retryLoad}
@@ -222,19 +370,31 @@ export default function RiskScoreListPage() {
         </div>
       )}
 
-      <RiskScoreTable
-        scores={scores}
-        totalCount={totalCount}
-        isLoading={isLoading}
-        loadScores={loadScores}
-        academicPeriodId={activePeriodId ?? undefined}
-        riskType={selectedRiskType}
-        onViewDetail={handleViewDetail}
-        onRecalculate={() => setShowConfirm(true)}
-        isCalculating={calcStatus === "running"}
-      />
+      {!scopeReady &&
+      !studentEnrollmentError &&
+      !representativeEnrollmentError ? (
+        <div className="rounded-xl border border-border bg-surface px-6 py-10 text-center text-sm text-text-secondary">
+          {isStudent ? "Cargando tu matricula..." : "Cargando matriculas..."}
+        </div>
+      ) : (
+        <RiskScoreTable
+          scores={scores}
+          totalCount={totalCount}
+          isLoading={isLoading}
+          loadScores={loadScopedScores}
+          academicPeriodId={activePeriodId ?? undefined}
+          enrollmentId={
+            isStudent ? (studentEnrollmentId ?? undefined) : undefined
+          }
+          riskType={selectedRiskType}
+          onViewDetail={handleViewDetail}
+          onRecalculate={() => setShowConfirm(true)}
+          canRecalculate={canRecalculate}
+          isCalculating={calcStatus === "running"}
+        />
+      )}
 
-      {showConfirm && (
+      {showConfirm && canRecalculate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="w-full max-w-md rounded-xl bg-surface p-6 shadow-xl">
             <h3 className="text-lg font-bold text-text">Recalcular riesgos</h3>
@@ -248,7 +408,9 @@ export default function RiskScoreListPage() {
               <select
                 id="risk-type-recalculate"
                 value={selectedRiskType}
-                onChange={(e) => setSelectedRiskType(e.target.value as RiskTypeT)}
+                onChange={(e) =>
+                  setSelectedRiskType(e.target.value as RiskTypeT)
+                }
                 className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 disabled={calcStatus === "running"}
               >
@@ -258,7 +420,8 @@ export default function RiskScoreListPage() {
               </select>
             </div>
             <p className="mt-2 text-sm text-text-secondary">
-              Estas seguro de recalcular {RISK_TYPE_LABELS[selectedRiskType]} para
+              Estas seguro de recalcular {RISK_TYPE_LABELS[selectedRiskType]}{" "}
+              para
               <strong> {activePeriod.name}</strong>? Esta operacion puede tomar
               unos segundos dependiendo de la cantidad de estudiantes.
             </p>

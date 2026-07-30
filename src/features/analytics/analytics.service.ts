@@ -1,7 +1,10 @@
 import { apiClient, getApiErrorMessage } from "@shared/services/api.client";
 
 import {
-    ANALYTICS_ENDPOINTS, ANNUAL_GRADE_ENDPOINTS, PREDICTION_ENDPOINTS, RISK_SCORE_ENDPOINTS
+  ANALYTICS_ENDPOINTS,
+  ANNUAL_GRADE_ENDPOINTS,
+  PREDICTION_ENDPOINTS,
+  RISK_SCORE_ENDPOINTS,
 } from "./analytics.constants";
 
 import type {
@@ -196,6 +199,7 @@ class AnalyticsService {
       if (params?.risk_type) qs.set("risk_type", params.risk_type);
       if (params?.academic_period)
         qs.set("academic_period", String(params.academic_period));
+      if (params?.enrollment) qs.set("enrollment", String(params.enrollment));
       if (params?.ordering) qs.set("ordering", params.ordering);
 
       const { data } = await apiClient.get<

@@ -11,13 +11,15 @@ export const useEnrollmentOptions = (activeOnly = true) => {
     async () => {
       const result = await enrollmentService.list({ page: 1, pageSize: 100 });
       const items = result.items;
-      const active = items.find((i) => i.is_active);
+      const active = items.find((i) => i.enrollment_status === "ACT");
       setActiveEnrollmentId(active?.id ?? null);
       setAllEnrollmentOptions(items.map((enrollment) => ({
         label: enrollment.student_name ?? `Matrícula ${enrollment.id}`,
         value: String(enrollment.id),
       })));
-      return activeOnly ? items.filter((i) => i.is_active) : items;
+      return activeOnly
+        ? items.filter((i) => i.enrollment_status === "ACT")
+        : items;
     },
     [activeOnly],
     (enrollment) => ({

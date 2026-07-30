@@ -14,7 +14,6 @@ export interface EnrollmentT {
   cellphone: string;
   email: string;
   observations: string;
-  is_active: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -41,7 +40,6 @@ export interface EnrollmentListBySectionParamsT {
 export type EnrollmentCreateDataT = Omit<
   EnrollmentT,
   | "id"
-  | "is_active"
   | "student_name"
   | "section_name"
   | "enrollment_status_name"
@@ -77,5 +75,4 @@ export interface EnrollmentFormValues {
   cellphone: string;
   email: string;
   observations: string;
-  is_active: boolean;
 }

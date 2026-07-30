@@ -7,6 +7,7 @@ import { sectionService } from "@features/institutions/section";
 import { CustomCheckbox, CustomInput, CustomSelect } from "@shared/components/Form";
 
 import { enrollmentService } from "./enrollments.service";
+import { ENROLLMENT_STATUS_SELECT_OPTIONS } from "./enrollments.utils";
 
 import type { EnrollmentT } from "./enrollments.types";
 
@@ -27,7 +28,6 @@ export default function EnrollmentEditPage() {
     cellphone: "",
     email: "",
     observations: "",
-    is_active: true,
   });
 
   useEffect(() => {
@@ -49,7 +49,6 @@ export default function EnrollmentEditPage() {
               cellphone: enr.cellphone ?? "",
               email: enr.email ?? "",
               observations: enr.observations ?? "",
-              is_active: enr.is_active,
             });
             setSectionOptions(
               sections
@@ -135,11 +134,7 @@ export default function EnrollmentEditPage() {
             onChange={(o) =>
               setForm((f) => ({ ...f, enrollment_status: String(o.value) }))
             }
-            options={[
-              { label: "Activo", value: "ACT" },
-              { label: "Retirado", value: "WITHDRAWN" },
-              { label: "Egresado", value: "GRADUATED" },
-            ]}
+            options={ENROLLMENT_STATUS_SELECT_OPTIONS}
             className={selectClassname}
           />
           <CustomInput
@@ -177,15 +172,6 @@ export default function EnrollmentEditPage() {
               setForm((f) => ({ ...f, is_repeat: e.target.checked }))
             }
             label="Estudiante repite el año"
-            className={checkboxClassname}
-          />
-          <CustomCheckbox
-            name="is_active"
-            checked={form.is_active}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, is_active: e.target.checked }))
-            }
-            label="Activo"
             className={checkboxClassname}
           />
         </div>

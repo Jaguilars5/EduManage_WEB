@@ -95,7 +95,11 @@ export const useRepresentativeDashboard = () => {
     if (representados.length === 0) {
       dispatch({
         type: "success",
-        data: { representados: [], totalRepresentados: 0 },
+        data: {
+          representados: [],
+          totalRepresentados: 0,
+          activePeriodId: null,
+        },
       });
       return;
     }
@@ -147,6 +151,7 @@ export const useRepresentativeDashboard = () => {
 
               return {
                 studentId: rep.studentId,
+                enrollmentId: enrollment.id,
                 studentName: rep.name,
                 sectionName: rep.sectionName,
                 attendanceRate: att.rate,
@@ -165,6 +170,7 @@ export const useRepresentativeDashboard = () => {
             } catch {
               return {
                 studentId: rep.studentId,
+                enrollmentId: null,
                 studentName: rep.name,
                 sectionName: rep.sectionName,
                 attendanceRate: null,
@@ -190,6 +196,7 @@ export const useRepresentativeDashboard = () => {
             data: {
               representados: dashboards,
               totalRepresentados: dashboards.length,
+              activePeriodId: periodId ?? null,
             },
           });
       } catch {

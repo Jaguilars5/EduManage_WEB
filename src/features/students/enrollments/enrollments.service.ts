@@ -99,7 +99,12 @@ class EnrollmentService implements EnrollmentServiceT {
         ENROLLMENT_ENDPOINTS.SOFT_DELETE(params.id),
         body,
       );
-      return data.data;
+      return {
+        ...data.data,
+        deactivated_records:
+          "deactivated_records" in data.data ? data.data.deactivated_records : 1,
+        is_active: false,
+      };
     } catch (error) {
       throw new Error(getApiErrorMessage(error), { cause: error });
     }

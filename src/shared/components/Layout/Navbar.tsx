@@ -112,8 +112,14 @@ export const Navbar = ({ onClose }: NavbarProps) => {
 
   const handleLogout = async () => {
     dispatch(logout());
-    await authService.logout();
-    navigate("/login");
+    navigate("/login", { replace: true });
+    onClose?.();
+
+    try {
+      await authService.logout();
+    } catch {
+      // Local logout already happened; avoid trapping the user if the API call fails.
+    }
   };
 
   const initials = (user?.names ?? "U")

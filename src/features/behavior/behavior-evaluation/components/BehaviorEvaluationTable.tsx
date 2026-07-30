@@ -92,6 +92,13 @@ export const BehaviorEvaluationTable: React.FC<
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    if (!defaultSchoolYearId || schoolYearFilter) return;
+    periodPreset.current = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSchoolYearFilter(defaultSchoolYearId);
+  }, [defaultSchoolYearId, schoolYearFilter]);
+
+  useEffect(() => {
     if (periodPreset.current) return;
     if (!activeAcademicPeriodId) return;
     periodPreset.current = true;
@@ -256,7 +263,7 @@ export const BehaviorEvaluationTable: React.FC<
           label=""
           placeholder="Todos los estudiantes"
           value={enrollmentFilter}
-          options={enrollmentOptions}
+          options={[{ label: "Todos", value: "" }, ...enrollmentOptions]}
           onChange={(option) =>
             handleEnrollmentFilterChange(
               option.value ? Number(option.value) : 0,

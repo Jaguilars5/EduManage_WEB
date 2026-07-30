@@ -2,7 +2,9 @@ import { Eye, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
-    tableClassname, tableColumnsClassname, tableFirstColumnClassname
+  tableClassname,
+  tableColumnsClassname,
+  tableFirstColumnClassname,
 } from "@app/styles/styles";
 import { Badge } from "@shared/components/Badge";
 import { SearchInput } from "@shared/components/Form";
@@ -10,8 +12,12 @@ import { Pagination } from "@shared/components/Pagination";
 import { CustomTable } from "@shared/components/Table";
 
 import {
-    deriveRiskLabelFromScore, formatDate, formatRiskScore, getModelVersionLabel, RISK_BAR_COLORS,
-    RISK_LABEL_CONFIG
+  deriveRiskLabelFromScore,
+  formatDate,
+  formatRiskScore,
+  getModelVersionLabel,
+  RISK_BAR_COLORS,
+  RISK_LABEL_CONFIG,
 } from "../../analytics.utils";
 
 import type { TableColumnProps } from "@shared/components/Table";
@@ -28,9 +34,11 @@ type RiskScoreTableProps = {
   isLoading: boolean;
   loadScores: (params?: RiskScoreListParamsT) => void;
   academicPeriodId?: number;
+  enrollmentId?: number;
   riskType: RiskTypeT;
   onViewDetail: (id: number) => void;
   onRecalculate: () => void;
+  canRecalculate: boolean;
   isCalculating: boolean;
 };
 
@@ -40,9 +48,11 @@ export const RiskScoreTable = ({
   isLoading,
   loadScores,
   academicPeriodId,
+  enrollmentId,
   riskType,
   onViewDetail,
   onRecalculate,
+  canRecalculate,
   isCalculating,
 }: RiskScoreTableProps) => {
   const [search, setSearch] = useState("");
@@ -71,6 +81,7 @@ export const RiskScoreTable = ({
             ? ((overrides.risk_label || undefined) as RiskLabelT | undefined)
             : ((riskLabelFilter || undefined) as RiskLabelT | undefined),
         academic_period: academicPeriodId,
+        enrollment: enrollmentId,
         risk_type: riskType,
       });
     },
@@ -81,13 +92,14 @@ export const RiskScoreTable = ({
       search,
       riskLabelFilter,
       academicPeriodId,
+      enrollmentId,
       riskType,
     ],
   );
 
   useEffect(() => {
     fetchData();
-  }, [academicPeriodId, riskType]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [academicPeriodId, enrollmentId, riskType]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearchChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -203,17 +215,19 @@ export const RiskScoreTable = ({
           <option value="verde">Bajo Riesgo</option>
         </select>
 
-        <button
-          type="button"
-          onClick={onRecalculate}
-          disabled={isCalculating}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <RotateCcw
-            className={`size-4 ${isCalculating ? "animate-spin" : ""}`}
-          />
-          {isCalculating ? "Calculando..." : "Recalcular"}
-        </button>
+        {canRecalculate && (
+          <button
+            type="button"
+            onClick={onRecalculate}
+            disabled={isCalculating}
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text shadow-sm transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <RotateCcw
+              className={`size-4 ${isCalculating ? "animate-spin" : ""}`}
+            />
+            {isCalculating ? "Calculando..." : "Recalcular"}
+          </button>
+        )}
       </div>
 
       <CustomTable<StudentRiskScoreT>

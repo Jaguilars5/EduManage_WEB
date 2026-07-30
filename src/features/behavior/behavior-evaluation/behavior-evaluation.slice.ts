@@ -59,6 +59,16 @@ const behaviorEvaluationSlice = createSlice({
       state.currentBehaviorEvaluation = action.payload;
       state.status = "succeeded";
     },
+    evaluationsCalculated(state, action: PayloadAction<BehaviorEvaluationT[]>) {
+      action.payload.forEach((evaluation) => {
+        const idx = state.items.findIndex((e) => e.id === evaluation.id);
+        if (idx !== -1) state.items[idx] = evaluation;
+        else state.items.unshift(evaluation);
+      });
+      state.totalCount = state.items.length;
+      state.currentBehaviorEvaluation = action.payload[0] ?? null;
+      state.status = "succeeded";
+    },
     mutationError(state, action: PayloadAction<string>) {
       state.status = "failed";
       state.error = action.payload;
@@ -79,6 +89,7 @@ export const {
   currentEvaluationLoaded,
   entityUpdated,
   evaluationCalculated,
+  evaluationsCalculated,
   mutationError,
   setTotalCount,
   clearBehaviorEvaluationError,

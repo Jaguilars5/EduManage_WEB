@@ -97,7 +97,7 @@ export const AcademicLevelFormModal: React.FC<AcademicLevelFormModalProps> = ({
           <CustomInput
             label="Nombre"
             name="name"
-            placeholder="Ej: Educacion Bi¡sica"
+            placeholder="Ej: Educacion Basica"
             value={formik.values.name}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}

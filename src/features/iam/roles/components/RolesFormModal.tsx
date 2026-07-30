@@ -218,7 +218,7 @@ export const RolesFormModal: React.FC<Props> = ({
               Asignar Permisos
             </h4>
             <p className="text-xs text-text-secondary">
-              Seleccione los permisos que tendri¡ este rol
+              Seleccione los permisos que tendra este rol
             </p>
           </div>
 

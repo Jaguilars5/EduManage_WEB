@@ -9,6 +9,7 @@ import type {
 } from "@shared/types/api.response.types";
 import type {
   BehaviorEvaluationCalculateDataT,
+  BehaviorEvaluationCalculateResultT,
   BehaviorEvaluationGetParamsT,
   BehaviorEvaluationGetRelatedIncidentsParamsT,
   BehaviorEvaluationListParamsT,
@@ -82,12 +83,12 @@ class BehaviorEvaluationService implements BehaviorEvaluationServiceT {
 
   async calculate(
     data: BehaviorEvaluationCalculateDataT,
-  ): Promise<BehaviorEvaluationT> {
+  ): Promise<BehaviorEvaluationCalculateResultT> {
     try {
       const { data: res } = await apiClient.post<
-        ResponseApi<BehaviorEvaluationT>
+        ResponseApi<BehaviorEvaluationCalculateResultT>
       >(BEHAVIOR_EVALUATION_ENDPOINTS.CALCULATE, {
-        enrollment_id: data.enrollment_id,
+        ...(data.enrollment_id ? { enrollment_id: data.enrollment_id } : {}),
         academic_period_id: data.academic_period_id,
       });
       return res.data;

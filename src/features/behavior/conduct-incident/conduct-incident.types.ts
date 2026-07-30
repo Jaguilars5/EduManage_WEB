@@ -32,6 +32,8 @@ export interface ConductIncidentListParamsT {
   ordering?: ConductIncidentOrderingT;
   filters?: {
     enrollment?: number;
+    academic_period?: number;
+    academic_period__school_year?: number;
   };
 }
 

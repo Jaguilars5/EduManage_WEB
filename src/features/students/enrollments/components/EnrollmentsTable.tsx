@@ -59,7 +59,6 @@ export const EnrollmentsTable = ({
   const [sectionFilter, setSectionFilter] = useState<number | 0>(0);
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [studentFilter, setStudentFilter] = useState<number | 0>(0);
-  const [isActiveFilter, setIsActiveFilter] = useState<boolean | undefined>(undefined);
   const { sectionOptions, studentOptions, statusOptions } =
     useEnrollmentFilterCatalogs();
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -68,9 +67,8 @@ export const EnrollmentsTable = ({
     if (sectionFilter) f.section = sectionFilter;
     if (statusFilter) f.enrollment_status = statusFilter;
     if (studentFilter) f.student = studentFilter;
-    if (isActiveFilter !== undefined) f.is_active = isActiveFilter;
     return Object.keys(f).length > 0 ? f : undefined;
-  }, [sectionFilter, statusFilter, studentFilter, isActiveFilter]);
+  }, [sectionFilter, statusFilter, studentFilter]);
   const fetchData = useCallback(
     (o?: {
       page?: number;
@@ -126,17 +124,9 @@ export const EnrollmentsTable = ({
     setStudentFilter(Number(o.value) || 0);
     setPage(1);
   }, []);
-  const handleIsActiveChange = useCallback(
-    (value: string) => {
-      const parsed = value === "" ? undefined : value === "true";
-      setIsActiveFilter(parsed);
-      setPage(1);
-    },
-    [],
-  );
   useEffect(() => {
     fetchData({ page: 1 });
-  }, [sectionFilter, statusFilter, studentFilter, isActiveFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sectionFilter, statusFilter, studentFilter]); // eslint-disable-line react-hooks/exhaustive-deps
   const hasNextPage = totalCount > page * pageSize;
   const cols: TableColumnProps<EnrollmentT>[] = [
     {
@@ -163,17 +153,6 @@ export const EnrollmentsTable = ({
           </Badge>
         );
       },
-    },
-    {
-      key: "is_active",
-      label: "Activo",
-      className: tableColumnsClassname,
-      render: (item) =>
-        item.is_active ? (
-          <Badge variant="default">Activo</Badge>
-        ) : (
-          <Badge variant="outline">Inactivo</Badge>
-        ),
     },
   ];
   return (
@@ -212,19 +191,6 @@ export const EnrollmentsTable = ({
           value={studentFilter}
           options={studentOptions}
           onChange={handleStudentChange}
-          className={filterSelectClassname}
-        />
-        <CustomSelect
-          name="is_active"
-          label=""
-          placeholder="Estado"
-          value={isActiveFilter === undefined ? "" : String(isActiveFilter)}
-          options={[
-            { label: "Todos", value: "" },
-            { label: "Activos", value: "true" },
-            { label: "Inactivos", value: "false" },
-          ]}
-          onChange={(option) => handleIsActiveChange(option.value as string)}
           className={filterSelectClassname}
         />
         <select

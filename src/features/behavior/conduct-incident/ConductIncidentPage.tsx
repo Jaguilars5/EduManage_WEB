@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { useCallback, useState } from "react";
 
 import { selectUserPermissions } from "@features/auth/auth.slice";
+import { useSchoolYearOptions } from "@shared/hooks/useSchoolYearOptions";
 import { useAppSelector } from "@shared/redux/hooks";
 import { hasPermission } from "@shared/utils/permissions";
 
@@ -43,10 +44,11 @@ export default function ConductIncidentsPage() {
   const { incidentTypeOptions } = useIncidentTypeOptions();
   const { severityOptions } = useSeverityOptions();
 
-  const { enrollmentOptions: allEnrollmentOptions, activeId: defaultEnrollmentId } = useEnrollmentOptions(false);
+  const { enrollmentOptions: allEnrollmentOptions } = useEnrollmentOptions(false);
   const { enrollmentOptions } = useEnrollmentOptions();
 
   const { academicPeriodOptions } = useAcademicPeriodOptions();
+  const { activeSchoolYearId } = useSchoolYearOptions(false);
 
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [isViewOpen, setIsViewOpen] = useState(false);
@@ -92,7 +94,7 @@ export default function ConductIncidentsPage() {
         onView={openViewModal}
         canEdit={canEdit}
         allEnrollmentOptions={allEnrollmentOptions}
-        defaultEnrollmentId={defaultEnrollmentId}
+        defaultSchoolYearId={activeSchoolYearId ?? undefined}
       />
 
       <ConductIncidentFormModal

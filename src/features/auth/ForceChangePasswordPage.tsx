@@ -30,8 +30,8 @@ export default function ForceChangePasswordPage() {
       setError("Las contraseñas no coinciden");
       return;
     }
-    if (newPassword.length < 12) {
-      setError("La contraseña debe tener al menos 12 caracteres");
+    if (newPassword.length < 8) {
+      setError("La contraseña debe tener al menos 8 caracteres");
       return;
     }
     setIsLoading(true);
@@ -147,7 +147,7 @@ export default function ForceChangePasswordPage() {
           <div className="rounded-lg bg-warning-bg border border-warning/30 px-3 py-2 text-xs text-warning">
             <p className="font-medium">Requisitos minimos:</p>
             <ul className="list-disc list-inside mt-1 space-y-0.5">
-              <li>Minimo 12 caracteres</li>
+              <li>Minimo 8 caracteres</li>
               <li>No puede ser una contrasena comun</li>
               <li>No puede ser solo numeros</li>
               <li>No puede ser similar a tus datos personales</li>

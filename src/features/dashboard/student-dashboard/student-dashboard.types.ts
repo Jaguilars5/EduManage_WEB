@@ -1,5 +1,6 @@
 export interface StudentDashboardData {
   enrollment: { id: number; section_name: string };
+  activePeriodId: number | null;
   overallAverage: number | null;
   attendanceRate: number | null;
   attendanceSummary: {

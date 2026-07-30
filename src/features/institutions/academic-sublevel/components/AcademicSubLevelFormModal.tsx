@@ -109,7 +109,7 @@ export const AcademicSubLevelFormModal: React.FC<
           <CustomInput
             label="Nombre"
             name="name"
-            placeholder="Ej: Bi¡sica Media"
+            placeholder="Ej: Basica Media"
             value={formik.values.name}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}

@@ -67,10 +67,11 @@ export const useStudentDashboard = () => {
         let overallAverage: number | null = null;
         let recoveryCount = 0;
         let subjects: StudentDashboardData["subjects"] = [];
+        let activePeriod: AcademicPeriodT | null = null;
 
         if (periods.length > 0) {
           const now = new Date();
-          const activePeriod =
+          activePeriod =
             periods.find(
               (p: AcademicPeriodT) =>
                 p.is_active && new Date(p.start_date) <= now,
@@ -128,6 +129,7 @@ export const useStudentDashboard = () => {
                 id: enrollment.id,
                 section_name: enrollment.section_name,
               },
+              activePeriodId: activePeriod?.id ?? null,
               overallAverage,
               attendanceRate,
               attendanceSummary: {

@@ -74,9 +74,7 @@ export const useEnrollmentsController = () => {
     async (params: EnrollmentDeleteParamsT): Promise<SoftDeleteResponseT> => {
       try {
         const response = await enrollmentService.softDelete(params);
-        if (response.is_active === false) {
-          dispatch(entityDeleted(response.id));
-        }
+        dispatch(entityDeleted(response.id));
         return response;
       } catch (err) {
         const rv = toRejectValue(err);
